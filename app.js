@@ -2,6 +2,8 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
+$("#lk-date").textContent = new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" });
+
 /* ── the events, dated from today so "tomorrow" is always tomorrow ── */
 const EVENTS = [[1, "תרגיל 7", "אלגברה לינארית 1"], [3, "עבודה 3: רגרסיה", "מבוא לסטטיסטיקה"], [7, "תרגיל בית 5", "מבוא למדעי המחשב"], [10, "סיכום מאמר: קונפורמיות", "פסיכולוגיה חברתית"]];
 const dayFrom = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
@@ -14,19 +16,30 @@ function card([days, name, course], hide) {
   li.append(time, el("strong", { textContent: name }), side, el("small", { textContent: course }));
   return li;
 }
-$("#hero-list").append(...EVENTS.slice(0, 3).map(e => card(e)));
-$("#m-due").textContent = "עד: " + dayFrom(1).toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + ", 11:59 PM";
-
 const hidden = new Set(), own = [];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/* the calendar beside the list: this week and the two after it, with the same events */
+function drawMonth(left) {
+  const start = dayFrom(-new Date().getDay()), end = new Date(start); end.setDate(end.getDate() + 20);
+  const name = d => d.toLocaleDateString("he-IL", { month: "long" });
+  $("#cal-month").textContent = name(start) === name(end) ? name(start) : `${name(start)}–${name(end)}`;
+  const by = {}; left.forEach(e => (by[iso(dayFrom(e[0]))] ??= []).push(e));
+  $("#month").replaceChildren(...["א", "ב", "ג", "ד", "ה", "ו", "ש"].map(d => el("b", { textContent: d })), ...Array.from({ length: 21 }, (_, i) => {
+    const d = new Date(start); d.setDate(d.getDate() + i);
+    const cell = el("div", { className: iso(d) === iso(new Date()) ? "today" : iso(d) < iso(new Date()) ? "past" : "" }, el("span", { textContent: d.getDate() }));
+    (by[iso(d)] || []).forEach(e => cell.append(el("i", { className: e[2] === "אירוע אישי" ? "mine" : "", textContent: e[1] })));
+    return cell;
+  }));
+}
 function drawEvents() {
   const list = $("#events"), left = [...EVENTS, ...own].filter(e => !hidden.has(e)).sort((a, b) => a[0] - b[0]);
   list.replaceChildren(...left.map(e => card(e, () => { hidden.add(e); drawEvents(); ($("#events button") || $("#restore")).focus(); })));
   if (!left.length) list.append(el("p", { textContent: "אין אירועים קרובים. הלוואי עלינו." }));
   $("#restore").hidden = !hidden.size;
+  drawMonth(left);
 }
 $("#restore").onclick = () => { hidden.clear(); drawEvents(); $("#events button").focus(); };
 drawEvents();
-const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 $("#add-date").min = iso(dayFrom(0)); $("#add-date").value = iso(dayFrom(2));
 function addEvent() {
   const name = $("#add-name").value.trim(), day = $("#add-date").value;
@@ -59,21 +72,6 @@ $("#next").onclick = () => goTo(at + 1);
 $("#read").onclick = () => { $$("#c-list .fresh").forEach(x => { x.className = ""; x.querySelector("small").remove(); }); $(".c-bar").hidden = true; clist.focus({ preventScroll: true }); };
 goTo(1, "instant");
 
-/* ── the wipe: drag anywhere on the frame, or arrow keys ── */
-const cmp = $("#cmp"), wipe = $("#wipe");
-const setX = v => { v = Math.max(4, Math.min(96, v)); wipe.value = v; cmp.style.setProperty("--x", v + "%"); };
-let sweeping = 0;
-wipe.oninput = () => { cancelAnimationFrame(sweeping); setX(+wipe.value); };
-const fromEvent = e => { const r = cmp.getBoundingClientRect(); setX((r.right - e.clientX) / r.width * 100); };
-cmp.onpointerdown = e => { if (e.button) return; cancelAnimationFrame(sweeping); cmp.setPointerCapture(e.pointerId); if (e.pointerType === "mouse") fromEvent(e); };
-cmp.onpointermove = e => { if (cmp.hasPointerCapture(e.pointerId)) fromEvent(e); };
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-  const start = performance.now() + 1300, to = innerWidth < 640 ? 74 : 60;
-  setX(4);
-  const step = t => { const p = Math.max(0, Math.min(1, (t - start) / 1500)); setX(4 + (to - 4) * (1 - (1 - p) ** 4)); if (p < 1) sweeping = requestAnimationFrame(step); };
-  sweeping = requestAnimationFrame(step);
-}
-
 /* ── the file check: the product's own warnings ── */
 const old = dayFrom(-18).toLocaleDateString("he-IL", { day: "numeric", month: "short", year: "numeric" });
 const now = () => new Date().toLocaleTimeString("he-IL");
@@ -92,19 +90,6 @@ function judge(button) {
 }
 $$("#files button").forEach(b => b.onclick = () => judge(b));
 judge($('#files [data-f="old"]'));
-
-/* ── what do I need on the exam (LemidaGradeMath.needed) ── */
-const fmt = v => Number.isInteger(v) ? String(v) : v.toFixed(1).replace(/\.0$/, "");
-function calc() {
-  const cur = +$("#c-cur").value, w = +$("#c-w").value / 100, t = +$("#c-t").value;
-  $("#o-cur").value = cur; $("#o-w").value = Math.round(w * 100) + "%"; $("#o-t").value = t;
-  const need = (t - (1 - w) * cur) / w, out = $("#need");
-  if (need > 100.0001) out.textContent = `גם 100 בבחינה לא יספיקו ל-${t}`;
-  else if (need <= 0) out.textContent = `כבר מובטח ${t}, כל ציון בבחינה`;
-  else out.replaceChildren("צריך ", el("b", { textContent: fmt(need) }), " בבחינה");
-}
-$$(".calc input").forEach(i => i.oninput = calc);
-calc();
 
 /* ── institutions: the page wears the scheme Toar wears there ── */
 const SCHEMES = { green: ["#0f6b55", "#0f6b55", "#e6f3ef", "#cfe6df"], navyGold: ["#002147", "#0b3a75", "#e8eef7", "#c9d4e1"], royalMint: ["#0f2d96", "#0f2d96", "#e9edfb", "#cad1e8"], orange: ["#be550c", "#b44d09", "#fdf0e5", "#eed8c9"], sky: ["#1477c9", "#0a6cc4", "#e5f2fd", "#c9dff2"], crimson: ["#b0052a", "#b0052a", "#fde8eb", "#eec8d0"], indigo: ["#3e48ce", "#3a43c4", "#eceefc", "#d4d6f2"], teal: ["#0a7880", "#0a7880", "#e2f4f5", "#c9e1e3"], blue: ["#1d4ed8", "#1d4ed8", "#e8efff", "#cdd8f6"], purple: ["#6d28d9", "#6d28d9", "#f1eaff", "#dfd0f7"] };
@@ -128,6 +113,26 @@ $("#find").oninput = e => {
   schools.forEach(b => { const text = fold(`${b.textContent} ${b.dataset.a} ${b.dataset.h}`), hit = words.every(w => text.includes(w)); b.hidden = !hit; n += hit; });
   $("#none").hidden = n > 0;
 };
+
+/* ── the price in every language Toar speaks: the coin keeps rolling down, twice around, and rests on ₪ ── */
+const COINS = [["₪", "בחינם", "he"], ["$", "Free", "en"], ["€", "Gratis", "es"], ["₽", "Бесплатно", "ru"], ["₹", "मुफ़्त", "hi"], ["€", "Gratuit", "fr"], ["¥", "免费", "zh"], ["د.إ", "مجانًا", "ar"]];
+const reel = $(".reel"), free = $("#free");
+let coin = 0, rolls = 0, timer = 0;
+function roll() {
+  coin = (coin + 1) % COINS.length;
+  const [sign, word, lang] = COINS[coin], old = reel.lastElementChild, next = el("i", { textContent: sign, className: sign.length > 1 ? "long" : "" });
+  const move = { duration: 520, easing: "cubic-bezier(.3,1.25,.5,1)", fill: "both" };
+  reel.append(next);
+  next.animate({ translate: ["0 -110%", "0 0"] }, move);
+  old.animate({ translate: ["0 0", "0 110%"] }, { ...move, easing: "ease-in", duration: 320 }).finished.then(() => old.remove());
+  free.textContent = word; free.lang = lang;
+  free.animate({ translate: ["0 -60%", "0 0"], opacity: [0, 1] }, { duration: 320, easing: "ease-out" });
+  if (++rolls >= COINS.length * 2) { clearInterval(timer); timer = 0; }
+}
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) new IntersectionObserver(([e]) => {
+  clearInterval(timer); timer = 0;
+  if (e.isIntersecting) { rolls = coin ? coin - COINS.length : 0; timer = setInterval(roll, 1100); }
+}, { threshold: .6 }).observe($("#zero"));
 
 /* ── the first button is for the visitor's own browser ── */
 const ua = navigator.userAgent, cta = $("[data-cta]"), more = $("[data-cta-more]");
