@@ -101,7 +101,6 @@ section[id]{scroll-margin-top:0}
 .features{background:var(--page)}.features .wrap{padding-top:88px}.features .where{margin-bottom:-34px}
 .f{display:grid;grid-template-columns:1fr 1.1fr;gap:32px 80px;align-items:center;padding-block:76px;border-bottom:1px solid #d9dee5}
 .f:last-child{border:0}
-.flip .f-text{order:2}
 .f h2{margin-bottom:22px}.f-text p{max-width:33em}
 .try{font-weight:700;color:var(--accent)}.note{color:var(--ink2);font-size:15px}
 .demo{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
@@ -117,10 +116,15 @@ section[id]{scroll-margin-top:0}
 .c-list .c-sec{font-weight:700;border:0;padding:20px 0 6px}
 .c-list .fresh{background:var(--soft);font-weight:600;transition:box-shadow .3s}.c-list .here{box-shadow:inset 0 0 0 2px var(--accent);border-radius:6px}
 .c-list small{background:var(--accent);color:#fff;border-radius:99px;padding:1px 10px;font-size:13px}
-.coach{padding:26px}
 .d-title{font-weight:700;font-size:20px}.d-title small{font-weight:400;color:var(--ink2);margin-inline-start:6px;font-size:15px}
-.clips{display:flex;flex-wrap:wrap;gap:8px}.clips span{background:var(--soft);color:var(--accent);font-weight:600;border-radius:8px;padding:5px 12px;font-size:15px}
-blockquote{margin:0 0 14px;font-size:18px;line-height:1.65}.coach small{color:var(--ink2);font-size:14px}
+
+/* the coach */
+.coach{background:var(--soft);transition:background-color .45s}
+.coach .share{margin-top:0;padding-block:92px;grid-template-columns:1fr 340px;grid-template-rows:auto auto 1fr;gap:0 110px;align-items:start}
+.coach .share>*{grid-column:1}.coach h2{font-size:clamp(52px,6.4vw,88px)}.coach-head p:last-child{font-size:19px;max-width:34em;margin:20px 0 14px}
+.coach .share figure{grid-column:2;grid-row:1/4;aspect-ratio:780/1696;border-radius:46px}
+.coach .scr i{width:42px;height:42px;margin:-21px 0 0 -21px}
+.coach .share button{border-color:#bcd3cb;min-height:78px}.coach-foot p{margin:24px 0 0;max-width:40em}.coach-foot .fine{margin-top:12px}
 
 /* phones */
 .phones{background:var(--soft);transition:background-color .45s;overflow:hidden}
@@ -152,6 +156,7 @@ figure img{display:block;width:100%;height:auto}
 /* where the finger lands, in the picture's own left-to-right coordinates */
 .scr i{position:absolute;left:var(--x);top:var(--y);width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#0f6b5547;border:3px solid #0f6b55}
 .t1{--x:12.2%;--y:6.6%}.t2{--x:27.6%;--y:25.2%}.t3{--x:42%;--y:54.3%}
+.c1{--x:20%;--y:50.8%}.c2{--x:90%;--y:84.6%}.c3{--x:13.6%;--y:92.4%}
 .auto .on i{animation:tap 2.8s ease-in-out both}
 @keyframes tap{0%,30%{opacity:0;transform:translate(30px,60px) scale(1.3)}60%{opacity:1;transform:none}72%{transform:scale(.72)}84%,100%{opacity:1;transform:none}}
 .share-note{color:var(--ink2);margin:26px 0 0;max-width:52em}
@@ -213,12 +218,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 40px;pa
   h1{font-size:clamp(76px,15vw,140px)}
   /* the three ways in come before the pictures */
   .hero{display:flex;flex-direction:column;padding-bottom:52px}.hero-grid{display:contents}
-  .hero-text,.duo{width:calc(100% - 40px);margin-inline:auto}.duo{order:2;margin-top:44px}.jump{margin-top:38px;border-bottom:2px solid #fff}.flip .f-text{order:0}.s-head h2{grid-row:auto}
+  .hero-text,.duo{width:calc(100% - 40px);margin-inline:auto}.duo{order:2;margin-top:44px}.jump{margin-top:38px;border-bottom:2px solid #fff}.s-head h2{grid-row:auto}
   .f{padding-block:60px}.habit{padding-block:72px}
   .glance{grid-template-columns:1fr 1fr}.glance h2{grid-column:1/-1}
   .shots{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}.p-text{grid-column:1/-1;padding:0}
   .missing{grid-template-columns:1fr;justify-items:start}
   .share{gap:24px}.share figure{order:-1}.share ol{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.share button{font-size:18px;gap:10px}.share li:last-child [aria-pressed=true]{font-size:22px}
+  .coach .share{grid-template-columns:minmax(0,1fr) 300px;gap:0 48px}.coach .share ol{display:block}.coach .share button{font-size:20px}
   .room{margin-top:64px}.room figure{order:0}
   .map{grid-template-columns:1fr 60px 1fr}.none{grid-column:1/-1;margin:22px 0 0;min-height:0}
 }
@@ -240,7 +246,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 40px;pa
   .shots .p-text~figure~figure{margin-top:0;border-width:5px;border-radius:24px}
   .also ul,.out ul{columns:1}.also{padding-block:72px}
   dl{grid-template-columns:1fr;gap:24px}
-  .coach{padding:20px}
+  .coach .share{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding-block:64px}.coach-head{order:-2}.coach-head p:last-child{margin-bottom:6px}
+  .coach .share figure{width:270px;align-self:center;aspect-ratio:780/1696;border-radius:36px;border-width:7px}.coach .share ol{display:grid}.coach .share button{font-size:18px;min-height:70px}.coach-foot p:first-child{margin-top:0}
   .map{grid-template-columns:1fr}.wire{width:2px;height:40px;margin-inline:auto}
   .wire::before{top:2px;right:-4px;rotate:-45deg}.wire::after{top:auto;bottom:2px;left:-4px;rotate:135deg}
   .privacy .wrap,.schools .wrap,.get .wrap{padding-block:68px}

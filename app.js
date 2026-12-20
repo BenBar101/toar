@@ -72,22 +72,22 @@ $("#next").onclick = () => goTo(at + 1);
 $("#read").onclick = () => { $$("#c-list .fresh").forEach(x => { x.className = ""; x.querySelector("small").remove(); }); $(".c-bar").hidden = true; clist.focus({ preventScroll: true }); };
 goTo(1, "instant");
 
-/* ── handing in from the iPad: four real screens, played once when they come into view ── */
-const steps = $$("#share button"), screens = $$("#share .scr");
-let playing;
-function showStep(n, auto) {
-  clearTimeout(playing);
-  $("#share").classList.toggle("auto", !!auto);
-  steps.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
-  screens.forEach((s, i) => s.classList.toggle("on", i === n));
-  if (auto && n < steps.length - 1) playing = setTimeout(() => showStep(n + 1, true), 2800);
-}
-let chosen = false;
-steps.forEach((b, i) => b.onclick = () => { chosen = true; showStep(i); });
-if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-  const ready = () => Promise.allSettled($$("#share img").map(i => { i.loading = "eager"; return i.decode(); }));
-  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); ready().then(() => chosen || showStep(0, true)); } }, { threshold: .6 });
-  seen.observe($("#share figure"));
+/* ── handing in from the iPad, and the coach: four screens each, played once when they come into view ── */
+for (const box of $$(".share")) {
+  const steps = [...box.querySelectorAll("button")], screens = [...box.querySelectorAll(".scr")];
+  let playing, chosen = false;
+  const show = (n, auto) => {
+    clearTimeout(playing);
+    box.classList.toggle("auto", !!auto);
+    steps.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+    screens.forEach((s, i) => s.classList.toggle("on", i === n));
+    if (auto && n < steps.length - 1) playing = setTimeout(() => show(n + 1, true), 2800);
+  };
+  steps.forEach((b, i) => b.onclick = () => { chosen = true; show(i); });
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) continue;
+  const ready = () => Promise.allSettled([...box.querySelectorAll("img")].map(i => { i.loading = "eager"; return i.decode(); }));
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); ready().then(() => chosen || show(0, true)); } }, { threshold: .6 });
+  seen.observe(box.querySelector("figure"));
 }
 
 /* ── institutions: the page wears the scheme Toar wears there ── */

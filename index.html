@@ -140,7 +140,7 @@
   <div class="wrap">
     <p class="where">אייפד</p>
     <h2>סיימתם עם שיעורי הבית באייפד?</h2>
-    <div class="share" id="share">
+    <div class="share">
       <ol>
         <li><button type="button" aria-pressed="true"><span>תלחצו על <b>שתף</b></span></button></li>
         <li><button type="button" aria-pressed="false"><span>תבחרו <b>Toar</b></span></button></li>
@@ -163,6 +163,32 @@
   </div>
 </section>
 
+<section class="coach" id="coach">
+  <div class="wrap share">
+    <div class="coach-head">
+      <p class="where">המאמן</p>
+      <h2>תקועים על סעיף ג'?</h2>
+      <p>Toar נותן ל-AI שאתם כבר משתמשים בו את המטלה, את חומרי הקורס ואת הטיוטה שלכם, ומבקש ממנו לאמן אתכם, לא לפתור במקומכם.</p>
+    </div>
+    <ol>
+        <li><button type="button" aria-pressed="true"><span>תלחצו על <b>שאל את המאמן</b></span></button></li>
+        <li><button type="button" aria-pressed="false"><span>תבחרו <b>AI וקבצים</b></span></button></li>
+        <li><button type="button" aria-pressed="false"><span>תשתפו, <b>והכול כבר כתוב</b></span></button></li>
+        <li><button type="button" aria-pressed="false"><span><b>רמז, לא פתרון.</b></span></button></li>
+    </ol>
+    <figure>
+        <div class="scr c1 on"><img src="img/coach1.webp" width="780" height="1696" loading="lazy" alt="המטלה תרגיל 7 באפליקציה: הטיוטה כבר מצורפת, ומתחתיה הכפתור שאל את המאמן"><i></i></div>
+        <div class="scr c2"><img src="img/coach2.webp" width="780" height="1696" loading="lazy" alt="מסך המאמן: נבחר Claude, הנחיות המטלה נקראו, וסומנו קבצים מהקורס"><i></i></div>
+        <div class="scr c3"><img src="img/coach3.webp" width="780" height="1696" loading="lazy" alt="הצ'אט עם הקבצים ועם ההנחיות ש-Toar כתב, בהן: אל תכתוב את המטלה במקומי"><i></i></div>
+        <div class="scr c4"><img src="img/coach4.webp" width="780" height="1696" loading="lazy" alt="תשובה לדוגמה: סעיפים א' ו-ב' נכונים, ושאלה שמקדמת אתכם בסעיף ג'"></div>
+    </figure>
+    <div class="coach-foot">
+      <p>עובד עם Claude, ChatGPT, Gemini או AI אחר שיש לכם. Toar לא שולח כלום לבד: אתם לוחצים על שליחה. לפני מבחן יש גם "בוחן מהחומר", ששואל אתכם על הקבצים שתבחרו. המאמן נמצא גם בתוסף לדפדפן.</p>
+      <p class="fine">שני המסכים הראשונים הם מהאפליקציה, עם נתונים לדוגמה. הצ'אט הוא איור: ההנחיות הן אלה ש-Toar באמת כותב, והתשובה היא דוגמה.</p>
+    </div>
+  </div>
+</section>
+
 <section class="features" id="extension">
   <div class="wrap">
     <p class="where">תוסף לדפדפן</p>
@@ -177,19 +203,6 @@
         <p class="d-title">אלגברה לינארית 1</p>
         <div class="c-bar"><button type="button" id="next"><span>3 פריטים חדשים</span> <b id="c-at" dir="ltr">1/3</b></button><button type="button" id="read">סמן כנקרא</button></div>
         <div class="c-list" id="c-list" tabindex="0" role="group" aria-label="פריטי הקורס"></div>
-      </div>
-    </article>
-
-    <article class="f flip">
-      <div class="f-text">
-        <h2>תקועים על סעיף ג'?</h2>
-        <p>מסמנים את חומרי הקורס, ו-Toar פותח את ה-AI שאתם כבר משתמשים בו (Claude, ChatGPT או Gemini), מצרף את הקבצים וכותב את ההנחיות.</p>
-        <p>ההנחיות מבקשות ממנו לאמן אתכם, לא לפתור במקומכם.</p>
-      </div>
-      <div class="demo coach">
-        <p class="clips"><span>הרצאה 9.pdf</span><span>תרגיל 7.pdf</span></p>
-        <blockquote>אל תכתוב את המטלה במקומי ואל תיתן פתרון מלא להעתקה. רמזים, הסברים ודוגמאות דומות: כן.<br>הסתמך על החומר המצורף. על מה שלא מופיע בו, אמור שהוא מעבר לחומר שקיבלת.</blockquote>
-        <small>מתוך ההנחיות ש-Toar כותב לצ'אט</small>
       </div>
     </article>
   </div>
@@ -297,6 +310,7 @@
     <ul class="stores">
       <li><a href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo"><b>Chrome</b><span>וגם Edge, Brave ודומיהם</span></a></li>
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>וגם Zen</span></a></li>
+      <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone ו-iPad</b><span>iOS 15 ומעלה</span></a></li>
       <li class="soon"><b>Android</b><span>עדיין לא בחנות</span></li>
     </ul>
