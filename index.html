@@ -69,7 +69,7 @@
       </div>
     </div>
     <div class="duo">
-      <figure class="home"><img src="img/home.webp" width="640" height="1392" alt="מסך הבית של אייפון עם שני ווידג'טים של Toar: הודעות אחרונות מהקורסים, וחמש המטלות הקרובות עם המועד של כל אחת"></figure>
+      <figure class="home"><img src="img/home.webp" width="640" height="1392" alt="מסך הבית של אייפון עם שני ווידג'טים של Toar: תרגיל 7 להגשה מחר ב-23:59, ומתחתיו המטלות הבאות עם התאריך של כל אחת"></figure>
       <figure class="lock" role="img" aria-label="מסך נעילה עם ווידג'ט של המטלה הקרובה ושלוש התראות של Toar: תרגיל להגשה מחר, ציון חדש והודעה בקורס">
         <div class="lk" aria-hidden="true">
           <p class="lk-date" id="lk-date">יום ראשון, 20 בדצמבר</p>
@@ -123,6 +123,7 @@
     <div class="say">
       <h2>יודעים מה קורה בלי לפתוח כלום</h2>
       <p>ווידג'טים במסך הבית ובמסך הנעילה. התראה על כל ציון ומטלה, ותזכורת לפני המועד.</p>
+      <img class="widget" src="img/widget.webp" width="737" height="351" loading="lazy" alt="ווידג'ט של Toar: תרגיל 7 באלגברה לינארית 1 להגשה מחר ב-23:59, עבודה 3 בעוד 3 ימים ותרגיל בית 5 בעוד 7 ימים">
       <a class="btn" href="https://apps.apple.com/il/app/id6767940896">ל-App Store</a>
     </div>
     <div class="shots" role="group" aria-label="אייפון">
@@ -142,18 +143,16 @@
     <ol>
       <li><button type="button" aria-pressed="true"><span>לוחצים על <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> ליד <b>הקורס</b></span></button></li>
       <li><button type="button" aria-pressed="false"><span>מסמנים את <b>החומר</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span><b>ונבחנים.</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>שולחים ל-AI <b>ונבחנים.</b></span></button></li>
     </ol>
     <figure>
       <div class="scr on"><img src="img/quiz1.webp" width="780" height="1696" loading="lazy" alt="רשימת הקורסים באפליקציה, עם כפתור הבוחן ליד כל קורס"><i style="--x:17.3%;--y:20.4%"></i></div>
       <div class="scr"><img src="img/quiz2.webp" width="780" height="1696" loading="lazy" alt="מסך הבוחן: עשר שאלות, ושני קבצים משבוע 9 מסומנים"><i style="--x:91%;--y:61%"></i></div>
       <div class="scr chat">
         <p class="ch-name">ה-AI שלכם</p>
-        <p class="ch-files"><span>הרצאה 9.pdf</span><span>תרגול 9.pdf</span></p>
-        <p class="ch-n">שאלה 3 מתוך 10</p>
-        <p class="ch-q">למטריצה 2×2 יש ערכים עצמיים 5 ו-2. מה הדטרמיננטה שלה?</p>
-        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
-        <p class="ch-r" id="reply" role="status" data-yes="נכון. הדטרמיננטה היא מכפלת הערכים העצמיים. הרצאה 9, עמוד 4." data-no="לא בדיוק. הדטרמיננטה היא מכפלת הערכים העצמיים: 5 × 2 = 10. הרצאה 9, עמוד 4.">ענו, ותראו מה קורה</p>
+        <p class="ch-files"><span>הרצאה 6: הלב.pdf</span><span>תרגול 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="שליחה">↑</button></div>
       </div>
     </figure>
     <p class="quiz-foot">באפליקציה ובתוסף, עם Claude, ChatGPT, Gemini או AI אחר שיש לכם.</p>
@@ -307,8 +306,11 @@
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>וגם Zen</span></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone ו-iPad</b><span>iOS 15 ומעלה</span></a></li>
-      <li class="soon"><b>Android</b><span>עדיין לא בחנות</span></li>
     </ul>
+  </div>
+  <div class="last">
+    <h2>גללתם עד הסוף. אולי פשוט תנסו?</h2>
+    <p class="cta" id="last-cta"><a class="btn" data-ext href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">הוספה ל-Chrome</a><a class="btn" href="https://apps.apple.com/il/app/id6767940896">הורדה מה-App Store</a></p>
   </div>
 </section>
 </main>
@@ -319,7 +321,7 @@
   <details id="accessibility"><summary>הצהרת נגישות</summary><div><p>אנחנו רוצים שכל סטודנט יוכל להשתמש בדף הזה. בנינו אותו לפי התקן הישראלי לנגישות אתרים, ת"י 5568, והנחיות WCAG ברמה AA: אפשר לעבור בו במקלדת ובקורא מסך, להגדיל את הטקסט, ולעצור את כל התנועה בכפתור שבראש הדף. הדף מתחשב גם בהגדרה "הפחתת תנועה" של המכשיר.</p><p>צילומי המסך הם תמונות, ולכל אחד יש תיאור במילים. את הבדיקה עשינו בעצמנו, והיא לא נעשתה על ידי בודק נגישות חיצוני. עודכן ב-20 בדצמבר 2026.</p><p>משהו לא נגיש לכם? כתבו לנו מה קרה, ובאיזה דפדפן ומכשיר, ונתקן:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
   <p class="marks">צילומי המסך הם מהאפליקציה, עם נתונים לדוגמה. מסך הנעילה, הצ'אט ולוחות התוסף הם איורים. Moodle, iPhone, iPad, App Store, Chrome, Firefox ושאר השמות והסימנים שייכים לבעליהם, ומופיעים כאן רק כדי להסביר עם מה Toar עובד.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "הסתרת {name}", "own": "אירוע אישי", "empty": "אין אירועים קרובים. הלוואי עלינו.", "e1": "תרגיל 7 | אלגברה לינארית 1", "e2": "עבודה 3: רגרסיה | מבוא לסטטיסטיקה", "e3": "תרגיל בית 5 | מבוא למדעי המחשב", "apponly": "{name}: עובד באפליקציה לאייפון ולאייפד. התוסף לדפדפן עדיין לא תומך באתר הזה.", "works": "{name}: עובד בדפדפן, באייפון ובאייפד. מתקינים, נכנסים ל-{site} ומאשרים ל-Toar לעבוד שם.", "install": "להתקנה", "ios": "הורדה מה-App Store", "ios.more": "יש גם תוסף ל-Chrome ול-Firefox", "android": "איך מתקינים", "android.more": "באנדרואיד עדיין אין אפליקציה. במחשב יש תוסף", "firefox": "הוספה ל-Firefox", "firefox.more": "יש גם ל-Chrome, לאייפון ולאייפד", "free": "בחינם"}</script>
+<script type="application/json" id="words">{"hide": "הסתרת {name}", "own": "אירוע אישי", "empty": "אין אירועים קרובים. הלוואי עלינו.", "e1": "תרגיל 7 | אלגברה לינארית 1", "e2": "עבודה 3: רגרסיה | מבוא לסטטיסטיקה", "e3": "תרגיל בית 5 | מבוא למדעי המחשב", "apponly": "{name}: עובד באפליקציה לאייפון ולאייפד. התוסף לדפדפן עדיין לא תומך באתר הזה.", "works": "{name}: עובד בדפדפן, באייפון ובאייפד. מתקינים, נכנסים ל-{site} ומאשרים ל-Toar לעבוד שם.", "install": "להתקנה", "ios": "הורדה מה-App Store", "ios.more": "יש גם תוסף ל-Chrome ול-Firefox", "android": "איך מתקינים", "android.more": "באנדרואיד עדיין אין אפליקציה. במחשב יש תוסף", "firefox": "הוספה ל-Firefox", "firefox.more": "יש גם ל-Chrome, לאייפון ולאייפד", "q1": "למה דופן חדר שמאל עבה יותר מדופן חדר ימין? | כי הוא שולח דם לכל הגוף, נגד לחץ גבוה יותר | + | חדר שמאל דוחף דם לכל הגוף נגד לחץ של כ-120 מ\"מ כספית, וחדר ימין רק לריאות, בלחץ של כ-25. הרצאה 6: הלב.pdf, עמוד 3.", "q2": "נפח הפעימה 70 מ\"ל והדופק 72 לדקה. מה תפוקת הלב? | בערך 7 ליטר לדקה | - | תפוקת הלב = נפח פעימה × דופק: 70 × 72 ≈ 5,040 מ\"ל, כלומר כ-5 ליטר לדקה. תרגול 6.pdf, תרגיל 1.", "q3": "מה מסמן גל P באק\"ג, ולמה הוא בא לפני קומפלקס QRS?", "qok": "נכון.", "qno": "לא בדיוק.", "qagain": "מההתחלה", "qn": "שאלה {n} מתוך 10", "qtype": "כתבו תשובה", "qsend": "שליחה", "free": "בחינם"}</script>
 <script src="app.js"></script>
 <script src="visits.js"></script>
 </body>

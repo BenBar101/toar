@@ -68,7 +68,7 @@
       </div>
     </div>
     <div class="duo">
-      <figure class="home"><img src="../img/home.webp" width="640" height="1392" alt="Экран «Домой» на iPhone с двумя виджетами Toar: последние объявления курсов и пять ближайших заданий со сроком каждого"></figure>
+      <figure class="home"><img src="../img/home.webp" width="640" height="1392" alt="Экран «Домой» iPhone с двумя виджетами Toar: упражнение 7 сдать завтра до 23:59, а под ним следующие задания с датами"></figure>
       <figure class="lock" role="img" aria-label="Экран блокировки с виджетом ближайшего задания и тремя уведомлениями Toar: задание на завтра, новая оценка и объявление в курсе">
         <div class="lk" aria-hidden="true">
           <p class="lk-date" id="lk-date">воскресенье, 20 декабря</p>
@@ -122,6 +122,7 @@
     <div class="say">
       <h2>Вы в курсе, ничего не открывая</h2>
       <p>Виджеты на экране «Домой» и экране блокировки. Уведомление о каждой оценке и задании и напоминание перед сроком.</p>
+      <img class="widget" src="../img/widget.webp" width="737" height="351" loading="lazy" alt="Виджет Toar: упражнение 7 по линейной алгебре 1 сдать завтра до 23:59, работа 3 через 3 дня и домашнее задание 5 через 7 дней">
       <a class="btn" href="https://apps.apple.com/il/app/id6767940896">В App Store</a>
     </div>
     <div class="shots" role="group" aria-label="iPhone">
@@ -142,18 +143,16 @@
     <ol>
       <li><button type="button" aria-pressed="true"><span>Нажмите <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> рядом с <b>курсом</b></span></button></li>
       <li><button type="button" aria-pressed="false"><span>Отметьте <b>материалы</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span><b>И проверьте себя.</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Отправьте своему ИИ <b>и проверьте себя.</b></span></button></li>
     </ol>
     <figure>
       <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="Список курсов в приложении с кнопкой теста рядом с каждым курсом"><i style="--x:17.3%;--y:20.4%"></i></div>
       <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="Экран теста: десять вопросов, отмечены два файла 9-й недели"><i style="--x:91%;--y:61%"></i></div>
       <div class="scr chat">
         <p class="ch-name">Ваш ИИ</p>
-        <p class="ch-files"><span>Лекция 9.pdf</span><span>Семинар 9.pdf</span></p>
-        <p class="ch-n">Вопрос 3 из 10</p>
-        <p class="ch-q">У матрицы 2×2 собственные значения 5 и 2. Чему равен её определитель?</p>
-        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
-        <p class="ch-r" id="reply" role="status" data-yes="Верно. Определитель равен произведению собственных значений. Лекция 9, страница 4." data-no="Не совсем. Определитель равен произведению собственных значений: 5 × 2 = 10. Лекция 9, страница 4.">Ответьте и посмотрите, что будет</p>
+        <p class="ch-files"><span>Лекция 6: Сердце.pdf</span><span>Семинар 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Отправить">↑</button></div>
       </div>
     </figure>
     <p class="quiz-foot">В приложении и в расширении, с Claude, ChatGPT, Gemini или другим вашим ИИ.</p>
@@ -307,8 +306,11 @@
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>А также Zen</span></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone и iPad</b><span>iOS 15 и новее</span></a></li>
-      <li class="soon"><b>Android</b><span>Пока нет в магазине</span></li>
     </ul>
+  </div>
+  <div class="last">
+    <h2>Вы долистали до конца. Может, просто попробуете?</h2>
+    <p class="cta" id="last-cta"><a class="btn" data-ext href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">Добавить в Chrome</a><a class="btn" href="https://apps.apple.com/il/app/id6767940896">Загрузить в App Store</a></p>
   </div>
 </section>
 </main>
@@ -319,7 +321,7 @@
   <details id="accessibility"><summary>Заявление о доступности</summary><div><p>Мы хотим, чтобы этой страницей мог пользоваться каждый студент. Она сделана по израильскому стандарту доступности сайтов SI 5568 и рекомендациям WCAG уровня AA: по ней можно перемещаться с клавиатуры и с программой чтения с экрана, увеличивать текст и остановить всё движение кнопкой наверху. Страница учитывает и настройку «Уменьшение движения» на вашем устройстве.</p><p>Скриншоты это изображения, и у каждого есть описание словами. Проверку мы провели сами, без внешнего специалиста по доступности. Обновлено 20 декабря 2026 года.</p><p>Что-то вам недоступно? Напишите, что случилось, в каком браузере и на каком устройстве, и мы исправим:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
   <p class="marks">Скриншоты из приложения, с учебными данными. Экран блокировки, чат и панели расширения нарисованы. Moodle, iPhone, iPad, App Store, Chrome, Firefox и другие названия и знаки принадлежат их владельцам и упомянуты только для того, чтобы объяснить, с чем работает Toar.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "Скрыть: {name}", "own": "Личное событие", "empty": "Ближайших событий нет. Вот бы так всегда.", "e1": "Задание 7 | Линейная алгебра 1", "e2": "Работа 3: Регрессия | Введение в статистику", "e3": "Домашнее задание 5 | Введение в информатику", "apponly": "{name}: работает в приложении для iPhone и iPad. Расширение для браузера этот сайт пока не поддерживает.", "works": "{name}: работает в браузере, на iPhone и на iPad. Установите, зайдите на {site} и разрешите Toar там работать.", "install": "Установить", "ios": "Загрузить в App Store", "ios.more": "Есть и расширение для Chrome и Firefox", "android": "Как установить", "android.more": "Приложения для Android пока нет. На компьютере есть расширение", "firefox": "Добавить в Firefox", "firefox.more": "Есть и для Chrome, iPhone и iPad", "free": "Бесплатно"}</script>
+<script type="application/json" id="words">{"hide": "Скрыть: {name}", "own": "Личное событие", "empty": "Ближайших событий нет. Вот бы так всегда.", "e1": "Задание 7 | Линейная алгебра 1", "e2": "Работа 3: Регрессия | Введение в статистику", "e3": "Домашнее задание 5 | Введение в информатику", "apponly": "{name}: работает в приложении для iPhone и iPad. Расширение для браузера этот сайт пока не поддерживает.", "works": "{name}: работает в браузере, на iPhone и на iPad. Установите, зайдите на {site} и разрешите Toar там работать.", "install": "Установить", "ios": "Загрузить в App Store", "ios.more": "Есть и расширение для Chrome и Firefox", "android": "Как установить", "android.more": "Приложения для Android пока нет. На компьютере есть расширение", "firefox": "Добавить в Firefox", "firefox.more": "Есть и для Chrome, iPhone и iPad", "q1": "Почему стенка левого желудочка толще, чем правого? | Потому что он гонит кровь по всему телу, против большего давления | + | Левый желудочек выталкивает кровь ко всему телу против давления около 120 мм рт. ст., правый — только в лёгкие, при давлении около 25. Лекция 6: Сердце.pdf, страница 3.", "q2": "Ударный объём 70 мл, пульс 72 в минуту. Каков сердечный выброс? | Около 7 литров в минуту | - | Сердечный выброс = ударный объём × ЧСС: 70 × 72 ≈ 5040 мл, то есть около 5 литров в минуту. Семинар 6.pdf, задача 1.", "q3": "Что отражает зубец P на ЭКГ и почему он идёт перед комплексом QRS?", "qok": "Верно.", "qno": "Не совсем.", "qagain": "Сначала", "qn": "Вопрос {n} из 10", "qtype": "Напишите ответ", "qsend": "Отправить", "free": "Бесплатно"}</script>
 <script src="../app.js"></script>
 <script src="../visits.js"></script>
 </body>

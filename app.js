@@ -131,14 +131,32 @@ for (const box of $$(".share")) {
   seen.observe(box.querySelector("figure"));
 }
 
-/* ── one question of the quiz, to answer here ── */
-const answers = $$("#answers button"), reply = $("#reply");
-answers.forEach(b => b.onclick = () => {
-  const right = b.textContent === "10";
-  answers.forEach(x => x.className = x.textContent === "10" ? "right" : x === b ? "wrong" : "");
-  reply.textContent = right ? reply.dataset.yes : reply.dataset.no;
-  reply.classList.add("said");
-});
+/* ── the quiz, as the student's own AI runs it: one open question at a time, an answer typed,
+   then right or not, why, and where in the files it is. A drawing: the answers are sample ones. ── */
+const quiz = $("#quiz"), draft = $("#draft"), send = $("#send");
+let turn = 0;
+const bubble = (cls, ...parts) => { const p = document.createElement("p"); p.className = cls; p.append(...parts); quiz.append(p); quiz.parentElement.scrollTop = 1e6; return p; };
+function asks(n) {
+  const [question] = T["q" + n].split(" | ");
+  bubble("ch-ai", Object.assign(document.createElement("small"), { textContent: say(T.qn, { n }) }), question);
+}
+function ready() {
+  const next = T["q" + (turn + 1)].split(" | ");
+  draft.textContent = next[1] || T.qtype; draft.classList.toggle("empty", !next[1]);
+  send.textContent = next[1] ? "↑" : "↺"; send.ariaLabel = next[1] ? T.qsend : T.qagain;
+}
+function start() { quiz.replaceChildren(); turn = 0; asks(1); ready(); }
+send.onclick = () => {
+  const [, answer, mark, why] = T["q" + (turn + 1)].split(" | ");
+  if (!answer) return start();
+  bubble("ch-me", answer);
+  draft.textContent = ""; send.disabled = true;
+  setTimeout(() => {
+    bubble("ch-ai", Object.assign(document.createElement("b"), { textContent: (mark === "+" ? T.qok : T.qno) + " " }), why);
+    asks(++turn + 1); ready(); send.disabled = false;
+  }, calm() ? 0 : 700);
+};
+start();
 
 /* ── institutions: the page wears the scheme Toar wears there ── */
 const SCHEMES = { green: ["#0f6b55", "#0f6b55", "#e6f3ef", "#cfe6df"], navyGold: ["#002147", "#0b3a75", "#e8eef7", "#c9d4e1"], royalMint: ["#0f2d96", "#0f2d96", "#e9edfb", "#cad1e8"], orange: ["#be550c", "#b44d09", "#fdf0e5", "#eed8c9"], sky: ["#1477c9", "#0a6cc4", "#e5f2fd", "#c9dff2"], crimson: ["#b0052a", "#b0052a", "#fde8eb", "#eec8d0"], indigo: ["#3e48ce", "#3a43c4", "#eceefc", "#d4d6f2"], teal: ["#0a7880", "#0a7880", "#e2f4f5", "#c9e1e3"], blue: ["#1d4ed8", "#1d4ed8", "#e8efff", "#cdd8f6"], purple: ["#6d28d9", "#6d28d9", "#f1eaff", "#dfd0f7"] };
@@ -190,9 +208,10 @@ onMotion.push(rolling);
 new IntersectionObserver(([e]) => { priceSeen = e.isIntersecting; rolling(); }, { threshold: .6 }).observe($("#zero"));
 
 /* ── the first button is for the visitor's own browser ── */
-const ua = navigator.userAgent, cta = $("[data-cta]"), more = $("[data-cta-more]");
+const ua = navigator.userAgent, ctas = $$("[data-cta]"), more = $("[data-cta-more]");
+const go = (href, text) => ctas.forEach(c => { c.href = href; c.textContent = text; });
 const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-if (ios) { cta.href = "https://apps.apple.com/il/app/id6767940896"; cta.textContent = T.ios; more.textContent = T["ios.more"]; }
-else if (/Android/.test(ua)) { cta.href = "#get"; cta.textContent = T.android; more.textContent = T["android.more"]; }
-else if (/Firefox\//.test(ua)) { cta.href = "https://addons.mozilla.org/firefox/addon/lemida-lean/"; cta.textContent = T.firefox; more.textContent = T["firefox.more"]; }
+if (ios) { $("#last-cta").prepend($("#last-cta").lastChild); go("https://apps.apple.com/il/app/id6767940896", T.ios); more.textContent = T["ios.more"]; }
+else if (/Android/.test(ua)) { go("#get", T.android); more.textContent = T["android.more"]; }
+else if (/Firefox\//.test(ua)) { go("https://addons.mozilla.org/firefox/addon/lemida-lean/", T.firefox); Object.assign($("[data-ext]"), { href: "https://addons.mozilla.org/firefox/addon/lemida-lean/", textContent: T.firefox }); more.textContent = T["firefox.more"]; }
 }

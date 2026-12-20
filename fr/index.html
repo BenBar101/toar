@@ -69,7 +69,7 @@
       </div>
     </div>
     <div class="duo">
-      <figure class="home"><img src="../img/home.webp" width="640" height="1392" alt="Écran d'accueil d'un iPhone avec deux widgets Toar : les dernières annonces des cours, et les cinq prochains devoirs avec leur date limite"></figure>
+      <figure class="home"><img src="../img/home.webp" width="640" height="1392" alt="L'écran d'accueil d'un iPhone avec deux widgets Toar : l'exercice 7 à rendre demain à 23:59, et en dessous les devoirs suivants avec leur date"></figure>
       <figure class="lock" role="img" aria-label="Écran verrouillé avec un widget du prochain devoir et trois notifications de Toar : un exercice à remettre demain, une nouvelle note et une annonce dans un cours">
         <div class="lk" aria-hidden="true">
           <p class="lk-date" id="lk-date">dimanche 20 décembre</p>
@@ -123,6 +123,7 @@
     <div class="say">
       <h2>Savoir où on en est sans rien ouvrir</h2>
       <p>Des widgets sur l'écran d'accueil et l'écran verrouillé. Une notification pour chaque note et devoir, et un rappel avant l'échéance.</p>
+      <img class="widget" src="../img/widget.webp" width="737" height="351" loading="lazy" alt="Un widget Toar : l'exercice 7 d'algèbre linéaire 1 à rendre demain à 23:59, le projet 3 dans 3 jours et le devoir 5 dans 7 jours">
       <a class="btn" href="https://apps.apple.com/il/app/id6767940896">Voir sur l'App Store</a>
     </div>
     <div class="shots" role="group" aria-label="iPhone">
@@ -143,18 +144,16 @@
     <ol>
       <li><button type="button" aria-pressed="true"><span>Touchez <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> à côté du <b>cours</b></span></button></li>
       <li><button type="button" aria-pressed="false"><span>Cochez <b>les fichiers</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span><b>Et testez-vous.</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Envoyez à votre IA <b>et testez-vous.</b></span></button></li>
     </ol>
     <figure>
       <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="La liste des cours dans l'app, avec le bouton du quiz à côté de chaque cours"><i style="--x:17.3%;--y:20.4%"></i></div>
       <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="L'écran du quiz : dix questions et deux fichiers de la semaine 9 cochés"><i style="--x:91%;--y:61%"></i></div>
       <div class="scr chat">
         <p class="ch-name">Votre IA</p>
-        <p class="ch-files"><span>Cours 9.pdf</span><span>TD 9.pdf</span></p>
-        <p class="ch-n">Question 3 sur 10</p>
-        <p class="ch-q">Une matrice 2×2 a pour valeurs propres 5 et 2. Quel est son déterminant ?</p>
-        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
-        <p class="ch-r" id="reply" role="status" data-yes="Exact. Le déterminant est le produit des valeurs propres. Cours 9, page 4." data-no="Pas tout à fait. Le déterminant est le produit des valeurs propres : 5 × 2 = 10. Cours 9, page 4.">Répondez pour voir la suite</p>
+        <p class="ch-files"><span>Cours 6 : Le cœur.pdf</span><span>TD 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Envoyer">↑</button></div>
       </div>
     </figure>
     <p class="quiz-foot">Dans l'app et l'extension, avec Claude, ChatGPT, Gemini ou une autre IA que vous avez.</p>
@@ -308,8 +307,11 @@
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>Et aussi Zen</span></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone et iPad</b><span>iOS 15 ou plus récent</span></a></li>
-      <li class="soon"><b>Android</b><span>Pas encore en boutique</span></li>
     </ul>
+  </div>
+  <div class="last">
+    <h2>Vous êtes allé jusqu'en bas. Pourquoi ne pas l'essayer ?</h2>
+    <p class="cta" id="last-cta"><a class="btn" data-ext href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">Ajouter à Chrome</a><a class="btn" href="https://apps.apple.com/il/app/id6767940896">Télécharger dans l'App Store</a></p>
   </div>
 </section>
 </main>
@@ -320,7 +322,7 @@
   <details id="accessibility"><summary>Déclaration d'accessibilité</summary><div><p>Nous voulons que chaque étudiant puisse utiliser cette page. Nous l'avons construite selon la norme israélienne d'accessibilité du web SI 5568 et les règles WCAG de niveau AA : on peut la parcourir au clavier ou avec un lecteur d'écran, agrandir le texte et arrêter tout mouvement avec le bouton du haut. La page respecte aussi le réglage « réduire les animations » de votre appareil.</p><p>Les captures sont des images, et chacune a une description en mots. Nous avons fait les vérifications nous-mêmes, sans auditeur externe. Mis à jour le 20 décembre 2026.</p><p>Quelque chose ne vous est pas accessible ? Dites-nous ce qui s'est passé, dans quel navigateur et sur quel appareil, et nous corrigerons :</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
   <p class="marks">Les captures viennent de l'app, avec des données d'exemple. L'écran verrouillé, le chat et les panneaux de l'extension sont des dessins. Moodle, iPhone, iPad, App Store, Chrome, Firefox et les autres noms et marques appartiennent à leurs propriétaires, et ne figurent ici que pour expliquer avec quoi Toar fonctionne.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "Masquer {name}", "own": "Événement personnel", "empty": "Aucun événement à venir. Si seulement.", "e1": "Exercice 7 | Algèbre linéaire 1", "e2": "Devoir 3 : Régression | Introduction aux statistiques", "e3": "Devoir maison 5 | Introduction à l'informatique", "apponly": "{name} : fonctionne dans l'app iPhone et iPad. L'extension ne prend pas encore ce site en charge.", "works": "{name} : fonctionne dans le navigateur, sur iPhone et sur iPad. Installez Toar, allez sur {site} et autorisez-le à y fonctionner.", "install": "Installer", "ios": "Télécharger dans l'App Store", "ios.more": "Il y a aussi une extension pour Chrome et Firefox", "android": "Comment l'installer", "android.more": "Pas encore d'app Android. Sur ordinateur, il y a une extension", "firefox": "Ajouter à Firefox", "firefox.more": "Aussi pour Chrome, iPhone et iPad", "free": "Gratuit"}</script>
+<script type="application/json" id="words">{"hide": "Masquer {name}", "own": "Événement personnel", "empty": "Aucun événement à venir. Si seulement.", "e1": "Exercice 7 | Algèbre linéaire 1", "e2": "Devoir 3 : Régression | Introduction aux statistiques", "e3": "Devoir maison 5 | Introduction à l'informatique", "apponly": "{name} : fonctionne dans l'app iPhone et iPad. L'extension ne prend pas encore ce site en charge.", "works": "{name} : fonctionne dans le navigateur, sur iPhone et sur iPad. Installez Toar, allez sur {site} et autorisez-le à y fonctionner.", "install": "Installer", "ios": "Télécharger dans l'App Store", "ios.more": "Il y a aussi une extension pour Chrome et Firefox", "android": "Comment l'installer", "android.more": "Pas encore d'app Android. Sur ordinateur, il y a une extension", "firefox": "Ajouter à Firefox", "firefox.more": "Aussi pour Chrome, iPhone et iPad", "q1": "Pourquoi la paroi du ventricule gauche est-elle plus épaisse que celle du droit ? | Parce qu'il envoie le sang dans tout le corps, contre une pression plus forte | + | Le ventricule gauche pousse le sang dans tout le corps contre environ 120 mmHg ; le droit seulement vers les poumons, à environ 25. Cours 6 : Le cœur.pdf, page 3.", "q2": "Le volume d'éjection est de 70 ml et la fréquence cardiaque de 72 par minute. Quel est le débit cardiaque ? | Environ 7 litres par minute | - | Débit cardiaque = volume d'éjection × fréquence : 70 × 72 ≈ 5 040 ml, soit environ 5 litres par minute. TD 6.pdf, exercice 1.", "q3": "Que représente l'onde P de l'ECG, et pourquoi vient-elle avant le complexe QRS ?", "qok": "Exact.", "qno": "Pas tout à fait.", "qagain": "Recommencer", "qn": "Question {n} sur 10", "qtype": "Écrivez une réponse", "qsend": "Envoyer", "free": "Gratuit"}</script>
 <script src="../app.js"></script>
 <script src="../visits.js"></script>
 </body>

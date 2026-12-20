@@ -69,7 +69,7 @@
       </div>
     </div>
     <div class="duo">
-      <figure class="home"><img src="../img/home.webp" width="640" height="1392" alt="An iPhone Home Screen with two Toar widgets: the latest course announcements, and the next five assignments with each one's deadline"></figure>
+      <figure class="home"><img src="../img/home.webp" width="640" height="1392" alt="An iPhone Home Screen with two Toar widgets: exercise 7 due tomorrow at 23:59, and the next assignments below it with their dates"></figure>
       <figure class="lock" role="img" aria-label="A Lock Screen with a widget for the next assignment and three Toar notifications: an exercise due tomorrow, a new grade and a course announcement">
         <div class="lk" aria-hidden="true">
           <p class="lk-date" id="lk-date">Sunday 20 December</p>
@@ -123,6 +123,7 @@
     <div class="say">
       <h2>Know what's going on without opening a thing</h2>
       <p>Widgets on your Home and Lock Screen. A notification for every grade and assignment, and a reminder before the deadline.</p>
+      <img class="widget" src="../img/widget.webp" width="737" height="351" loading="lazy" alt="A Toar widget: exercise 7 in Linear Algebra 1 due tomorrow at 23:59, project 3 in 3 days and homework 5 in 7 days">
       <a class="btn" href="https://apps.apple.com/il/app/id6767940896">Get it on the App Store</a>
     </div>
     <div class="shots" role="group" aria-label="iPhone">
@@ -143,18 +144,16 @@
     <ol>
       <li><button type="button" aria-pressed="true"><span>Tap <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> next to <b>the course</b></span></button></li>
       <li><button type="button" aria-pressed="false"><span>Tick <b>the material</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span><b>Get quizzed.</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Send to your AI. <b>Get quizzed.</b></span></button></li>
     </ol>
     <figure>
       <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="The course list in the app, with the quiz button next to each course"><i style="--x:17.3%;--y:20.4%"></i></div>
       <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="The quiz screen: ten questions, and two files from week 9 ticked"><i style="--x:91%;--y:61%"></i></div>
       <div class="scr chat">
         <p class="ch-name">Your AI</p>
-        <p class="ch-files"><span>Lecture 9.pdf</span><span>Tutorial 9.pdf</span></p>
-        <p class="ch-n">Question 3 of 10</p>
-        <p class="ch-q">A 2×2 matrix has eigenvalues 5 and 2. What is its determinant?</p>
-        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
-        <p class="ch-r" id="reply" role="status" data-yes="Correct. The determinant is the product of the eigenvalues. Lecture 9, page 4." data-no="Not quite. The determinant is the product of the eigenvalues: 5 × 2 = 10. Lecture 9, page 4.">Answer and see what happens</p>
+        <p class="ch-files"><span>Lecture 6: The heart.pdf</span><span>Tutorial 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Send">↑</button></div>
       </div>
     </figure>
     <p class="quiz-foot">In the app and the extension, with Claude, ChatGPT, Gemini or another AI you have.</p>
@@ -308,8 +307,11 @@
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>Also Zen</span></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone and iPad</b><span>iOS 15 and later</span></a></li>
-      <li class="soon"><b>Android</b><span>Not in the store yet</span></li>
     </ul>
+  </div>
+  <div class="last">
+    <h2>You scrolled all the way down. Why not just try it?</h2>
+    <p class="cta" id="last-cta"><a class="btn" data-ext href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">Add to Chrome</a><a class="btn" href="https://apps.apple.com/il/app/id6767940896">Download on the App Store</a></p>
   </div>
 </section>
 </main>
@@ -320,7 +322,7 @@
   <details id="accessibility"><summary>Accessibility statement</summary><div><p>We want every student to be able to use this page. We built it to the Israeli web accessibility standard, SI 5568, and the WCAG guidelines at level AA: you can move through it with a keyboard or a screen reader, enlarge the text, and stop all motion with the button at the top. The page also follows your device's “reduce motion” setting.</p><p>The screenshots are images, and each one has a description in words. We did the testing ourselves; it was not done by an outside accessibility auditor. Updated 20 December 2026.</p><p>Is something not accessible to you? Tell us what happened, and in which browser and device, and we'll fix it:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
   <p class="marks">The screenshots are from the app, with sample data. The Lock Screen, the chat and the extension's panels are drawings. Moodle, iPhone, iPad, App Store, Chrome, Firefox and the other names and marks belong to their owners, and appear here only to explain what Toar works with.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "Hide {name}", "own": "Personal event", "empty": "No upcoming events. We should all be so lucky.", "e1": "Exercise 7 | Linear Algebra 1", "e2": "Assignment 3: Regression | Introduction to Statistics", "e3": "Homework 5 | Introduction to Computer Science", "apponly": "{name}: works in the iPhone and iPad app. The browser extension doesn't support this site yet.", "works": "{name}: works in the browser, on iPhone and on iPad. Install it, go to {site} and allow Toar to work there.", "install": "Install", "ios": "Download on the App Store", "ios.more": "There's also an extension for Chrome and Firefox", "android": "How to install", "android.more": "No Android app yet. On a computer there's an extension", "firefox": "Add to Firefox", "firefox.more": "Also for Chrome, iPhone and iPad", "free": "Free"}</script>
+<script type="application/json" id="words">{"hide": "Hide {name}", "own": "Personal event", "empty": "No upcoming events. We should all be so lucky.", "e1": "Exercise 7 | Linear Algebra 1", "e2": "Assignment 3: Regression | Introduction to Statistics", "e3": "Homework 5 | Introduction to Computer Science", "apponly": "{name}: works in the iPhone and iPad app. The browser extension doesn't support this site yet.", "works": "{name}: works in the browser, on iPhone and on iPad. Install it, go to {site} and allow Toar to work there.", "install": "Install", "ios": "Download on the App Store", "ios.more": "There's also an extension for Chrome and Firefox", "android": "How to install", "android.more": "No Android app yet. On a computer there's an extension", "firefox": "Add to Firefox", "firefox.more": "Also for Chrome, iPhone and iPad", "q1": "Why is the wall of the left ventricle thicker than the right one? | Because it pumps blood to the whole body, against higher pressure | + | The left ventricle pushes blood to the whole body against about 120 mmHg; the right one only to the lungs, at about 25. Lecture 6: The heart.pdf, page 3.", "q2": "Stroke volume is 70 ml and heart rate 72 a minute. What is the cardiac output? | About 7 litres a minute | - | Cardiac output = stroke volume × heart rate: 70 × 72 ≈ 5,040 ml, so about 5 litres a minute. Tutorial 6.pdf, exercise 1.", "q3": "What does the P wave on an ECG show, and why does it come before the QRS complex?", "qok": "Correct.", "qno": "Not quite.", "qagain": "From the start", "qn": "Question {n} of 10", "qtype": "Type an answer", "qsend": "Send", "free": "Free"}</script>
 <script src="../app.js"></script>
 <script src="../visits.js"></script>
 </body>
