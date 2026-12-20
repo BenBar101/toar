@@ -39,6 +39,10 @@ document.addEventListener("click", e => {
 /* the pictures of the two parts most people jump to are ready before they ask */
 addEventListener("load", () => { if (!navigator.connection?.saveData) (window.requestIdleCallback || setTimeout)(() => ["iphone", "ipad"].forEach(id => eager(document.getElementById(id)))); });
 
+/* on a phone the three screens slide sideways, with the arrow keys as well */
+const shots = $(".shots");
+new ResizeObserver(() => { shots.tabIndex = shots.scrollWidth > shots.clientWidth + 1 ? 0 : -1; }).observe(shots);
+
 /* ── languages: the choice is remembered on this device, and the visitor stays at the same part ── */
 const langs = $("#lang");
 langs.addEventListener("click", e => {
@@ -53,7 +57,7 @@ langs.addEventListener("keydown", e => { if (e.key === "Escape" && langs.open) {
 $("#lk-date").textContent = new Date().toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" });
 
 /* ── the events, dated from today so "tomorrow" is always tomorrow ── */
-const EVENTS = [1, 3, 7, 10].map((days, i) => [days, ...T["e" + (i + 1)].split(" | ")]);
+const EVENTS = [1, 3, 7].map((days, i) => [days, ...T["e" + (i + 1)].split(" | ")]);
 const when = days => { const t = new Intl.RelativeTimeFormat(LOCALE, { numeric: "auto" }).format(days, "day"); return t[0].toLocaleUpperCase(LANG) + t.slice(1); };
 const dayFrom = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
 function card([days, name, course], hide) {
