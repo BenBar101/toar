@@ -118,6 +118,7 @@ for (const box of $$(".share")) {
     steps.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
     screens.forEach((s, i) => s.classList.toggle("on", i === n));
     if (auto && n < steps.length - 1) playing = setTimeout(() => show(n + 1, true), 2800);
+    box.dispatchEvent(new CustomEvent("step", { detail: n }));
   };
   steps.forEach((b, i) => b.onclick = () => { chosen = true; box.querySelector("figure").ariaLive = "polite"; show(i); });
   onMotion.push(() => { if (calm()) { clearTimeout(playing); box.classList.remove("auto"); chosen = true; } });
@@ -133,29 +134,52 @@ for (const box of $$(".share")) {
 
 /* ── the quiz, as the student's own AI runs it: one open question at a time, an answer typed,
    then right or not, why, and where in the files it is. A drawing: the answers are sample ones. ── */
-const quiz = $("#quiz"), draft = $("#draft"), send = $("#send");
-let turn = 0;
+const quiz = $("#quiz"), draft = $("#draft"), send = $("#send"), finger = $(".ch-tap");
+let turn = 0, timers = [];
+const later = (ms, f) => timers.push(setTimeout(f, ms));
+const stop = () => { timers.forEach(clearTimeout); timers = []; finger.classList.remove("go"); };
 const bubble = (cls, ...parts) => { const p = document.createElement("p"); p.className = cls; p.append(...parts); quiz.append(p); quiz.parentElement.scrollTop = 1e6; return p; };
 function asks(n) {
   const [question] = T["q" + n].split(" | ");
   bubble("ch-ai", Object.assign(document.createElement("small"), { textContent: say(T.qn, { n }) }), question);
 }
-function ready() {
+/* the box holds the sample answer, ready to send; while the quiz plays itself it starts empty and is typed */
+function ready(empty) {
   const next = T["q" + (turn + 1)].split(" | ");
-  draft.textContent = next[1] || T.qtype; draft.classList.toggle("empty", !next[1]);
+  draft.textContent = next[1] && !empty ? next[1] : T.qtype; draft.classList.toggle("empty", !next[1] || !!empty);
   send.textContent = next[1] ? "↑" : "↺"; send.ariaLabel = next[1] ? T.qsend : T.qagain;
 }
-function start() { quiz.replaceChildren(); turn = 0; asks(1); ready(); }
-send.onclick = () => {
-  const [, answer, mark, why] = T["q" + (turn + 1)].split(" | ");
-  if (!answer) return start();
-  bubble("ch-me", answer);
+function start(empty) { quiz.replaceChildren(); turn = 0; asks(1); ready(empty); }
+function answer(empty) {
+  const [, said, mark, why] = T["q" + (turn + 1)].split(" | ");
+  if (!said) return start();
+  bubble("ch-me", said);
   draft.textContent = ""; send.disabled = true;
-  setTimeout(() => {
+  later(calm() ? 0 : 700, () => {
     bubble("ch-ai", Object.assign(document.createElement("b"), { textContent: (mark === "+" ? T.qok : T.qno) + " " }), why);
-    asks(++turn + 1); ready(); send.disabled = false;
-  }, calm() ? 0 : 700);
-};
+    asks(++turn + 1); ready(empty); send.disabled = false;
+  });
+}
+send.onclick = () => { stop(); answer(); };
+function play() {
+  stop(); start(true);
+  const round = () => {
+    const said = T["q" + (turn + 1)].split(" | ")[1];
+    if (!said) return ready();
+    let n = 0;
+    const type = () => {
+      draft.classList.remove("empty"); draft.textContent = said.slice(0, ++n);
+      if (n < said.length) return later(32, type);
+      finger.style.left = send.offsetLeft + send.offsetWidth / 2 + "px"; finger.style.top = send.offsetTop + send.offsetHeight / 2 + "px";
+      later(250, () => finger.classList.add("go"));
+      later(1000, () => { finger.classList.remove("go"); answer(true); later(3600, round); });
+    };
+    later(1100, type);
+  };
+  round();
+}
+$("#coach .share").addEventListener("step", e => { if (e.detail === 2 && !calm()) play(); else { stop(); if (!quiz.children.length || send.disabled) start(); } });
+onMotion.push(() => { if (calm()) { stop(); start(); } });
 start();
 
 /* ── institutions: the page wears the scheme Toar wears there ── */

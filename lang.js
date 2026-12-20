@@ -3,7 +3,7 @@
    speaks, else English. A browser that puts English first but also lists Hebrew gets Hebrew: in Israel that is
    mostly a Hebrew reader whose device came in English. A link to one language's page always stays there. */
 (() => {
-  const page = document.documentElement, main = !document.currentScript.getAttribute("src").startsWith("../");
+  const page = document.documentElement, main = @@MAIN@@;
   const speaks = ["he", "en", "ar", "ru", "es", "fr", "hi", "zh"];
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   if (read("toar-still")) page.classList.add("still");
