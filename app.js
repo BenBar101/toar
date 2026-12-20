@@ -72,24 +72,23 @@ $("#next").onclick = () => goTo(at + 1);
 $("#read").onclick = () => { $$("#c-list .fresh").forEach(x => { x.className = ""; x.querySelector("small").remove(); }); $(".c-bar").hidden = true; clist.focus({ preventScroll: true }); };
 goTo(1, "instant");
 
-/* ── the file check: the product's own warnings ── */
-const old = dayFrom(-18).toLocaleDateString("he-IL", { day: "numeric", month: "short", year: "numeric" });
-const now = () => new Date().toLocaleTimeString("he-IL");
-const VERDICTS = {
-  old: ["hm", "הקובץ הזה כבר הוגש ל-תרגיל 6", "Toar מזהיר, וההחלטה שלכם. אפשר להגיש בכל זאת."],
-  type: ["bad", "תרגיל 7.docx: המטלה מקבלת רק ‎.pdf", "הקובץ לא נשלח."],
-  stale: ["hm", `נערך לאחרונה ב-${old}. זו הגרסה האחרונה?`, "Toar מזהיר, וההחלטה שלכם. אפשר להגיש בכל זאת."],
-  good: ["good", "קבלת הגשה", () => `תרגיל 7.pdf, הוגש היום בשעה ${now()}. מצב במודל: הוגש.`],
-};
-function judge(button) {
-  $$("#files button").forEach(b => b.setAttribute("aria-pressed", b === button));
-  const [kind, head, text] = VERDICTS[button.dataset.f];
-  const box = $("#verdict");
-  box.className = "verdict " + kind;
-  box.replaceChildren(el("b", { textContent: head }), el("p", { className: "small", textContent: typeof text === "function" ? text() : text }));
+/* ── handing in from the iPad: four real screens, played once when they come into view ── */
+const steps = $$("#share button"), screens = $$("#share .scr");
+let playing;
+function showStep(n, auto) {
+  clearTimeout(playing);
+  $("#share").classList.toggle("auto", !!auto);
+  steps.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+  screens.forEach((s, i) => s.classList.toggle("on", i === n));
+  if (auto && n < steps.length - 1) playing = setTimeout(() => showStep(n + 1, true), 2800);
 }
-$$("#files button").forEach(b => b.onclick = () => judge(b));
-judge($('#files [data-f="old"]'));
+let chosen = false;
+steps.forEach((b, i) => b.onclick = () => { chosen = true; showStep(i); });
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const ready = () => Promise.allSettled($$("#share img").map(i => { i.loading = "eager"; return i.decode(); }));
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); ready().then(() => chosen || showStep(0, true)); } }, { threshold: .6 });
+  seen.observe($("#share figure"));
+}
 
 /* ── institutions: the page wears the scheme Toar wears there ── */
 const SCHEMES = { green: ["#0f6b55", "#0f6b55", "#e6f3ef", "#cfe6df"], navyGold: ["#002147", "#0b3a75", "#e8eef7", "#c9d4e1"], royalMint: ["#0f2d96", "#0f2d96", "#e9edfb", "#cad1e8"], orange: ["#be550c", "#b44d09", "#fdf0e5", "#eed8c9"], sky: ["#1477c9", "#0a6cc4", "#e5f2fd", "#c9dff2"], crimson: ["#b0052a", "#b0052a", "#fde8eb", "#eec8d0"], indigo: ["#3e48ce", "#3a43c4", "#eceefc", "#d4d6f2"], teal: ["#0a7880", "#0a7880", "#e2f4f5", "#c9e1e3"], blue: ["#1d4ed8", "#1d4ed8", "#e8efff", "#cdd8f6"], purple: ["#6d28d9", "#6d28d9", "#f1eaff", "#dfd0f7"] };

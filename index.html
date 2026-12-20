@@ -139,18 +139,27 @@
 <section class="pad" id="ipad">
   <div class="wrap">
     <p class="where">אייפד</p>
-    <div class="share">
-      <h2>סיימתם עם שיעורי הבית באייפד?</h2>
+    <h2>סיימתם עם שיעורי הבית באייפד?</h2>
+    <div class="share" id="share">
       <ol>
-        <li><span>תלחצו על <b>שתף</b></span></li>
-        <li><span>תבחרו <b>Toar</b> ואת המטלה</span></li>
-        <li><b>והגשתם.</b></li>
+        <li><button type="button" aria-pressed="true"><span>תלחצו על <b>שתף</b></span></button></li>
+        <li><button type="button" aria-pressed="false"><span>תבחרו <b>Toar</b></span></button></li>
+        <li><button type="button" aria-pressed="false"><span>תבחרו את <b>המטלה</b></span></button></li>
+        <li><button type="button" aria-pressed="false"><span><b>והגשתם.</b></span></button></li>
       </ol>
+      <figure>
+        <div class="scr t1 on"><img src="img/hw1.webp" width="1600" height="1112" loading="lazy" alt="תרגיל פתור בכתב יד פתוח באייפד, עם כפתור השיתוף למעלה"><i></i></div>
+        <div class="scr t2"><img src="img/hw2.webp" width="1600" height="1112" loading="lazy" alt="חלון השיתוף של האייפד, ו-Toar ראשון ברשימת האפליקציות"><i></i></div>
+        <div class="scr t3"><img src="img/hw3.webp" width="1600" height="1112" loading="lazy" alt="Toar מציג את הקובץ תרגיל 7.pdf ושואל לאיזו מטלה להגיש אותו"><i></i></div>
+        <div class="scr t4"><img src="img/hw4.webp" width="1600" height="1112" loading="lazy" alt="Toar מאשר: ההגשה נשמרה ב-Moodle, וקבלה נשמרה במכשיר"></div>
+      </figure>
     </div>
-    <p class="share-note">מ-GoodNotes, מ-Notability, מ-Files או מכל אפליקציה שיודעת לשתף קובץ. באייפון זה עובד אותו דבר.</p>
-    <figure><img src="img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar באייפד: רשימת הקורסים בצד, נושאי הקורס לידה, והקורס עצמו פתוח על הפריטים החדשים"></figure>
-    <p class="pad-note"><b>ויש בו מקום להכול.</b> הקורסים נשארים בצד, נושאי הקורס לידם, והחומר פתוח באמצע. עובד גם לצד אפליקציה אחרת, ועם קיצורי מקלדת.</p>
-    <p class="fine">צילומי המסך הם מהאפליקציה, עם נתונים לדוגמה. מסך הנעילה בראש הדף הוא איור לפי האפליקציה.</p>
+    <p class="share-note">מ-GoodNotes, מ-Notability, מ-Files או מכל אפליקציה שיודעת לשתף קובץ, וגם באייפון. אם במטלה יש הצהרה למלא, היא נפתחת לכם לפני ההגשה.</p>
+    <div class="room">
+      <div><h3>ויש בו מקום להכול</h3><p>הקורסים נשארים בצד, נושאי הקורס לידם, והחומר פתוח באמצע. עובד גם לצד אפליקציה אחרת, ועם קיצורי מקלדת.</p></div>
+      <figure><img src="img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar באייפד: רשימת הקורסים בצד, נושאי הקורס לידה, והקורס עצמו פתוח על הפריטים החדשים"></figure>
+    </div>
+    <p class="fine">צילומי המסך הם מהאפליקציה, עם נתונים לדוגמה, ושום תרגיל לא הוגש באמת. מסך הנעילה בראש הדף הוא איור לפי האפליקציה.</p>
   </div>
 </section>
 
@@ -172,25 +181,6 @@
     </article>
 
     <article class="f flip">
-      <div class="f-text">
-        <h2>בטוחים שזה הקובץ הנכון?</h2>
-        <p>לפני ההגשה Toar בודק את הקובץ: אם כבר שלחתם אותו למטלה אחרת, אם זו גרסה ישנה, אם ה-PDF פגום או אם המטלה בכלל לא מקבלת את הסוג הזה.</p>
-        <p>אחרי ההגשה נשמרת אצלכם קבלה עם השעה, הקבצים ומה שהמודל עצמו רשם.</p>
-        <p class="try">נסו: בחרו קובץ להגשה.</p>
-      </div>
-      <div class="demo submit">
-        <p class="d-title">תרגיל 7 <small>אלגברה לינארית 1</small></p>
-        <div class="files" id="files" role="group" aria-label="קבצים לבחירה">
-          <button data-f="old">תרגיל 6.pdf</button>
-          <button data-f="type">תרגיל 7.docx</button>
-          <button data-f="stale">תרגיל 7 טיוטה.pdf</button>
-          <button data-f="good">תרגיל 7.pdf</button>
-        </div>
-        <div class="verdict" id="verdict" aria-live="polite"></div>
-      </div>
-    </article>
-
-    <article class="f">
       <div class="f-text">
         <h2>תקועים על סעיף ג'?</h2>
         <p>מסמנים את חומרי הקורס, ו-Toar פותח את ה-AI שאתם כבר משתמשים בו (Claude, ChatGPT או Gemini), מצרף את הקבצים וכותב את ההנחיות.</p>
