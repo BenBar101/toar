@@ -40,6 +40,7 @@
   </a>
   <nav aria-label="في هذه الصفحة">
     <a href="#iphone">iPhone</a>
+    <a href="#coach">امتحان</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">الإضافة</a>
     <a href="#calendar">التقويم</a>
@@ -125,10 +126,37 @@
     </div>
     <div class="shots" role="group" aria-label="iPhone">
       <div><figure><img src="../img/events.webp" width="640" height="1392" loading="lazy" alt="شاشة الأحداث في التطبيق: سُلّمت مهمة واحدة من خمس، والوقت المتبقي للتسليم التالي، وتحتها تمرين 7 وموعده غدًا مع زر تسليم"></figure><p>ما سلّمته، وما التالي</p></div>
-      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="مساق في التطبيق مع علامات تبويب للمواد والتسليمات والعلامات، مفتوح على الأسبوع 9 والمحاضرة الجديدة معلَّمة"></figure><p>كل مساق مفتوح على الجديد</p></div>
+      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="مساق في التطبيق مع علامات تبويب للمواد والتسليمات والعلامات، مفتوح على الأسبوع 9"></figure><p>المواد والتسليمات والعلامات لكل مساق</p></div>
       <div><figure><img src="../img/grades.webp" width="640" height="1392" loading="lazy" alt="شاشة العلامات: آخر علامة بخط كبير، وما ينتظر التصحيح، والعلامات السابقة"></figure><p>آخر علامة، مع الملاحظات</p></div>
     </div>
     <p class="fine">لقطات الشاشة بالعبرية حاليًا. التطبيق نفسه يعمل بالعربية أيضًا.</p>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>مادة المساق تتحول إلى امتحان قصير</h2>
+      <p>تختار محاضرات وتمارين، فيمتحنك فيها الذكاء الاصطناعي الذي تستخدمه: سؤالًا بعد سؤال، مع التصحيح ورقم الصفحة.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>اضغط <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> بجانب <b>المساق</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>اختر <b>المادة</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span><b>وابدأ الامتحان.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="قائمة المساقات في التطبيق، مع زر الامتحان القصير بجانب كل مساق"><i style="--x:17.3%;--y:20.4%"></i></div>
+      <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="شاشة الامتحان القصير: عشرة أسئلة، وملفان من الأسبوع 9 محدَّدان"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">الذكاء الاصطناعي لديك</p>
+        <p class="ch-files"><span>محاضرة 9.pdf</span><span>تمرين صفّي 9.pdf</span></p>
+        <p class="ch-n">السؤال 3 من 10</p>
+        <p class="ch-q">لمصفوفة 2×2 قيمتان ذاتيتان هما 5 و2. ما محدِّدتها؟</p>
+        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
+        <p class="ch-r" id="reply" role="status" data-yes="صحيح. المحدِّدة هي حاصل ضرب القيم الذاتية. محاضرة 9، صفحة 4." data-no="ليس تمامًا. المحدِّدة هي حاصل ضرب القيم الذاتية: 5 × 2 = 10. محاضرة 9، صفحة 4.">أجب وشاهد ما يحدث</p>
+      </div>
+    </figure>
+    <p class="quiz-foot">في التطبيق والإضافة، مع Claude أو ChatGPT أو Gemini أو أي ذكاء اصطناعي لديك.</p>
   </div>
 </section>
 
@@ -154,43 +182,24 @@
     </div>
     <div class="room">
       <h3>وفيه متّسع لكل شيء</h3>
-      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="‏Toar على iPad: قائمة المساقات في الجانب، ومواضيع المساق بجانبها، والمساق نفسه مفتوح على العناصر الجديدة"></figure>
+      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="‏Toar على iPad: قائمة المساقات في الجانب، ومواضيع المساق بجانبها، والمساق نفسه مفتوح على مواده"></figure>
     </div>
-  </div>
-</section>
-
-<section class="coach" id="coach">
-  <div class="wrap share">
-    <div class="coach-head">
-      <h2>عالق في البند ج؟</h2>
-      <p>يحصل الذكاء الاصطناعي الذي تستخدمه على المهمة والمادة والمسودة، فيدرّبك بدل أن يحل عنك.</p>
-    </div>
-    <ol>
-        <li><button type="button" aria-pressed="true"><span>اضغط على <b>اسأل المدرّب</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>اختر <b>الذكاء الاصطناعي والملفات</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>شارك، <b>وكل شيء مكتوب مسبقًا</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span><b>تلميح، لا حلّ.</b></span></button></li>
-    </ol>
-    <figure>
-        <div class="scr c1 on"><img src="../img/coach1.webp" width="780" height="1696" loading="lazy" alt="المهمة تمرين 7 في التطبيق: المسودة مرفقة، وتحتها زر اسأل المدرّب"><i style="--x:20%;--y:50.8%"></i></div>
-        <div class="scr c2"><img src="../img/coach2.webp" width="780" height="1696" loading="lazy" alt="شاشة المدرّب: اختير Claude، وقُرئت تعليمات المهمة، وحُدّدت ملفات من المساق"><i style="--x:90%;--y:84.6%"></i></div>
-        <div class="scr c3"><img src="../img/coach3.webp" width="780" height="1696" loading="lazy" alt="المحادثة مع الملفات والتعليمات التي كتبها Toar، ومنها: لا تكتب المهمة بدلًا مني"><i style="--x:13.6%;--y:92.4%"></i></div>
-        <div class="scr c4"><img src="../img/coach4.webp" width="780" height="1696" loading="lazy" alt="إجابة للتوضيح: البندان أ وب صحيحان، وسؤال يساعدك على التقدم في البند ج"></div>
-    </figure>
-    <p class="coach-foot">مع Claude أو ChatGPT أو Gemini أو غيرها. لا يُرسل شيء حتى تضغط إرسال.</p>
   </div>
 </section>
 
 <section class="features" id="extension">
   <div class="wrap">
-    <div>
-      <h2>تدخل إلى المساق فتصل إلى الجديد</h2>
-      <p>كل جديد معلَّم، وتنتقل من واحد إلى آخر. جرّب.</p>
+    <div class="say">
+      <h2>Moodle نفسه، لكن مرتّب</h2>
+      <p>تدخل إلى موقع المساقات كالمعتاد، فتجد المهام والمساقات والإعلانات في صفحة واحدة.</p>
     </div>
-    <div class="demo course">
-      <p class="d-title">الجبر الخطي 1</p>
-      <div class="c-bar"><button type="button" id="next"><span>3 عناصر جديدة</span> <b id="c-at" dir="ltr">1/3</b></button><button type="button" id="read">تعليم كمقروء</button></div>
-      <div class="c-list" id="c-list" tabindex="0" role="group" aria-label="عناصر المساق"></div>
+    <div class="board" role="img" aria-label="رسم للصفحة الرئيسية في Moodle مع الإضافة: المهام القادمة حسب الموعد والمساقات وآخر الإعلانات">
+      <div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">moodle</span></div>
+      <div class="b-page" aria-hidden="true">
+        <div class="b-box b-main"><div class="t-head">▼ الأحداث القادمة</div><div class="t-list" id="board"></div></div>
+        <div class="b-box"><div class="t-head">▼ مساقاتي</div><ul><li>الجبر الخطي 1</li><li>مقدمة في الإحصاء</li><li>مقدمة في علم الحاسوب</li><li>علم النفس الاجتماعي</li></ul></div>
+        <div class="b-box"><div class="t-head">▼ آخر الإعلانات</div><ul><li>ساعة الاستقبال هذا الأسبوع يوم الأربعاء</li><li>لا درس يوم الخميس</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -309,9 +318,9 @@
   <p>‏Toar أداة مستقلة وغير رسمية. لا تتبع Moodle ولا أي مؤسسة تعليمية، ولم تُعتمد من قبلهم.</p>
   <p><a href="mailto:benbar101@gmail.com">تواصل معنا</a> · <a href="https://benbar101.github.io/lemida-lean-privacy/">الخصوصية</a></p>
   <details id="accessibility"><summary>بيان إمكانية الوصول</summary><div><p>نريد أن يتمكن كل طالب من استخدام هذه الصفحة. بنيناها وفق المعيار الإسرائيلي لإتاحة المواقع 5568 وإرشادات WCAG بالمستوى AA: يمكن التنقل فيها بلوحة المفاتيح وبقارئ الشاشة، وتكبير النص، وإيقاف كل الحركة بالزر في أعلى الصفحة. وتراعي الصفحة أيضًا إعداد «تقليل الحركة» في جهازك.</p><p>لقطات الشاشة صور، ولكل منها وصف بالكلمات. أجرينا الفحص بأنفسنا، ولم يُجرِه مدقّق خارجي لإمكانية الوصول. حُدّث في 20 ديسمبر 2026.</p><p>هل هناك ما يتعذر عليك الوصول إليه؟ اكتب لنا ماذا حدث، وفي أي متصفح وجهاز، وسنصلحه:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
-  <p class="marks">لقطات الشاشة من التطبيق، مع بيانات للتوضيح. شاشة القفل والمحادثة رسمان توضيحيان. أسماء وعلامات Moodle وiPhone وiPad وApp Store وChrome وFirefox وغيرها ملك لأصحابها، وتظهر هنا فقط لتوضيح ما يعمل معه Toar.</p>
+  <p class="marks">لقطات الشاشة من التطبيق، مع بيانات للتوضيح. شاشة القفل والمحادثة وصفحة Moodle رسوم توضيحية. أسماء وعلامات Moodle وiPhone وiPad وApp Store وChrome وFirefox وغيرها ملك لأصحابها، وتظهر هنا فقط لتوضيح ما يعمل معه Toar.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "إخفاء {name}", "own": "حدث شخصي", "empty": "لا أحداث قادمة. يا ليت.", "e1": "تمرين 7 | الجبر الخطي 1", "e2": "وظيفة 3: الانحدار | مقدمة في الإحصاء", "e3": "وظيفة بيتية 5 | مقدمة في علم الحاسوب", "fresh": "جديد", "c1": "الأسبوع 7: الضرب الداخلي | محاضرة 7 | تمرين صفّي 7 | تسجيل المحاضرة", "c2": "الأسبوع 8: التقطير | محاضرة 8: التقطير | تمرين صفّي 8 | *حل تمرين 6", "c3": "الأسبوع 9: القيم الذاتية | *محاضرة 9: القيم الذاتية | *تمرين 7 | تسجيل المحاضرة", "c4": "امتحانات | امتحان للتدرّب 2025 | امتحان للتدرّب 2024", "apponly": "{name}: يعمل في تطبيق iPhone وiPad. إضافة المتصفح لا تدعم هذا الموقع بعد.", "works": "{name}: يعمل في المتصفح وعلى iPhone وiPad. ثبّته، وادخل إلى {site}، واسمح لـ Toar بالعمل هناك.", "install": "التثبيت", "ios": "التنزيل من App Store", "ios.more": "هناك أيضًا إضافة لـ Chrome وFirefox", "android": "كيف أثبّته", "android.more": "لا يوجد تطبيق Android بعد. على الحاسوب توجد إضافة", "firefox": "الإضافة إلى Firefox", "firefox.more": "متوفر أيضًا لـ Chrome وiPhone وiPad", "free": "مجانًا"}</script>
+<script type="application/json" id="words">{"hide": "إخفاء {name}", "own": "حدث شخصي", "empty": "لا أحداث قادمة. يا ليت.", "e1": "تمرين 7 | الجبر الخطي 1", "e2": "وظيفة 3: الانحدار | مقدمة في الإحصاء", "e3": "وظيفة بيتية 5 | مقدمة في علم الحاسوب", "apponly": "{name}: يعمل في تطبيق iPhone وiPad. إضافة المتصفح لا تدعم هذا الموقع بعد.", "works": "{name}: يعمل في المتصفح وعلى iPhone وiPad. ثبّته، وادخل إلى {site}، واسمح لـ Toar بالعمل هناك.", "install": "التثبيت", "ios": "التنزيل من App Store", "ios.more": "هناك أيضًا إضافة لـ Chrome وFirefox", "android": "كيف أثبّته", "android.more": "لا يوجد تطبيق Android بعد. على الحاسوب توجد إضافة", "firefox": "الإضافة إلى Firefox", "firefox.more": "متوفر أيضًا لـ Chrome وiPhone وiPad", "free": "مجانًا"}</script>
 <script src="../app.js"></script>
 <script src="../visits.js"></script>
 </body>

@@ -40,6 +40,7 @@
   </a>
   <nav aria-label="इस पेज पर">
     <a href="#iphone">iPhone</a>
+    <a href="#coach">क्विज़</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">एक्सटेंशन</a>
     <a href="#calendar">कैलेंडर</a>
@@ -125,10 +126,37 @@
     </div>
     <div class="shots" role="group" aria-label="iPhone">
       <div><figure><img src="../img/events.webp" width="640" height="1392" loading="lazy" alt="ऐप की इवेंट स्क्रीन: पाँच में से एक असाइनमेंट जमा, अगले के लिए बचा समय, और नीचे कल का अभ्यास 7 जमा करने के बटन के साथ"></figure><p>क्या जमा हुआ, और आगे क्या है</p></div>
-      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="ऐप में एक कोर्स, सामग्री, सबमिशन और ग्रेड के टैब के साथ, सप्ताह 9 पर खुला और नया लेक्चर चिह्नित"></figure><p>हर कोर्स नई चीज़ों पर खुला</p></div>
+      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="ऐप में एक कोर्स, सामग्री, सबमिशन और ग्रेड के टैब के साथ, सप्ताह 9 पर खुला"></figure><p>हर कोर्स की सामग्री, सबमिशन और ग्रेड</p></div>
       <div><figure><img src="../img/grades.webp" width="640" height="1392" loading="lazy" alt="ग्रेड स्क्रीन: सबसे नया ग्रेड बड़े अक्षरों में, जाँच के इंतज़ार वाले काम और पिछले ग्रेड"></figure><p>सबसे नया ग्रेड, टिप्पणी के साथ</p></div>
     </div>
     <p class="fine">अभी स्क्रीनशॉट हिब्रू में हैं। ऐप हिन्दी में भी चलता है।</p>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>कोर्स की सामग्री से बनी क्विज़</h2>
+      <p>लेक्चर और ट्यूटोरियल चुनिए, और आपका AI उन्हीं पर सवाल पूछता है: एक-एक करके, सही जवाब और पेज नंबर के साथ।</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span><b>कोर्स</b> के पास <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> दबाइए</span></button></li>
+      <li><button type="button" aria-pressed="false"><span><b>सामग्री</b> चुनिए</span></button></li>
+      <li><button type="button" aria-pressed="false"><span><b>और क्विज़ दीजिए।</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="ऐप में कोर्स की सूची, हर कोर्स के पास क्विज़ का बटन"><i style="--x:17.3%;--y:20.4%"></i></div>
+      <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="क्विज़ स्क्रीन: दस सवाल, और सप्ताह 9 की दो फ़ाइलें चुनी हुई"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">आपका AI</p>
+        <p class="ch-files"><span>लेक्चर 9.pdf</span><span>ट्यूटोरियल 9.pdf</span></p>
+        <p class="ch-n">सवाल 3 / 10</p>
+        <p class="ch-q">एक 2×2 आव्यूह के आइगेन मान 5 और 2 हैं। उसका सारणिक क्या है?</p>
+        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
+        <p class="ch-r" id="reply" role="status" data-yes="सही। सारणिक आइगेन मानों का गुणनफल है। लेक्चर 9, पेज 4।" data-no="बिल्कुल सही नहीं। सारणिक आइगेन मानों का गुणनफल है: 5 × 2 = 10। लेक्चर 9, पेज 4।">जवाब दीजिए और देखिए</p>
+      </div>
+    </figure>
+    <p class="quiz-foot">ऐप और एक्सटेंशन में, Claude, ChatGPT, Gemini या आपके किसी और AI के साथ।</p>
   </div>
 </section>
 
@@ -154,43 +182,24 @@
     </div>
     <div class="room">
       <h3>और इसमें सबके लिए जगह है</h3>
-      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="iPad पर Toar: किनारे कोर्स की सूची, बगल में विषय, और कोर्स नई चीज़ों पर खुला हुआ"></figure>
+      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="iPad पर Toar: किनारे कोर्स की सूची, बगल में विषय, और कोर्स की सामग्री खुली हुई"></figure>
     </div>
-  </div>
-</section>
-
-<section class="coach" id="coach">
-  <div class="wrap share">
-    <div class="coach-head">
-      <h2>भाग C पर अटक गए?</h2>
-      <p>आपके AI को असाइनमेंट, सामग्री और ड्राफ़्ट मिलता है, और वह हल करने के बजाय आपको सिखाता है।</p>
-    </div>
-    <ol>
-        <li><button type="button" aria-pressed="true"><span><b>कोच से पूछें</b> पर टैप करें</span></button></li>
-        <li><button type="button" aria-pressed="false"><span><b>AI और फ़ाइलें</b> चुनें</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>शेयर करें, <b>सब पहले से लिखा है</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span><b>इशारा, पूरा हल नहीं।</b></span></button></li>
-    </ol>
-    <figure>
-        <div class="scr c1 on"><img src="../img/coach1.webp" width="780" height="1696" loading="lazy" alt="ऐप में अभ्यास 7: ड्राफ़्ट जुड़ा हुआ है, और नीचे कोच से पूछें बटन है"><i style="--x:20%;--y:50.8%"></i></div>
-        <div class="scr c2"><img src="../img/coach2.webp" width="780" height="1696" loading="lazy" alt="कोच की स्क्रीन: Claude चुना गया, असाइनमेंट के निर्देश पढ़े गए, और कोर्स की फ़ाइलें चुनी गईं"><i style="--x:90%;--y:84.6%"></i></div>
-        <div class="scr c3"><img src="../img/coach3.webp" width="780" height="1696" loading="lazy" alt="फ़ाइलों और Toar के लिखे निर्देशों वाली चैट, जिनमें है: असाइनमेंट मेरी जगह मत लिखो"><i style="--x:13.6%;--y:92.4%"></i></div>
-        <div class="scr c4"><img src="../img/coach4.webp" width="780" height="1696" loading="lazy" alt="नमूना जवाब: भाग A और B सही हैं, और एक सवाल जो भाग C में आगे बढ़ाता है"></div>
-    </figure>
-    <p class="coach-foot">Claude, ChatGPT, Gemini या किसी और AI के साथ। आपके भेजने तक कुछ नहीं जाता।</p>
   </div>
 </section>
 
 <section class="features" id="extension">
   <div class="wrap">
-    <div>
-      <h2>कोर्स खोलिए, सीधे नई चीज़ पर पहुँचिए</h2>
-      <p>हर नई चीज़ चिह्नित है, और एक से दूसरी पर जा सकते हैं। आज़माइए।</p>
+    <div class="say">
+      <h2>वही Moodle, बस सलीके से</h2>
+      <p>कोर्स साइट हमेशा की तरह खोलिए, और असाइनमेंट, कोर्स और घोषणाएँ एक ही पेज पर मिलेंगी।</p>
     </div>
-    <div class="demo course">
-      <p class="d-title">रैखिक बीजगणित 1</p>
-      <div class="c-bar"><button type="button" id="next"><span>3 नए आइटम</span> <b id="c-at" dir="ltr">1/3</b></button><button type="button" id="read">पढ़ा हुआ मार्क करें</button></div>
-      <div class="c-list" id="c-list" tabindex="0" role="group" aria-label="कोर्स के आइटम"></div>
+    <div class="board" role="img" aria-label="एक्सटेंशन के साथ Moodle के होम पेज का चित्र: समय के हिसाब से आने वाले असाइनमेंट, कोर्स और नई घोषणाएँ">
+      <div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">moodle</span></div>
+      <div class="b-page" aria-hidden="true">
+        <div class="b-box b-main"><div class="t-head">▼ आगामी इवेंट</div><div class="t-list" id="board"></div></div>
+        <div class="b-box"><div class="t-head">▼ मेरे कोर्स</div><ul><li>रैखिक बीजगणित 1</li><li>सांख्यिकी परिचय</li><li>कंप्यूटर विज्ञान परिचय</li><li>सामाजिक मनोविज्ञान</li></ul></div>
+        <div class="b-box"><div class="t-head">▼ नई घोषणाएँ</div><ul><li>इस सप्ताह ऑफ़िस आवर बुधवार को</li><li>गुरुवार को कक्षा नहीं</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -309,9 +318,9 @@
   <p>Toar एक स्वतंत्र और अनौपचारिक टूल है। यह Moodle या किसी शिक्षण संस्थान का नहीं है, और उनसे स्वीकृत नहीं है।</p>
   <p><a href="mailto:benbar101@gmail.com">संपर्क</a> · <a href="https://benbar101.github.io/lemida-lean-privacy/">प्राइवेसी</a></p>
   <details id="accessibility"><summary>सुगम्यता विवरण</summary><div><p>हम चाहते हैं कि हर विद्यार्थी इस पेज का इस्तेमाल कर सके। हमने इसे इज़राइल के वेब सुगम्यता मानक SI 5568 और WCAG के AA स्तर के अनुसार बनाया है: आप कीबोर्ड या स्क्रीन रीडर से इसमें चल सकते हैं, टेक्स्ट बड़ा कर सकते हैं, और ऊपर के बटन से सारी हलचल रोक सकते हैं। पेज आपके डिवाइस की “मोशन कम करें” सेटिंग भी मानता है।</p><p>स्क्रीनशॉट तस्वीरें हैं, और हर एक का शब्दों में विवरण है। जाँच हमने खुद की है, किसी बाहरी सुगम्यता जाँचकर्ता ने नहीं। 20 दिसंबर 2026 को अपडेट किया गया।</p><p>कुछ आपके लिए सुगम नहीं है? हमें लिखिए कि क्या हुआ, किस ब्राउज़र और डिवाइस में, और हम ठीक करेंगे:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
-  <p class="marks">स्क्रीनशॉट ऐप के हैं, नमूना डेटा के साथ। लॉक स्क्रीन और चैट बनाए गए चित्र हैं। Moodle, iPhone, iPad, App Store, Chrome, Firefox और बाकी नाम और चिह्न अपने मालिकों के हैं, और यहाँ सिर्फ़ यह बताने के लिए हैं कि Toar किसके साथ चलता है।</p>
+  <p class="marks">स्क्रीनशॉट ऐप के हैं, नमूना डेटा के साथ। लॉक स्क्रीन, चैट और Moodle पेज बनाए गए चित्र हैं। Moodle, iPhone, iPad, App Store, Chrome, Firefox और बाकी नाम और चिह्न अपने मालिकों के हैं, और यहाँ सिर्फ़ यह बताने के लिए हैं कि Toar किसके साथ चलता है।</p>
 </footer>
-<script type="application/json" id="words">{"hide": "{name} छिपाएँ", "own": "निजी इवेंट", "empty": "कोई आगामी इवेंट नहीं। काश ऐसा ही रहता।", "e1": "अभ्यास 7 | रैखिक बीजगणित 1", "e2": "असाइनमेंट 3: रिग्रेशन | सांख्यिकी परिचय", "e3": "होमवर्क 5 | कंप्यूटर विज्ञान परिचय", "fresh": "नया", "c1": "सप्ताह 7: आंतरिक गुणन | लेक्चर 7 | ट्यूटोरियल 7 | लेक्चर की रिकॉर्डिंग", "c2": "सप्ताह 8: विकर्णीकरण | लेक्चर 8: विकर्णीकरण | ट्यूटोरियल 8 | *अभ्यास 6 का हल", "c3": "सप्ताह 9: आइगेन मान | *लेक्चर 9: आइगेन मान | *अभ्यास 7 | लेक्चर की रिकॉर्डिंग", "c4": "परीक्षाएँ | नमूना परीक्षा 2025 | नमूना परीक्षा 2024", "apponly": "{name}: iPhone और iPad ऐप में चलता है। ब्राउज़र एक्सटेंशन अभी इस साइट पर नहीं चलता।", "works": "{name}: ब्राउज़र, iPhone और iPad पर चलता है। इंस्टॉल कीजिए, {site} पर जाइए और Toar को वहाँ चलने की अनुमति दीजिए।", "install": "इंस्टॉल करें", "ios": "App Store से डाउनलोड करें", "ios.more": "Chrome और Firefox के लिए एक्सटेंशन भी है", "android": "कैसे इंस्टॉल करें", "android.more": "Android ऐप अभी नहीं है। कंप्यूटर पर एक्सटेंशन है", "firefox": "Firefox में जोड़ें", "firefox.more": "Chrome, iPhone और iPad के लिए भी", "free": "मुफ़्त"}</script>
+<script type="application/json" id="words">{"hide": "{name} छिपाएँ", "own": "निजी इवेंट", "empty": "कोई आगामी इवेंट नहीं। काश ऐसा ही रहता।", "e1": "अभ्यास 7 | रैखिक बीजगणित 1", "e2": "असाइनमेंट 3: रिग्रेशन | सांख्यिकी परिचय", "e3": "होमवर्क 5 | कंप्यूटर विज्ञान परिचय", "apponly": "{name}: iPhone और iPad ऐप में चलता है। ब्राउज़र एक्सटेंशन अभी इस साइट पर नहीं चलता।", "works": "{name}: ब्राउज़र, iPhone और iPad पर चलता है। इंस्टॉल कीजिए, {site} पर जाइए और Toar को वहाँ चलने की अनुमति दीजिए।", "install": "इंस्टॉल करें", "ios": "App Store से डाउनलोड करें", "ios.more": "Chrome और Firefox के लिए एक्सटेंशन भी है", "android": "कैसे इंस्टॉल करें", "android.more": "Android ऐप अभी नहीं है। कंप्यूटर पर एक्सटेंशन है", "firefox": "Firefox में जोड़ें", "firefox.more": "Chrome, iPhone और iPad के लिए भी", "free": "मुफ़्त"}</script>
 <script src="../app.js"></script>
 <script src="../visits.js"></script>
 </body>

@@ -41,6 +41,7 @@
   </a>
   <nav aria-label="En esta página">
     <a href="#iphone">iPhone</a>
+    <a href="#coach">Examen</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">Extensión</a>
     <a href="#calendar">Calendario</a>
@@ -126,10 +127,37 @@
     </div>
     <div class="shots" role="group" aria-label="iPhone">
       <div><figure><img src="../img/events.webp" width="640" height="1392" loading="lazy" alt="Pantalla de eventos de la app: una tarea de cinco entregada, el tiempo que queda para la siguiente y, debajo, el Ejercicio 7 para mañana con un botón Entregar"></figure><p>Lo que entregaste y lo que sigue</p></div>
-      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="Un curso en la app con pestañas de materiales, entregas y notas, abierto en la semana 9 con la clase nueva marcada"></figure><p>Cada curso, abierto en lo nuevo</p></div>
+      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="Un curso en la app con pestañas de materiales, entregas y notas, abierto en la semana 9"></figure><p>Materiales, entregas y notas de cada curso</p></div>
       <div><figure><img src="../img/grades.webp" width="640" height="1392" loading="lazy" alt="Pantalla de calificaciones: la última nota en grande, lo que espera corrección y las notas anteriores"></figure><p>Tu última nota, con los comentarios</p></div>
     </div>
     <p class="fine">Por ahora las capturas están en hebreo. La app también funciona en español.</p>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>El material del curso se convierte en un examen</h2>
+      <p>Marca clases y prácticas, y tu IA te pregunta sobre ellas: una pregunta cada vez, corregida y con la página donde aparece.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>Pulsa <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> junto al <b>curso</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Marca <b>el material</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span><b>Y ponte a prueba.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="La lista de cursos en la app, con el botón del examen junto a cada curso"><i style="--x:17.3%;--y:20.4%"></i></div>
+      <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="La pantalla del examen: diez preguntas y dos archivos de la semana 9 marcados"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">Tu IA</p>
+        <p class="ch-files"><span>Clase 9.pdf</span><span>Práctica 9.pdf</span></p>
+        <p class="ch-n">Pregunta 3 de 10</p>
+        <p class="ch-q">Una matriz 2×2 tiene valores propios 5 y 2. ¿Cuál es su determinante?</p>
+        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
+        <p class="ch-r" id="reply" role="status" data-yes="Correcto. El determinante es el producto de los valores propios. Clase 9, página 4." data-no="No exactamente. El determinante es el producto de los valores propios: 5 × 2 = 10. Clase 9, página 4.">Responde y mira qué pasa</p>
+      </div>
+    </figure>
+    <p class="quiz-foot">En la app y en la extensión, con Claude, ChatGPT, Gemini u otra IA que tengas.</p>
   </div>
 </section>
 
@@ -155,43 +183,24 @@
     </div>
     <div class="room">
       <h3>Y cabe todo</h3>
-      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar en un iPad: la lista de cursos a un lado, los temas junto a ella y el curso abierto en los elementos nuevos"></figure>
+      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar en un iPad: la lista de cursos a un lado, los temas junto a ella y el curso abierto con sus materiales"></figure>
     </div>
-  </div>
-</section>
-
-<section class="coach" id="coach">
-  <div class="wrap share">
-    <div class="coach-head">
-      <h2>¿Atascado en el apartado C?</h2>
-      <p>Tu IA recibe la tarea, el material y tu borrador, y te orienta en vez de resolverla.</p>
-    </div>
-    <ol>
-        <li><button type="button" aria-pressed="true"><span>Toca <b>Preguntar al coach</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Elige la <b>IA y los archivos</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Comparte, y <b>ya está todo escrito</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span><b>Una pista, no la solución.</b></span></button></li>
-    </ol>
-    <figure>
-        <div class="scr c1 on"><img src="../img/coach1.webp" width="780" height="1696" loading="lazy" alt="El Ejercicio 7 en la app: el borrador ya está adjunto y debajo está el botón Preguntar al coach"><i style="--x:20%;--y:50.8%"></i></div>
-        <div class="scr c2"><img src="../img/coach2.webp" width="780" height="1696" loading="lazy" alt="Pantalla del coach: Claude elegido, las instrucciones de la tarea leídas y archivos del curso marcados"><i style="--x:90%;--y:84.6%"></i></div>
-        <div class="scr c3"><img src="../img/coach3.webp" width="780" height="1696" loading="lazy" alt="El chat con los archivos y las instrucciones que escribió Toar, entre ellas: no escribas la tarea por mí"><i style="--x:13.6%;--y:92.4%"></i></div>
-        <div class="scr c4"><img src="../img/coach4.webp" width="780" height="1696" loading="lazy" alt="Respuesta de ejemplo: los apartados A y B están bien, y una pregunta que te ayuda a avanzar en el C"></div>
-    </figure>
-    <p class="coach-foot">Con Claude, ChatGPT, Gemini u otra IA. No se envía nada hasta que pulsas Enviar.</p>
   </div>
 </section>
 
 <section class="features" id="extension">
   <div class="wrap">
-    <div>
-      <h2>Abres un curso y caes en lo nuevo</h2>
-      <p>Todo lo nuevo está marcado y saltas de uno a otro. Pruébalo.</p>
+    <div class="say">
+      <h2>El mismo Moodle, pero ordenado</h2>
+      <p>Entra en la web de tus cursos como siempre: tareas, cursos y avisos te esperan en una sola página.</p>
     </div>
-    <div class="demo course">
-      <p class="d-title">Álgebra Lineal 1</p>
-      <div class="c-bar"><button type="button" id="next"><span>3 elementos nuevos</span> <b id="c-at" dir="ltr">1/3</b></button><button type="button" id="read">Marcar como leído</button></div>
-      <div class="c-list" id="c-list" tabindex="0" role="group" aria-label="Elementos del curso"></div>
+    <div class="board" role="img" aria-label="Ilustración de la página de inicio de Moodle con la extensión: próximas tareas por fecha, los cursos y los últimos avisos">
+      <div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">moodle</span></div>
+      <div class="b-page" aria-hidden="true">
+        <div class="b-box b-main"><div class="t-head">▼ Próximos eventos</div><div class="t-list" id="board"></div></div>
+        <div class="b-box"><div class="t-head">▼ Mis cursos</div><ul><li>Álgebra Lineal 1</li><li>Introducción a la Estadística</li><li>Introducción a la Informática</li><li>Psicología Social</li></ul></div>
+        <div class="b-box"><div class="t-head">▼ Últimos avisos</div><ul><li>Esta semana la tutoría pasa al miércoles</li><li>No hay clase el jueves</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -310,9 +319,9 @@
   <p>Toar es una herramienta independiente y no oficial. No pertenece a Moodle ni a ninguna institución académica, ni está aprobada por ellos.</p>
   <p><a href="mailto:benbar101@gmail.com">Contacto</a> · <a href="https://benbar101.github.io/lemida-lean-privacy/">Privacidad</a></p>
   <details id="accessibility"><summary>Declaración de accesibilidad</summary><div><p>Queremos que cualquier estudiante pueda usar esta página. La hicimos según la norma israelí de accesibilidad web SI 5568 y las pautas WCAG de nivel AA: puedes recorrerla con el teclado o con un lector de pantalla, ampliar el texto y detener todo el movimiento con el botón de arriba. La página respeta también el ajuste «reducir movimiento» de tu dispositivo.</p><p>Las capturas son imágenes, y cada una tiene una descripción en palabras. Las pruebas las hicimos nosotros, no un auditor externo de accesibilidad. Actualizado el 20 de diciembre de 2026.</p><p>¿Hay algo que no te resulta accesible? Cuéntanos qué pasó y en qué navegador y dispositivo, y lo arreglamos:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
-  <p class="marks">Las capturas son de la app, con datos de ejemplo. La pantalla bloqueada y el chat son ilustraciones. Moodle, iPhone, iPad, App Store, Chrome, Firefox y los demás nombres y marcas son de sus propietarios, y aparecen aquí solo para explicar con qué funciona Toar.</p>
+  <p class="marks">Las capturas son de la app, con datos de ejemplo. La pantalla bloqueada, el chat y la página de Moodle son ilustraciones. Moodle, iPhone, iPad, App Store, Chrome, Firefox y los demás nombres y marcas son de sus propietarios, y aparecen aquí solo para explicar con qué funciona Toar.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "Ocultar {name}", "own": "Evento personal", "empty": "No hay eventos próximos. Ojalá.", "e1": "Ejercicio 7 | Álgebra Lineal 1", "e2": "Trabajo 3: Regresión | Introducción a la Estadística", "e3": "Tarea 5 | Introducción a la Informática", "fresh": "Nuevo", "c1": "Semana 7: Producto interno | Clase 7 | Práctica 7 | Grabación de la clase", "c2": "Semana 8: Diagonalización | Clase 8: Diagonalización | Práctica 8 | *Solución del ejercicio 6", "c3": "Semana 9: Valores propios | *Clase 9: Valores propios | *Ejercicio 7 | Grabación de la clase", "c4": "Exámenes | Examen de muestra 2025 | Examen de muestra 2024", "apponly": "{name}: funciona en la app para iPhone y iPad. La extensión para el navegador aún no admite este sitio.", "works": "{name}: funciona en el navegador, el iPhone y el iPad. Instálalo, entra en {site} y permite que Toar funcione ahí.", "install": "Instalar", "ios": "Descargar en el App Store", "ios.more": "También hay extensión para Chrome y Firefox", "android": "Cómo se instala", "android.more": "Aún no hay app para Android. En la computadora hay una extensión", "firefox": "Añadir a Firefox", "firefox.more": "También para Chrome, iPhone y iPad", "free": "Gratis"}</script>
+<script type="application/json" id="words">{"hide": "Ocultar {name}", "own": "Evento personal", "empty": "No hay eventos próximos. Ojalá.", "e1": "Ejercicio 7 | Álgebra Lineal 1", "e2": "Trabajo 3: Regresión | Introducción a la Estadística", "e3": "Tarea 5 | Introducción a la Informática", "apponly": "{name}: funciona en la app para iPhone y iPad. La extensión para el navegador aún no admite este sitio.", "works": "{name}: funciona en el navegador, el iPhone y el iPad. Instálalo, entra en {site} y permite que Toar funcione ahí.", "install": "Instalar", "ios": "Descargar en el App Store", "ios.more": "También hay extensión para Chrome y Firefox", "android": "Cómo se instala", "android.more": "Aún no hay app para Android. En la computadora hay una extensión", "firefox": "Añadir a Firefox", "firefox.more": "También para Chrome, iPhone y iPad", "free": "Gratis"}</script>
 <script src="../app.js"></script>
 <script src="../visits.js"></script>
 </body>

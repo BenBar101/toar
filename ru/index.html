@@ -40,6 +40,7 @@
   </a>
   <nav aria-label="На этой странице">
     <a href="#iphone">iPhone</a>
+    <a href="#coach">Тест</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">Расширение</a>
     <a href="#calendar">Календарь</a>
@@ -125,10 +126,37 @@
     </div>
     <div class="shots" role="group" aria-label="iPhone">
       <div><figure><img src="../img/events.webp" width="640" height="1392" loading="lazy" alt="Экран событий в приложении: сдано одно задание из пяти, время до следующего срока, а ниже Задание 7 на завтра с кнопкой «Сдать»"></figure><p>Что сдано и что дальше</p></div>
-      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="Курс в приложении с вкладками материалов, сдач и оценок, открытый на 9-й неделе, новая лекция отмечена"></figure><p>Каждый курс открыт на новом</p></div>
+      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="Курс в приложении с вкладками материалов, сдач и оценок, открытый на 9-й неделе"></figure><p>Материалы, сдачи и оценки каждого курса</p></div>
       <div><figure><img src="../img/grades.webp" width="640" height="1392" loading="lazy" alt="Экран оценок: последняя оценка крупно, что ждёт проверки и предыдущие оценки"></figure><p>Последняя оценка с отзывом</p></div>
     </div>
     <p class="fine">Скриншоты пока на иврите. Само приложение работает и на русском.</p>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>Материалы курса превращаются в тест</h2>
+      <p>Отметьте лекции и семинары, и ваш ИИ проверит вас по ним: вопрос за вопросом, с разбором и номером страницы.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>Нажмите <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> рядом с <b>курсом</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Отметьте <b>материалы</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span><b>И проверьте себя.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="Список курсов в приложении с кнопкой теста рядом с каждым курсом"><i style="--x:17.3%;--y:20.4%"></i></div>
+      <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="Экран теста: десять вопросов, отмечены два файла 9-й недели"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">Ваш ИИ</p>
+        <p class="ch-files"><span>Лекция 9.pdf</span><span>Семинар 9.pdf</span></p>
+        <p class="ch-n">Вопрос 3 из 10</p>
+        <p class="ch-q">У матрицы 2×2 собственные значения 5 и 2. Чему равен её определитель?</p>
+        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
+        <p class="ch-r" id="reply" role="status" data-yes="Верно. Определитель равен произведению собственных значений. Лекция 9, страница 4." data-no="Не совсем. Определитель равен произведению собственных значений: 5 × 2 = 10. Лекция 9, страница 4.">Ответьте и посмотрите, что будет</p>
+      </div>
+    </figure>
+    <p class="quiz-foot">В приложении и в расширении, с Claude, ChatGPT, Gemini или другим вашим ИИ.</p>
   </div>
 </section>
 
@@ -154,43 +182,24 @@
     </div>
     <div class="room">
       <h3>И места хватает на всё</h3>
-      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar на iPad: список курсов сбоку, темы курса рядом, а сам курс открыт на новых элементах"></figure>
+      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar на iPad: список курсов сбоку, темы курса рядом, а сам курс открыт на материалах"></figure>
     </div>
-  </div>
-</section>
-
-<section class="coach" id="coach">
-  <div class="wrap share">
-    <div class="coach-head">
-      <h2>Застряли на пункте «в»?</h2>
-      <p>Ваш ИИ получает задание, материалы и черновик и помогает разобраться, а не решает за вас.</p>
-    </div>
-    <ol>
-        <li><button type="button" aria-pressed="true"><span>Нажмите <b>«Спросить наставника»</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Выберите <b>ИИ и файлы</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Поделитесь, <b>всё уже написано</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span><b>Подсказка, а не решение.</b></span></button></li>
-    </ol>
-    <figure>
-        <div class="scr c1 on"><img src="../img/coach1.webp" width="780" height="1696" loading="lazy" alt="Задание 7 в приложении: черновик уже прикреплён, под ним кнопка «Спросить наставника»"><i style="--x:20%;--y:50.8%"></i></div>
-        <div class="scr c2"><img src="../img/coach2.webp" width="780" height="1696" loading="lazy" alt="Экран наставника: выбран Claude, условие задания прочитано, отмечены файлы курса"><i style="--x:90%;--y:84.6%"></i></div>
-        <div class="scr c3"><img src="../img/coach3.webp" width="780" height="1696" loading="lazy" alt="Чат с файлами и инструкцией, которую написал Toar, в ней: не пиши задание за меня"><i style="--x:13.6%;--y:92.4%"></i></div>
-        <div class="scr c4"><img src="../img/coach4.webp" width="780" height="1696" loading="lazy" alt="Пример ответа: пункты «а» и «б» верны, и вопрос, который помогает продвинуться в пункте «в»"></div>
-    </figure>
-    <p class="coach-foot">С Claude, ChatGPT, Gemini или другим ИИ. Ничего не уходит, пока вы не нажмёте «Отправить».</p>
   </div>
 </section>
 
 <section class="features" id="extension">
   <div class="wrap">
-    <div>
-      <h2>Открываете курс и сразу видите новое</h2>
-      <p>Всё новое отмечено, и можно переходить от одного к другому. Попробуйте.</p>
+    <div class="say">
+      <h2>Тот же Moodle, только в порядке</h2>
+      <p>Заходите на сайт курсов как обычно, а задания, курсы и объявления уже ждут на одной странице.</p>
     </div>
-    <div class="demo course">
-      <p class="d-title">Линейная алгебра 1</p>
-      <div class="c-bar"><button type="button" id="next"><span>Новых элементов: 3</span> <b id="c-at" dir="ltr">1/3</b></button><button type="button" id="read">Отметить как прочитанное</button></div>
-      <div class="c-list" id="c-list" tabindex="0" role="group" aria-label="Элементы курса"></div>
+    <div class="board" role="img" aria-label="Рисунок главной страницы Moodle с расширением: ближайшие задания по срокам, курсы и последние объявления">
+      <div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">moodle</span></div>
+      <div class="b-page" aria-hidden="true">
+        <div class="b-box b-main"><div class="t-head">▼ Предстоящие события</div><div class="t-list" id="board"></div></div>
+        <div class="b-box"><div class="t-head">▼ Мои курсы</div><ul><li>Линейная алгебра 1</li><li>Введение в статистику</li><li>Введение в информатику</li><li>Социальная психология</li></ul></div>
+        <div class="b-box"><div class="t-head">▼ Последние объявления</div><ul><li>Приём на этой неделе в среду</li><li>В четверг занятия нет</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -309,9 +318,9 @@
   <p>Toar независимый и неофициальный инструмент. Он не принадлежит Moodle или какому-либо учебному заведению и не одобрен ими.</p>
   <p><a href="mailto:benbar101@gmail.com">Связаться</a> · <a href="https://benbar101.github.io/lemida-lean-privacy/">Приватность</a></p>
   <details id="accessibility"><summary>Заявление о доступности</summary><div><p>Мы хотим, чтобы этой страницей мог пользоваться каждый студент. Она сделана по израильскому стандарту доступности сайтов SI 5568 и рекомендациям WCAG уровня AA: по ней можно перемещаться с клавиатуры и с программой чтения с экрана, увеличивать текст и остановить всё движение кнопкой наверху. Страница учитывает и настройку «Уменьшение движения» на вашем устройстве.</p><p>Скриншоты это изображения, и у каждого есть описание словами. Проверку мы провели сами, без внешнего специалиста по доступности. Обновлено 20 декабря 2026 года.</p><p>Что-то вам недоступно? Напишите, что случилось, в каком браузере и на каком устройстве, и мы исправим:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
-  <p class="marks">Скриншоты из приложения, с учебными данными. Экран блокировки и чат нарисованы. Moodle, iPhone, iPad, App Store, Chrome, Firefox и другие названия и знаки принадлежат их владельцам и упомянуты только для того, чтобы объяснить, с чем работает Toar.</p>
+  <p class="marks">Скриншоты из приложения, с учебными данными. Экран блокировки, чат и страница Moodle нарисованы. Moodle, iPhone, iPad, App Store, Chrome, Firefox и другие названия и знаки принадлежат их владельцам и упомянуты только для того, чтобы объяснить, с чем работает Toar.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "Скрыть: {name}", "own": "Личное событие", "empty": "Ближайших событий нет. Вот бы так всегда.", "e1": "Задание 7 | Линейная алгебра 1", "e2": "Работа 3: Регрессия | Введение в статистику", "e3": "Домашнее задание 5 | Введение в информатику", "fresh": "Новое", "c1": "Неделя 7: Скалярное произведение | Лекция 7 | Семинар 7 | Запись лекции", "c2": "Неделя 8: Диагонализация | Лекция 8: Диагонализация | Семинар 8 | *Решение задания 6", "c3": "Неделя 9: Собственные значения | *Лекция 9: Собственные значения | *Задание 7 | Запись лекции", "c4": "Экзамены | Пример экзамена 2025 | Пример экзамена 2024", "apponly": "{name}: работает в приложении для iPhone и iPad. Расширение для браузера этот сайт пока не поддерживает.", "works": "{name}: работает в браузере, на iPhone и на iPad. Установите, зайдите на {site} и разрешите Toar там работать.", "install": "Установить", "ios": "Загрузить в App Store", "ios.more": "Есть и расширение для Chrome и Firefox", "android": "Как установить", "android.more": "Приложения для Android пока нет. На компьютере есть расширение", "firefox": "Добавить в Firefox", "firefox.more": "Есть и для Chrome, iPhone и iPad", "free": "Бесплатно"}</script>
+<script type="application/json" id="words">{"hide": "Скрыть: {name}", "own": "Личное событие", "empty": "Ближайших событий нет. Вот бы так всегда.", "e1": "Задание 7 | Линейная алгебра 1", "e2": "Работа 3: Регрессия | Введение в статистику", "e3": "Домашнее задание 5 | Введение в информатику", "apponly": "{name}: работает в приложении для iPhone и iPad. Расширение для браузера этот сайт пока не поддерживает.", "works": "{name}: работает в браузере, на iPhone и на iPad. Установите, зайдите на {site} и разрешите Toar там работать.", "install": "Установить", "ios": "Загрузить в App Store", "ios.more": "Есть и расширение для Chrome и Firefox", "android": "Как установить", "android.more": "Приложения для Android пока нет. На компьютере есть расширение", "firefox": "Добавить в Firefox", "firefox.more": "Есть и для Chrome, iPhone и iPad", "free": "Бесплатно"}</script>
 <script src="../app.js"></script>
 <script src="../visits.js"></script>
 </body>

@@ -41,6 +41,7 @@
   </a>
   <nav aria-label="בדף הזה">
     <a href="#iphone">אייפון</a>
+    <a href="#coach">בוחן</a>
     <a href="#ipad">אייפד</a>
     <a href="#extension">תוסף</a>
     <a href="#calendar">יומן</a>
@@ -126,9 +127,36 @@
     </div>
     <div class="shots" role="group" aria-label="אייפון">
       <div><figure><img src="img/events.webp" width="640" height="1392" loading="lazy" alt="מסך האירועים באפליקציה: מטלה אחת מתוך חמש הוגשה, הזמן שנשאר להגשה הבאה, ומתחת תרגיל 7 להגשה מחר עם כפתור הגשה"></figure><p>כמה הגשתם, ומה הבא בתור</p></div>
-      <div><figure><img src="img/course.webp" width="640" height="1392" loading="lazy" alt="קורס באפליקציה עם הלשוניות חומרים, הגשות וציונים, פתוח על שבוע 9 וההרצאה החדשה מסומנת"></figure><p>כל קורס פתוח על מה שחדש</p></div>
+      <div><figure><img src="img/course.webp" width="640" height="1392" loading="lazy" alt="קורס באפליקציה עם הלשוניות חומרים, הגשות וציונים, פתוח על שבוע 9"></figure><p>חומרים, הגשות וציונים של כל קורס</p></div>
       <div><figure><img src="img/grades.webp" width="640" height="1392" loading="lazy" alt="מסך הציונים: הציון האחרון בגדול, מה ממתין לבדיקה והציונים הקודמים"></figure><p>הציון האחרון, עם המשוב</p></div>
     </div>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>חומר הקורס הופך לבוחן</h2>
+      <p>מסמנים הרצאות ותרגולים, וה-AI שלכם בוחן אתכם עליהם: שאלה אחר שאלה, עם תיקון והעמוד שבו זה כתוב.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>לוחצים על <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> ליד <b>הקורס</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>מסמנים את <b>החומר</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span><b>ונבחנים.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img src="img/quiz1.webp" width="780" height="1696" loading="lazy" alt="רשימת הקורסים באפליקציה, עם כפתור הבוחן ליד כל קורס"><i style="--x:17.3%;--y:20.4%"></i></div>
+      <div class="scr"><img src="img/quiz2.webp" width="780" height="1696" loading="lazy" alt="מסך הבוחן: עשר שאלות, ושני קבצים משבוע 9 מסומנים"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">ה-AI שלכם</p>
+        <p class="ch-files"><span>הרצאה 9.pdf</span><span>תרגול 9.pdf</span></p>
+        <p class="ch-n">שאלה 3 מתוך 10</p>
+        <p class="ch-q">למטריצה 2×2 יש ערכים עצמיים 5 ו-2. מה הדטרמיננטה שלה?</p>
+        <div class="ch-a" id="answers" dir="ltr"><button type="button">7</button><button type="button">10</button><button type="button">3</button></div>
+        <p class="ch-r" id="reply" role="status" data-yes="נכון. הדטרמיננטה היא מכפלת הערכים העצמיים. הרצאה 9, עמוד 4." data-no="לא בדיוק. הדטרמיננטה היא מכפלת הערכים העצמיים: 5 × 2 = 10. הרצאה 9, עמוד 4.">ענו, ותראו מה קורה</p>
+      </div>
+    </figure>
+    <p class="quiz-foot">באפליקציה ובתוסף, עם Claude, ChatGPT, Gemini או AI אחר שיש לכם.</p>
   </div>
 </section>
 
@@ -154,43 +182,24 @@
     </div>
     <div class="room">
       <h3>ויש בו מקום להכול</h3>
-      <figure><img src="img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar באייפד: רשימת הקורסים בצד, נושאי הקורס לידה, והקורס עצמו פתוח על הפריטים החדשים"></figure>
+      <figure><img src="img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar באייפד: רשימת הקורסים בצד, נושאי הקורס לידה, והקורס עצמו פתוח על החומרים שלו"></figure>
     </div>
-  </div>
-</section>
-
-<section class="coach" id="coach">
-  <div class="wrap share">
-    <div class="coach-head">
-      <h2>תקועים על סעיף ג'?</h2>
-      <p>ה-AI שלכם מקבל את המטלה, את החומר ואת הטיוטה, ומאמן אתכם במקום לפתור.</p>
-    </div>
-    <ol>
-        <li><button type="button" aria-pressed="true"><span>תלחצו על <b>שאל את המאמן</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>תבחרו <b>AI וקבצים</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span>תשתפו, <b>והכול כבר כתוב</b></span></button></li>
-        <li><button type="button" aria-pressed="false"><span><b>רמז, לא פתרון.</b></span></button></li>
-    </ol>
-    <figure>
-        <div class="scr c1 on"><img src="img/coach1.webp" width="780" height="1696" loading="lazy" alt="המטלה תרגיל 7 באפליקציה: הטיוטה כבר מצורפת, ומתחתיה הכפתור שאל את המאמן"><i style="--x:20%;--y:50.8%"></i></div>
-        <div class="scr c2"><img src="img/coach2.webp" width="780" height="1696" loading="lazy" alt="מסך המאמן: נבחר Claude, הנחיות המטלה נקראו, וסומנו קבצים מהקורס"><i style="--x:90%;--y:84.6%"></i></div>
-        <div class="scr c3"><img src="img/coach3.webp" width="780" height="1696" loading="lazy" alt="הצ'אט עם הקבצים ועם ההנחיות ש-Toar כתב, בהן: אל תכתוב את המטלה במקומי"><i style="--x:13.6%;--y:92.4%"></i></div>
-        <div class="scr c4"><img src="img/coach4.webp" width="780" height="1696" loading="lazy" alt="תשובה לדוגמה: סעיפים א' ו-ב' נכונים, ושאלה שמקדמת אתכם בסעיף ג'"></div>
-    </figure>
-    <p class="coach-foot">עם Claude, ChatGPT, Gemini או AI אחר. כלום לא נשלח עד שאתם לוחצים.</p>
   </div>
 </section>
 
 <section class="features" id="extension">
   <div class="wrap">
-    <div>
-      <h2>נכנסים לקורס, נוחתים על מה שחדש</h2>
-      <p>כל מה שעלה מסומן, וקופצים מאחד לשני. נסו.</p>
+    <div class="say">
+      <h2>אותו Moodle, רק מסודר</h2>
+      <p>נכנסים לאתר הקורסים כרגיל, והמטלות, הקורסים וההודעות מחכים בדף אחד.</p>
     </div>
-    <div class="demo course">
-      <p class="d-title">אלגברה לינארית 1</p>
-      <div class="c-bar"><button type="button" id="next"><span>3 פריטים חדשים</span> <b id="c-at" dir="ltr">1/3</b></button><button type="button" id="read">סמן כנקרא</button></div>
-      <div class="c-list" id="c-list" tabindex="0" role="group" aria-label="פריטי הקורס"></div>
+    <div class="board" role="img" aria-label="איור של דף הבית של המודל עם התוסף: המטלות הקרובות לפי המועד, הקורסים וההודעות האחרונות">
+      <div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">moodle</span></div>
+      <div class="b-page" aria-hidden="true">
+        <div class="b-box b-main"><div class="t-head">▼ אירועי הלמידה הבאים</div><div class="t-list" id="board"></div></div>
+        <div class="b-box"><div class="t-head">▼ הקורסים שלי</div><ul><li>אלגברה לינארית 1</li><li>מבוא לסטטיסטיקה</li><li>מבוא למדעי המחשב</li><li>פסיכולוגיה חברתית</li></ul></div>
+        <div class="b-box"><div class="t-head">▼ הודעות אחרונות</div><ul><li>שעת הקבלה השבוע עוברת ליום רביעי</li><li>אין שיעור ביום חמישי</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -309,9 +318,9 @@
   <p>Toar הוא כלי עצמאי ולא רשמי. הוא לא שייך ל-Moodle או לאף מוסד לימודים, ולא אושר על ידם.</p>
   <p><a href="mailto:benbar101@gmail.com">יצירת קשר</a> · <a href="https://benbar101.github.io/lemida-lean-privacy/">פרטיות</a></p>
   <details id="accessibility"><summary>הצהרת נגישות</summary><div><p>אנחנו רוצים שכל סטודנט יוכל להשתמש בדף הזה. בנינו אותו לפי התקן הישראלי לנגישות אתרים, ת"י 5568, והנחיות WCAG ברמה AA: אפשר לעבור בו במקלדת ובקורא מסך, להגדיל את הטקסט, ולעצור את כל התנועה בכפתור שבראש הדף. הדף מתחשב גם בהגדרה "הפחתת תנועה" של המכשיר.</p><p>צילומי המסך הם תמונות, ולכל אחד יש תיאור במילים. את הבדיקה עשינו בעצמנו, והיא לא נעשתה על ידי בודק נגישות חיצוני. עודכן ב-20 בדצמבר 2026.</p><p>משהו לא נגיש לכם? כתבו לנו מה קרה, ובאיזה דפדפן ומכשיר, ונתקן:</p><p><a href="mailto:benbar101@gmail.com"><bdi dir="ltr">benbar101@gmail.com</bdi></a></p></div></details>
-  <p class="marks">צילומי המסך הם מהאפליקציה, עם נתונים לדוגמה. מסך הנעילה והצ'אט הם איורים. Moodle, iPhone, iPad, App Store, Chrome, Firefox ושאר השמות והסימנים שייכים לבעליהם, ומופיעים כאן רק כדי להסביר עם מה Toar עובד.</p>
+  <p class="marks">צילומי המסך הם מהאפליקציה, עם נתונים לדוגמה. מסך הנעילה, הצ'אט ודף המודל הם איורים. Moodle, iPhone, iPad, App Store, Chrome, Firefox ושאר השמות והסימנים שייכים לבעליהם, ומופיעים כאן רק כדי להסביר עם מה Toar עובד.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "הסתרת {name}", "own": "אירוע אישי", "empty": "אין אירועים קרובים. הלוואי עלינו.", "e1": "תרגיל 7 | אלגברה לינארית 1", "e2": "עבודה 3: רגרסיה | מבוא לסטטיסטיקה", "e3": "תרגיל בית 5 | מבוא למדעי המחשב", "fresh": "חדש", "c1": "שבוע 7: מכפלה פנימית | הרצאה 7 | תרגול 7 | הקלטת ההרצאה", "c2": "שבוע 8: לכסון | הרצאה 8: לכסון | תרגול 8 | *פתרון תרגיל 6", "c3": "שבוע 9: ערכים עצמיים | *הרצאה 9: ערכים עצמיים | *תרגיל 7 | הקלטת ההרצאה", "c4": "מבחנים | מבחן לדוגמה 2025 | מבחן לדוגמה 2024", "apponly": "{name}: עובד באפליקציה לאייפון ולאייפד. התוסף לדפדפן עדיין לא תומך באתר הזה.", "works": "{name}: עובד בדפדפן, באייפון ובאייפד. מתקינים, נכנסים ל-{site} ומאשרים ל-Toar לעבוד שם.", "install": "להתקנה", "ios": "הורדה מה-App Store", "ios.more": "יש גם תוסף ל-Chrome ול-Firefox", "android": "איך מתקינים", "android.more": "באנדרואיד עדיין אין אפליקציה. במחשב יש תוסף", "firefox": "הוספה ל-Firefox", "firefox.more": "יש גם ל-Chrome, לאייפון ולאייפד", "free": "בחינם"}</script>
+<script type="application/json" id="words">{"hide": "הסתרת {name}", "own": "אירוע אישי", "empty": "אין אירועים קרובים. הלוואי עלינו.", "e1": "תרגיל 7 | אלגברה לינארית 1", "e2": "עבודה 3: רגרסיה | מבוא לסטטיסטיקה", "e3": "תרגיל בית 5 | מבוא למדעי המחשב", "apponly": "{name}: עובד באפליקציה לאייפון ולאייפד. התוסף לדפדפן עדיין לא תומך באתר הזה.", "works": "{name}: עובד בדפדפן, באייפון ובאייפד. מתקינים, נכנסים ל-{site} ומאשרים ל-Toar לעבוד שם.", "install": "להתקנה", "ios": "הורדה מה-App Store", "ios.more": "יש גם תוסף ל-Chrome ול-Firefox", "android": "איך מתקינים", "android.more": "באנדרואיד עדיין אין אפליקציה. במחשב יש תוסף", "firefox": "הוספה ל-Firefox", "firefox.more": "יש גם ל-Chrome, לאייפון ולאייפד", "free": "בחינם"}</script>
 <script src="app.js"></script>
 <script src="visits.js"></script>
 </body>

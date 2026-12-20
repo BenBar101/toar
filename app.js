@@ -105,30 +105,12 @@ function addEvent() {
 $("#add").onclick = addEvent;
 $("#add-name").onkeydown = e => { if (e.key === "Enter") addEvent(); };
 
-/* ── the course, on its newest items ── */
-const COURSE = [1, 2, 3, 4].map(i => T["c" + i].split(" | "));
-const clist = $("#c-list");
-for (const [title, ...items] of COURSE) {
-  clist.append(el("p", { className: "c-sec", textContent: title }), ...items.map(t => {
-    const fresh = t[0] === "*", row = el("p", { className: fresh ? "fresh" : "" }, el("span", { textContent: t.replace("*", "") }));
-    if (fresh) row.append(el("small", { textContent: T.fresh }));
-    return row;
-  }));
-}
-let at = 0;
-function goTo(n, behavior = "smooth") {
-  const rows = $$("#c-list .fresh"); if (!rows.length) return;
-  at = n % rows.length; $("#c-at").textContent = `${at + 1}/${rows.length}`;
-  rows.forEach((x, i) => x.classList.toggle("here", i === at));
-  clist.scrollTo({ top: rows[at].offsetTop - clist.clientHeight / 2 + 20, behavior: calm() ? "instant" : behavior });
-}
-$("#next").onclick = () => goTo(at + 1);
-$("#read").onclick = () => { $$("#c-list .fresh").forEach(x => { x.className = ""; x.querySelector("small").remove(); }); $(".c-bar").hidden = true; clist.focus({ preventScroll: true }); };
-goTo(1, "instant");
+/* ── the Moodle home page with the extension: the same events ── */
+$("#board").append(...EVENTS.map(e => card(e)));
 
-/* ── handing in from the iPad, and the coach: four screens each, played once when they come into view ── */
+/* ── the quiz from the material, and handing in from the iPad: the screens of each, played once when they come into view ── */
 for (const box of $$(".share")) {
-  const steps = [...box.querySelectorAll("button")], screens = [...box.querySelectorAll(".scr")];
+  const steps = [...box.querySelectorAll("ol button")], screens = [...box.querySelectorAll(".scr")];
   let playing, chosen = false;
   const show = (n, auto) => {
     clearTimeout(playing);
@@ -148,6 +130,15 @@ for (const box of $$(".share")) {
   }, { threshold: .6 });
   seen.observe(box.querySelector("figure"));
 }
+
+/* ── one question of the quiz, to answer here ── */
+const answers = $$("#answers button"), reply = $("#reply");
+answers.forEach(b => b.onclick = () => {
+  const right = b.textContent === "10";
+  answers.forEach(x => x.className = x.textContent === "10" ? "right" : x === b ? "wrong" : "");
+  reply.textContent = right ? reply.dataset.yes : reply.dataset.no;
+  reply.classList.add("said");
+});
 
 /* ── institutions: the page wears the scheme Toar wears there ── */
 const SCHEMES = { green: ["#0f6b55", "#0f6b55", "#e6f3ef", "#cfe6df"], navyGold: ["#002147", "#0b3a75", "#e8eef7", "#c9d4e1"], royalMint: ["#0f2d96", "#0f2d96", "#e9edfb", "#cad1e8"], orange: ["#be550c", "#b44d09", "#fdf0e5", "#eed8c9"], sky: ["#1477c9", "#0a6cc4", "#e5f2fd", "#c9dff2"], crimson: ["#b0052a", "#b0052a", "#fde8eb", "#eec8d0"], indigo: ["#3e48ce", "#3a43c4", "#eceefc", "#d4d6f2"], teal: ["#0a7880", "#0a7880", "#e2f4f5", "#c9e1e3"], blue: ["#1d4ed8", "#1d4ed8", "#e8efff", "#cdd8f6"], purple: ["#6d28d9", "#6d28d9", "#f1eaff", "#dfd0f7"] };
