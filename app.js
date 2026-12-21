@@ -105,8 +105,6 @@ function addEvent() {
 $("#add").onclick = addEvent;
 $("#add-name").onkeydown = e => { if (e.key === "Enter") addEvent(); };
 
-/* ── the Moodle home page with the extension: the same events ── */
-$("#board").append(...EVENTS.map(e => card(e)));
 
 /* ── the quiz from the material, and handing in from the iPad: the screens of each, played once when they come into view ── */
 for (const box of $$(".share")) {
