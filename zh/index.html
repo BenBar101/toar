@@ -134,7 +134,7 @@ h1{font-size:calc(var(--k)*clamp(76px,10.6vw,152px));line-height:var(--lh1)}
 .say{max-width:820px;margin:0 auto 56px;text-align:center}.say p{font-size:21px;line-height:1.5;max-width:30em;margin:20px auto 0}.say .btn{background:var(--accent);color:#fff;margin-top:24px}.say .btn:hover{background:var(--ink)}
 /* the habit */
 .habit{padding-block:130px;text-align:center}
-.habit h2{font-size:calc(var(--k)*clamp(60px,9.4vw,132px));line-height:var(--lh1)}
+.habit h2{font-size:calc(var(--k)*clamp(42px,6.6vw,96px));line-height:var(--lh1)}
 .habit p{font-size:22px;line-height:1.6;color:var(--ink2);max-width:31em;margin:34px auto 0}
 
 /* calendar */
@@ -314,7 +314,9 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
 .say .widget{display:block;width:min(100%,460px);height:auto;margin:30px auto 4px;border-radius:30px;box-shadow:0 18px 40px -18px rgba(16,40,32,.45)}
 .last .btn{min-width:min(100%,290px);justify-content:center}
-.quiz .scr .ch-tap{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#0f6b5547;border:3px solid #0f6b55;opacity:0;animation:none;pointer-events:none}.quiz .scr .ch-tap.go{animation:tap .75s ease-in-out both}</style>
+.quiz .scr .ch-tap{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#0f6b5547;border:3px solid #0f6b55;opacity:0;animation:none;pointer-events:none}.quiz .scr .ch-tap.go{animation:tap .75s ease-in-out both}
+#get .wrap{padding-bottom:0}#get .last{border-top:0}
+.stores small{flex-basis:100%;font-size:15px;line-height:1.4;opacity:.85}</style>
 <script>/* Runs before the page is drawn. From the main address each visitor goes to the page in their own
    language: the one they chose here before, else the first of their browser's languages that Toar
    speaks, else English. A browser that puts English first but also lists Hebrew gets Hebrew: in Israel that is
@@ -367,20 +369,20 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>所有课程的作业、成绩和文件，都在一处。免费。</p>
       <div class="cta">
         <a class="btn" data-cta href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">添加到 Chrome</a>
-        <a class="more" href="#get" data-cta-more>也支持 Firefox、iPhone 和 iPad</a>
+        <a class="more" href="#get" data-cta-more>也支持 Firefox、Safari、iPhone 和 iPad</a>
       </div>
     </div>
     <div class="duo">
-      <figure class="home"><img src="../img/home.webp" width="640" height="1392" fetchpriority="high" alt="iPhone 主屏幕上的两个 Toar 小组件：练习 7 明天 23:59 截止，下面是之后的作业和各自的日期"></figure>
+      <figure class="home"><img decoding="async" src="../img/zh/home.webp" width="640" height="1392" fetchpriority="high" alt="iPhone 主屏幕：灵动岛里是练习 7 截止前的倒计时和提交按钮，下面两个 Toar 小组件列出接下来的作业"></figure>
       <figure class="lock" role="img" aria-label="锁定屏幕上有下一项作业的小组件和三条 Toar 通知：明天截止的练习、新成绩和课程公告">
         <div class="lk" aria-hidden="true">
           <p class="lk-date" id="lk-date">12月20日星期日</p>
           <p class="lk-time">9:41</p>
           <div class="lk-w"><div class="lk-next"><span><b>练习 7</b> 线性代数 1</span><strong>明天 23:59</strong></div><div class="lk-round"><b>2</b>本周</div></div>
           <div class="lk-n">
-            <div><img src="../img/icon128.png" width="128" height="128" alt=""><p><b>🔴 尚未提交 · 明天截止</b>练习 7 — 23:59</p></div>
-            <div><img src="../img/icon128.png" width="128" height="128" alt=""><p><b>新成绩 · 微观经济学</b>测验 1：92</p></div>
-            <div><img src="../img/icon128.png" width="128" height="128" alt=""><p><b>课程公告 · 统计学导论</b>周二的习题课取消</p></div>
+            <div><img decoding="async" src="../img/icon128.png" width="128" height="128" alt=""><p><b>🔴 尚未提交 · 明天截止</b>练习 7 — 23:59</p></div>
+            <div><img decoding="async" src="../img/icon128.png" width="128" height="128" alt=""><p><b>新成绩 · 微观经济学</b>测验 1：92</p></div>
+            <div><img decoding="async" src="../img/icon128.png" width="128" height="128" alt=""><p><b>课程公告 · 统计学导论</b>周二的习题课取消</p></div>
           </div>
         </div>
       </figure>
@@ -394,8 +396,8 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
 </section>
 
 <section class="habit wrap" data-part="habit">
-  <h2>你已经习惯了，但这不代表它没问题。</h2>
-  <p>提交到一半又要重新登录。第四次下载“讲义 7”。在 WhatsApp 群里才知道有测验。其实可以不这样。</p>
+  <h2>你的学业已经够难了，<br>Moodle 应该为你服务。</h2>
+  <p>不用再每天重新登录，也不会事后才发现提交截止日期被改了。</p>
 </section>
 
 <section class="cal" id="calendar">
@@ -425,15 +427,14 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="say">
       <h2>不用打开，也知道有什么事</h2>
       <p>主屏幕和锁定屏幕小组件。每个成绩和作业都有通知，截止前还有提醒。</p>
-      <img class="widget" src="../img/widget.webp" width="737" height="351" loading="lazy" alt="Toar 小组件：线性代数 1 的练习 7 明天 23:59 截止，作业 3 还有 3 天，家庭作业 5 还有 7 天">
+      <img decoding="async" class="widget" src="../img/zh/widget.webp" width="737" height="351" loading="lazy" alt="Toar 小组件：线性代数 1 的练习 7，之后是作业 3 和家庭作业 5 及其日期">
       <a class="btn" href="https://apps.apple.com/il/app/id6767940896">前往 App Store</a>
     </div>
     <div class="shots" role="group" aria-label="iPhone">
-      <div><figure><img src="../img/events.webp" width="640" height="1392" loading="lazy" alt="应用的事件页面：五项作业已提交一项，显示距下一项的剩余时间，下方是明天截止的练习 7 和提交按钮"></figure><p>交了多少，下一个是什么</p></div>
-      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="应用中的一门课，有资料、提交和成绩三个标签，打开在第 9 周"></figure><p>每门课的资料、提交和成绩</p></div>
-      <div><figure><img src="../img/grades.webp" width="640" height="1392" loading="lazy" alt="成绩页面：最新成绩以大字显示，下面是等待批改的作业和之前的成绩"></figure><p>最新成绩，附带反馈</p></div>
+      <div><figure><img decoding="async" src="../img/zh/events.webp" width="640" height="1392" loading="lazy" alt="应用的事件页面：五项作业已提交一项，显示距下一项的剩余时间，下方是明天截止的练习 7 和提交按钮"></figure><p>交了多少，下一个是什么</p></div>
+      <div><figure><img decoding="async" src="../img/zh/course.webp" width="640" height="1392" loading="lazy" alt="应用中的一门课，有资料、提交和成绩三个标签，打开在第 9 周"></figure><p>每门课的资料、提交和成绩</p></div>
+      <div><figure><img decoding="async" src="../img/zh/grades.webp" width="640" height="1392" loading="lazy" alt="成绩页面：最新成绩以大字显示，下面是等待批改的作业和之前的成绩"></figure><p>最新成绩，附带反馈</p></div>
     </div>
-    <p class="fine">目前截图为希伯来语界面，应用本身也支持中文。</p>
   </div>
 </section>
 
@@ -449,8 +450,8 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <li><button type="button" aria-pressed="false"><span>发给你的 AI，<b>开始测验。</b></span></button></li>
     </ol>
     <figure>
-      <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="应用中的课程列表，每门课旁边都有测验按钮"><i style="--x:17.3%;--y:20.4%"></i></div>
-      <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="测验页面：十道题，已勾选第 9 周的两个文件"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr on"><img decoding="async" src="../img/zh/quiz1.webp" width="780" height="1696" loading="lazy" alt="应用中的课程列表，每门课旁边都有测验按钮"><i style="--x:82.7%;--y:36.5%"></i></div>
+      <div class="scr"><img decoding="async" src="../img/zh/quiz2.webp" width="780" height="1696" loading="lazy" alt="测验页面：十道题，已勾选第 9 周的两个文件"><i style="--x:50%;--y:61.1%"></i></div>
       <div class="scr chat">
         <p class="ch-name">你的 AI</p>
         <p class="ch-files"><span>第 6 讲：心脏.pdf</span><span>习题课 6.pdf</span></p>
@@ -476,15 +477,15 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
         <li><button type="button" aria-pressed="false"><span><b>交好了。</b></span></button></li>
       </ol>
       <figure>
-        <div class="scr t1 on"><img src="../img/hw1.webp" width="1600" height="1112" loading="lazy" alt="iPad 上打开的手写练习，上方是分享按钮"><i style="--x:12.2%;--y:6.6%;--xp:21.9%"></i></div>
-        <div class="scr t2"><img src="../img/hw2.webp" width="1600" height="1112" loading="lazy" alt="iPad 的分享菜单，Toar 排在应用的第一个"><i style="--x:27.6%;--y:25.2%;--xp:49.6%"></i></div>
-        <div class="scr t3"><img src="../img/hw3.webp" width="1600" height="1112" loading="lazy" alt="Toar 显示文件 练习 7.pdf，并询问要提交到哪个作业"><i style="--x:42%;--y:54.3%;--xp:35.6%"></i></div>
-        <div class="scr t4"><img src="../img/hw4.webp" width="1600" height="1112" loading="lazy" alt="Toar 确认：提交已保存于 Moodle，回执已保存在设备上"></div>
+        <div class="scr t1 on"><img decoding="async" src="../img/zh/hw1.webp" width="1600" height="1112" loading="lazy" alt="iPad 上打开的手写练习，上方是分享按钮"><i style="--x:87.9%;--y:6.6%;--xp:78.2%"></i></div>
+        <div class="scr t2"><img decoding="async" src="../img/zh/hw2.webp" width="1600" height="1112" loading="lazy" alt="iPad 的分享菜单，Toar 排在应用的第一个"><i style="--x:72.4%;--y:26.6%;--xp:50.4%"></i></div>
+        <div class="scr t3"><img decoding="async" src="../img/zh/hw3.webp" width="1600" height="1112" loading="lazy" alt="Toar 显示文件 练习 7.pdf，并询问要提交到哪个作业"><i style="--x:50%;--y:54.5%;--xp:50.0%"></i></div>
+        <div class="scr t4"><img decoding="async" src="../img/zh/hw4.webp" width="1600" height="1112" loading="lazy" alt="Toar 确认：提交已保存于 Moodle，回执已保存在设备上"></div>
       </figure>
     </div>
     <div class="room">
       <h3>而且什么都放得下</h3>
-      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="iPad 上的 Toar：一侧是课程列表，旁边是课程主题，并打开了课程资料"></figure>
+      <figure><img decoding="async" src="../img/zh/ipad.webp" width="1600" height="1112" loading="lazy" alt="iPad 上的 Toar：一侧是课程列表，旁边是课程主题，并打开了课程资料"></figure>
     </div>
   </div>
 </section>
@@ -493,7 +494,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   <div class="wrap">
     <div class="say">
       <h2>还是那个 Moodle，只是更整齐</h2>
-      <p>像平常一样打开课程网站，作业、课程和公告都在同一个页面上。</p>
+      <p>像平常一样打开课程网站，作业、课程和公告都在同一个页面上。反复出现的事件（比如固定的 Zoom 链接）会被标记为垃圾事件，点一下 × 就能隐藏它的所有重复项。</p>
     </div>
     <div class="board" role="img" aria-label="扩展面板示意图：按截止时间排列的作业、课程和最新公告">
       <div class="b-page" aria-hidden="true">
@@ -607,7 +608,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <li><a href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo"><b>Chrome</b><span>也支持 Edge、Brave 等</span></a></li>
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>也支持 Zen</span></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
-      <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone 和 iPad</b><span>iOS 15 及以上</span></a></li>
+      <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone 和 iPad</b><span>iOS 15 及以上</span><small>这个 App 也能在设备上作为 Safari 扩展使用</small></a></li>
     </ul>
   </div>
   <div class="last">
@@ -623,7 +624,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   <details id="accessibility"><summary>无障碍声明</summary><div><p>我们希望每位学生都能使用这个页面。我们按照以色列网站无障碍标准 SI 5568 和 WCAG AA 级指南制作：你可以用键盘或屏幕阅读器浏览，可以放大文字，也可以用页首的按钮停止所有动画。页面也会遵循你设备上的“减弱动态效果”设置。</p><p>截图是图片，每张都有文字说明。测试由我们自己完成，没有经过外部无障碍审核机构。更新于 2026年12月20日。</p><p>有什么地方你用不了？请告诉我们发生了什么、用的是哪种浏览器和设备，我们会修好：</p><p><a href="mailto:benqbar@proton.me"><bdi dir="ltr">benqbar@proton.me</bdi></a></p></div></details>
   <p class="marks">截图来自应用，使用示例数据。锁定屏幕、聊天和扩展面板是绘制的插图。 Moodle、iPhone、iPad、App Store、Chrome、Firefox 以及其他名称和标志归各自所有者所有，在此出现仅为说明 Toar 支持什么。</p>
 </footer>
-<script type="application/json" id="words">{"hide": "隐藏 {name}", "own": "个人事件", "empty": "近期没有事件。真希望如此。", "e1": "练习 7 | 线性代数 1", "e2": "作业 3：回归 | 统计学导论", "e3": "家庭作业 5 | 计算机科学导论", "apponly": "{name}：可在 iPhone 和 iPad 应用中使用。浏览器扩展暂不支持此网站。", "works": "{name}：可在浏览器、iPhone 和 iPad 上使用。安装后打开 {site}，并允许 Toar 在那里运行。", "install": "去安装", "ios": "从 App Store 下载", "ios.more": "也有 Chrome 和 Firefox 扩展", "android": "如何安装", "android.more": "暂无 Android 应用，电脑上有扩展", "firefox": "添加到 Firefox", "firefox.more": "也支持 Chrome、iPhone 和 iPad", "q1": "为什么左心室壁比右心室壁厚？ | 因为它要把血液泵向全身，对抗更高的压力 | + | 左心室要对抗约 120 mmHg 的压力把血液送往全身；右心室只送到肺，压力约 25。第 6 讲：心脏.pdf，第 3 页。", "q2": "每搏输出量 70 毫升，心率每分钟 72 次。心输出量是多少？ | 大约每分钟 7 升 | - | 心输出量 = 每搏输出量 × 心率：70 × 72 ≈ 5040 毫升，即约每分钟 5 升。习题课 6.pdf，第 1 题。", "q3": "心电图上的 P 波代表什么？为什么它出现在 QRS 波群之前？", "qok": "正确。", "qno": "不太对。", "qagain": "从头开始", "qn": "第 {n} 题，共 10 题", "qtype": "输入你的回答", "qsend": "发送", "free": "免费"}</script>
+<script type="application/json" id="words">{"hide": "隐藏 {name}", "own": "个人事件", "empty": "近期没有事件。真希望如此。", "e1": "练习 7 | 线性代数 1", "e2": "作业 3：回归 | 统计学导论", "e3": "家庭作业 5 | 计算机科学导论", "apponly": "{name}：可在 iPhone 和 iPad 应用中使用。浏览器扩展暂不支持此网站。", "works": "{name}：可在浏览器、iPhone 和 iPad 上使用。安装后打开 {site}，并允许 Toar 在那里运行。", "install": "去安装", "ios": "从 App Store 下载", "ios.more": "也有 Chrome 和 Firefox 扩展", "android": "如何安装", "android.more": "暂无 Android 应用，电脑上有扩展", "firefox": "添加到 Firefox", "firefox.more": "也支持 Chrome、Safari、iPhone 和 iPad", "q1": "为什么左心室壁比右心室壁厚？ | 因为它要把血液泵向全身，对抗更高的压力 | + | 左心室要对抗约 120 mmHg 的压力把血液送往全身；右心室只送到肺，压力约 25。第 6 讲：心脏.pdf，第 3 页。", "q2": "每搏输出量 70 毫升，心率每分钟 72 次。心输出量是多少？ | 大约每分钟 7 升 | - | 心输出量 = 每搏输出量 × 心率：70 × 72 ≈ 5040 毫升，即约每分钟 5 升。习题课 6.pdf，第 1 题。", "q3": "心电图上的 P 波代表什么？为什么它出现在 QRS 波群之前？", "qok": "正确。", "qno": "不太对。", "qagain": "从头开始", "qn": "第 {n} 题，共 10 题", "qtype": "输入你的回答", "qsend": "发送", "free": "免费"}</script>
 <script src="../app.js" defer></script>
 <script src="../visits.js" defer></script>
 </body>

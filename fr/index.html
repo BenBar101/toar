@@ -135,7 +135,7 @@ h1{font-size:calc(var(--k)*clamp(76px,10.6vw,152px));line-height:var(--lh1)}
 .say{max-width:820px;margin:0 auto 56px;text-align:center}.say p{font-size:21px;line-height:1.5;max-width:30em;margin:20px auto 0}.say .btn{background:var(--accent);color:#fff;margin-top:24px}.say .btn:hover{background:var(--ink)}
 /* the habit */
 .habit{padding-block:130px;text-align:center}
-.habit h2{font-size:calc(var(--k)*clamp(60px,9.4vw,132px));line-height:var(--lh1)}
+.habit h2{font-size:calc(var(--k)*clamp(42px,6.6vw,96px));line-height:var(--lh1)}
 .habit p{font-size:22px;line-height:1.6;color:var(--ink2);max-width:31em;margin:34px auto 0}
 
 /* calendar */
@@ -315,7 +315,9 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
 .say .widget{display:block;width:min(100%,460px);height:auto;margin:30px auto 4px;border-radius:30px;box-shadow:0 18px 40px -18px rgba(16,40,32,.45)}
 .last .btn{min-width:min(100%,290px);justify-content:center}
-.quiz .scr .ch-tap{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#0f6b5547;border:3px solid #0f6b55;opacity:0;animation:none;pointer-events:none}.quiz .scr .ch-tap.go{animation:tap .75s ease-in-out both}</style>
+.quiz .scr .ch-tap{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#0f6b5547;border:3px solid #0f6b55;opacity:0;animation:none;pointer-events:none}.quiz .scr .ch-tap.go{animation:tap .75s ease-in-out both}
+#get .wrap{padding-bottom:0}#get .last{border-top:0}
+.stores small{flex-basis:100%;font-size:15px;line-height:1.4;opacity:.85}</style>
 <script>/* Runs before the page is drawn. From the main address each visitor goes to the page in their own
    language: the one they chose here before, else the first of their browser's languages that Toar
    speaks, else English. A browser that puts English first but also lists Hebrew gets Hebrew: in Israel that is
@@ -368,20 +370,20 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>Devoirs, notes et fichiers de tous vos cours, au même endroit. Gratuit.</p>
       <div class="cta">
         <a class="btn" data-cta href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">Ajouter à Chrome</a>
-        <a class="more" href="#get" data-cta-more>Aussi pour Firefox, iPhone et iPad</a>
+        <a class="more" href="#get" data-cta-more>Aussi pour Firefox, Safari, iPhone et iPad</a>
       </div>
     </div>
     <div class="duo">
-      <figure class="home"><img src="../img/home.webp" width="640" height="1392" fetchpriority="high" alt="L'écran d'accueil d'un iPhone avec deux widgets Toar : l'exercice 7 à rendre demain à 23:59, et en dessous les devoirs suivants avec leur date"></figure>
+      <figure class="home"><img decoding="async" src="../img/fr/home.webp" width="640" height="1392" fetchpriority="high" alt="Écran d'accueil d'un iPhone : la Dynamic Island décompte jusqu'à la remise de l'exercice 7 avec un bouton Remettre, et deux widgets Toar en dessous listent les prochains devoirs"></figure>
       <figure class="lock" role="img" aria-label="Écran verrouillé avec un widget du prochain devoir et trois notifications de Toar : un exercice à remettre demain, une nouvelle note et une annonce dans un cours">
         <div class="lk" aria-hidden="true">
           <p class="lk-date" id="lk-date">dimanche 20 décembre</p>
           <p class="lk-time">9:41</p>
           <div class="lk-w"><div class="lk-next"><span><b>Exercice 7</b> Algèbre linéaire 1</span><strong>Demain 23:59</strong></div><div class="lk-round"><b>2</b>cette sem.</div></div>
           <div class="lk-n">
-            <div><img src="../img/icon128.png" width="128" height="128" alt=""><p><b>🔴 Pas encore remis · pour demain</b>Exercice 7 — 23:59</p></div>
-            <div><img src="../img/icon128.png" width="128" height="128" alt=""><p><b>Nouvelle note · Microéconomie</b>Quiz 1 : 92</p></div>
-            <div><img src="../img/icon128.png" width="128" height="128" alt=""><p><b>Annonce · Statistiques</b>Le TD de mardi est annulé</p></div>
+            <div><img decoding="async" src="../img/icon128.png" width="128" height="128" alt=""><p><b>🔴 Pas encore remis · pour demain</b>Exercice 7 — 23:59</p></div>
+            <div><img decoding="async" src="../img/icon128.png" width="128" height="128" alt=""><p><b>Nouvelle note · Microéconomie</b>Quiz 1 : 92</p></div>
+            <div><img decoding="async" src="../img/icon128.png" width="128" height="128" alt=""><p><b>Annonce · Statistiques</b>Le TD de mardi est annulé</p></div>
           </div>
         </div>
       </figure>
@@ -395,8 +397,8 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
 </section>
 
 <section class="habit wrap" data-part="habit">
-  <h2>Vous vous y êtes fait.<br>Ce n'est pas normal pour autant.</h2>
-  <p>Se reconnecter au milieu d'une remise. Télécharger le « Cours 7 » pour la quatrième fois. Découvrir un quiz sur WhatsApp. On peut faire autrement.</p>
+  <h2>Vos études sont déjà assez difficiles.<br>Moodle doit travailler pour vous.</h2>
+  <p>Fini de vous reconnecter chaque jour ou de découvrir après coup qu'une date de remise a changé.</p>
 </section>
 
 <section class="cal" id="calendar">
@@ -426,15 +428,14 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="say">
       <h2>Savoir où on en est sans rien ouvrir</h2>
       <p>Des widgets sur l'écran d'accueil et l'écran verrouillé. Une notification pour chaque note et devoir, et un rappel avant l'échéance.</p>
-      <img class="widget" src="../img/widget.webp" width="737" height="351" loading="lazy" alt="Un widget Toar : l'exercice 7 d'algèbre linéaire 1 à rendre demain à 23:59, le projet 3 dans 3 jours et le devoir 5 dans 7 jours">
+      <img decoding="async" class="widget" src="../img/fr/widget.webp" width="737" height="351" loading="lazy" alt="Un widget Toar : l'exercice 7 d'algèbre linéaire 1, puis le devoir 3 et le devoir maison 5 avec leurs dates">
       <a class="btn" href="https://apps.apple.com/il/app/id6767940896">Voir sur l'App Store</a>
     </div>
     <div class="shots" role="group" aria-label="iPhone">
-      <div><figure><img src="../img/events.webp" width="640" height="1392" loading="lazy" alt="L'écran des événements de l'app : un devoir sur cinq remis, le temps restant avant le prochain et, en dessous, l'exercice 7 pour demain avec un bouton Remettre"></figure><p>Ce qui est remis, et la suite</p></div>
-      <div><figure><img src="../img/course.webp" width="640" height="1392" loading="lazy" alt="Un cours dans l'app avec des onglets pour les supports, les remises et les notes, ouvert sur la semaine 9"></figure><p>Supports, remises et notes de chaque cours</p></div>
-      <div><figure><img src="../img/grades.webp" width="640" height="1392" loading="lazy" alt="L'écran des notes : la dernière note en grand, ce qui attend d'être corrigé et les notes précédentes"></figure><p>La dernière note, avec les commentaires</p></div>
+      <div><figure><img decoding="async" src="../img/fr/events.webp" width="640" height="1392" loading="lazy" alt="L'écran des événements de l'app : un devoir sur cinq remis, le temps restant avant le prochain et, en dessous, l'exercice 7 pour demain avec un bouton Remettre"></figure><p>Ce qui est remis, et la suite</p></div>
+      <div><figure><img decoding="async" src="../img/fr/course.webp" width="640" height="1392" loading="lazy" alt="Un cours dans l'app avec des onglets pour les supports, les remises et les notes, ouvert sur la semaine 9"></figure><p>Supports, remises et notes de chaque cours</p></div>
+      <div><figure><img decoding="async" src="../img/fr/grades.webp" width="640" height="1392" loading="lazy" alt="L'écran des notes : la dernière note en grand, ce qui attend d'être corrigé et les notes précédentes"></figure><p>La dernière note, avec les commentaires</p></div>
     </div>
-    <p class="fine">Pour l'instant, les captures sont en hébreu. L'app fonctionne aussi en français.</p>
   </div>
 </section>
 
@@ -450,8 +451,8 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <li><button type="button" aria-pressed="false"><span>Envoyez à votre IA <b>et testez-vous.</b></span></button></li>
     </ol>
     <figure>
-      <div class="scr on"><img src="../img/quiz1.webp" width="780" height="1696" loading="lazy" alt="La liste des cours dans l'app, avec le bouton du quiz à côté de chaque cours"><i style="--x:17.3%;--y:20.4%"></i></div>
-      <div class="scr"><img src="../img/quiz2.webp" width="780" height="1696" loading="lazy" alt="L'écran du quiz : dix questions et deux fichiers de la semaine 9 cochés"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr on"><img decoding="async" src="../img/fr/quiz1.webp" width="780" height="1696" loading="lazy" alt="La liste des cours dans l'app, avec le bouton du quiz à côté de chaque cours"><i style="--x:82.7%;--y:20.4%"></i></div>
+      <div class="scr"><img decoding="async" src="../img/fr/quiz2.webp" width="780" height="1696" loading="lazy" alt="L'écran du quiz : dix questions et deux fichiers de la semaine 9 cochés"><i style="--x:50%;--y:62.8%"></i></div>
       <div class="scr chat">
         <p class="ch-name">Votre IA</p>
         <p class="ch-files"><span>Cours 6 : Le cœur.pdf</span><span>TD 6.pdf</span></p>
@@ -477,15 +478,15 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
         <li><button type="button" aria-pressed="false"><span><b>C'est remis.</b></span></button></li>
       </ol>
       <figure>
-        <div class="scr t1 on"><img src="../img/hw1.webp" width="1600" height="1112" loading="lazy" alt="Un exercice résolu à la main ouvert sur un iPad, avec le bouton Partager en haut"><i style="--x:12.2%;--y:6.6%;--xp:21.9%"></i></div>
-        <div class="scr t2"><img src="../img/hw2.webp" width="1600" height="1112" loading="lazy" alt="Le menu de partage de l'iPad, avec Toar en premier parmi les apps"><i style="--x:27.6%;--y:25.2%;--xp:49.6%"></i></div>
-        <div class="scr t3"><img src="../img/hw3.webp" width="1600" height="1112" loading="lazy" alt="Toar affiche le fichier Exercice 7.pdf et demande pour quel devoir il est"><i style="--x:42%;--y:54.3%;--xp:35.6%"></i></div>
-        <div class="scr t4"><img src="../img/hw4.webp" width="1600" height="1112" loading="lazy" alt="Toar confirme : remise enregistrée sur Moodle, reçu enregistré sur l'appareil"></div>
+        <div class="scr t1 on"><img decoding="async" src="../img/fr/hw1.webp" width="1600" height="1112" loading="lazy" alt="Un exercice résolu à la main ouvert sur un iPad, avec le bouton Partager en haut"><i style="--x:87.9%;--y:6.6%;--xp:78.2%"></i></div>
+        <div class="scr t2"><img decoding="async" src="../img/fr/hw2.webp" width="1600" height="1112" loading="lazy" alt="Le menu de partage de l'iPad, avec Toar en premier parmi les apps"><i style="--x:72.4%;--y:26.6%;--xp:50.4%"></i></div>
+        <div class="scr t3"><img decoding="async" src="../img/fr/hw3.webp" width="1600" height="1112" loading="lazy" alt="Toar affiche le fichier Exercice 7.pdf et demande pour quel devoir il est"><i style="--x:50%;--y:56.6%;--xp:50.0%"></i></div>
+        <div class="scr t4"><img decoding="async" src="../img/fr/hw4.webp" width="1600" height="1112" loading="lazy" alt="Toar confirme : remise enregistrée sur Moodle, reçu enregistré sur l'appareil"></div>
       </figure>
     </div>
     <div class="room">
       <h3>Et il y a de la place pour tout</h3>
-      <figure><img src="../img/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar sur un iPad : la liste des cours sur le côté, les sections à côté, et le cours ouvert sur ses supports"></figure>
+      <figure><img decoding="async" src="../img/fr/ipad.webp" width="1600" height="1112" loading="lazy" alt="Toar sur un iPad : la liste des cours sur le côté, les sections à côté, et le cours ouvert sur ses supports"></figure>
     </div>
   </div>
 </section>
@@ -494,7 +495,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   <div class="wrap">
     <div class="say">
       <h2>Le même Moodle, mais rangé</h2>
-      <p>Ouvrez le site de vos cours comme d'habitude : devoirs, cours et annonces vous attendent sur une seule page.</p>
+      <p>Ouvrez le site de vos cours comme d'habitude : devoirs, cours et annonces vous attendent sur une seule page. Un événement qui revient sans cesse, comme un lien Zoom permanent, est signalé comme spam, et un seul × en masque toutes les copies.</p>
     </div>
     <div class="board" role="img" aria-label="Dessin des panneaux de l'extension : les prochains devoirs par échéance, les cours et les dernières annonces">
       <div class="b-page" aria-hidden="true">
@@ -608,7 +609,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <li><a href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo"><b>Chrome</b><span>Et aussi Edge, Brave et consorts</span></a></li>
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>Et aussi Zen</span></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
-      <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone et iPad</b><span>iOS 15 ou plus récent</span></a></li>
+      <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone et iPad</b><span>iOS 15 ou plus récent</span><small>L'app fonctionne aussi comme extension Safari sur l'appareil</small></a></li>
     </ul>
   </div>
   <div class="last">
@@ -624,7 +625,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   <details id="accessibility"><summary>Déclaration d'accessibilité</summary><div><p>Nous voulons que chaque étudiant puisse utiliser cette page. Nous l'avons construite selon la norme israélienne d'accessibilité du web SI 5568 et les règles WCAG de niveau AA : on peut la parcourir au clavier ou avec un lecteur d'écran, agrandir le texte et arrêter tout mouvement avec le bouton du haut. La page respecte aussi le réglage « réduire les animations » de votre appareil.</p><p>Les captures sont des images, et chacune a une description en mots. Nous avons fait les vérifications nous-mêmes, sans auditeur externe. Mis à jour le 20 décembre 2026.</p><p>Quelque chose ne vous est pas accessible ? Dites-nous ce qui s'est passé, dans quel navigateur et sur quel appareil, et nous corrigerons :</p><p><a href="mailto:benqbar@proton.me"><bdi dir="ltr">benqbar@proton.me</bdi></a></p></div></details>
   <p class="marks">Les captures viennent de l'app, avec des données d'exemple. L'écran verrouillé, le chat et les panneaux de l'extension sont des dessins. Moodle, iPhone, iPad, App Store, Chrome, Firefox et les autres noms et marques appartiennent à leurs propriétaires, et ne figurent ici que pour expliquer avec quoi Toar fonctionne.</p>
 </footer>
-<script type="application/json" id="words">{"hide": "Masquer {name}", "own": "Événement personnel", "empty": "Aucun événement à venir. Si seulement.", "e1": "Exercice 7 | Algèbre linéaire 1", "e2": "Devoir 3 : Régression | Introduction aux statistiques", "e3": "Devoir maison 5 | Introduction à l'informatique", "apponly": "{name} : fonctionne dans l'app iPhone et iPad. L'extension ne prend pas encore ce site en charge.", "works": "{name} : fonctionne dans le navigateur, sur iPhone et sur iPad. Installez Toar, allez sur {site} et autorisez-le à y fonctionner.", "install": "Installer", "ios": "Télécharger dans l'App Store", "ios.more": "Il y a aussi une extension pour Chrome et Firefox", "android": "Comment l'installer", "android.more": "Pas encore d'app Android. Sur ordinateur, il y a une extension", "firefox": "Ajouter à Firefox", "firefox.more": "Aussi pour Chrome, iPhone et iPad", "q1": "Pourquoi la paroi du ventricule gauche est-elle plus épaisse que celle du droit ? | Parce qu'il envoie le sang dans tout le corps, contre une pression plus forte | + | Le ventricule gauche pousse le sang dans tout le corps contre environ 120 mmHg ; le droit seulement vers les poumons, à environ 25. Cours 6 : Le cœur.pdf, page 3.", "q2": "Le volume d'éjection est de 70 ml et la fréquence cardiaque de 72 par minute. Quel est le débit cardiaque ? | Environ 7 litres par minute | - | Débit cardiaque = volume d'éjection × fréquence : 70 × 72 ≈ 5 040 ml, soit environ 5 litres par minute. TD 6.pdf, exercice 1.", "q3": "Que représente l'onde P de l'ECG, et pourquoi vient-elle avant le complexe QRS ?", "qok": "Exact.", "qno": "Pas tout à fait.", "qagain": "Recommencer", "qn": "Question {n} sur 10", "qtype": "Écrivez une réponse", "qsend": "Envoyer", "free": "Gratuit"}</script>
+<script type="application/json" id="words">{"hide": "Masquer {name}", "own": "Événement personnel", "empty": "Aucun événement à venir. Si seulement.", "e1": "Exercice 7 | Algèbre linéaire 1", "e2": "Devoir 3 : Régression | Introduction aux statistiques", "e3": "Devoir maison 5 | Introduction à l'informatique", "apponly": "{name} : fonctionne dans l'app iPhone et iPad. L'extension ne prend pas encore ce site en charge.", "works": "{name} : fonctionne dans le navigateur, sur iPhone et sur iPad. Installez Toar, allez sur {site} et autorisez-le à y fonctionner.", "install": "Installer", "ios": "Télécharger dans l'App Store", "ios.more": "Il y a aussi une extension pour Chrome et Firefox", "android": "Comment l'installer", "android.more": "Pas encore d'app Android. Sur ordinateur, il y a une extension", "firefox": "Ajouter à Firefox", "firefox.more": "Aussi pour Chrome, Safari, iPhone et iPad", "q1": "Pourquoi la paroi du ventricule gauche est-elle plus épaisse que celle du droit ? | Parce qu'il envoie le sang dans tout le corps, contre une pression plus forte | + | Le ventricule gauche pousse le sang dans tout le corps contre environ 120 mmHg ; le droit seulement vers les poumons, à environ 25. Cours 6 : Le cœur.pdf, page 3.", "q2": "Le volume d'éjection est de 70 ml et la fréquence cardiaque de 72 par minute. Quel est le débit cardiaque ? | Environ 7 litres par minute | - | Débit cardiaque = volume d'éjection × fréquence : 70 × 72 ≈ 5 040 ml, soit environ 5 litres par minute. TD 6.pdf, exercice 1.", "q3": "Que représente l'onde P de l'ECG, et pourquoi vient-elle avant le complexe QRS ?", "qok": "Exact.", "qno": "Pas tout à fait.", "qagain": "Recommencer", "qn": "Question {n} sur 10", "qtype": "Écrivez une réponse", "qsend": "Envoyer", "free": "Gratuit"}</script>
 <script src="../app.js" defer></script>
 <script src="../visits.js" defer></script>
 </body>
