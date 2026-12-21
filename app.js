@@ -235,5 +235,5 @@ const go = (href, text) => ctas.forEach(c => { c.href = href; c.textContent = te
 const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 if (ios) { $("#last-cta").prepend($("#last-cta").lastChild); go("https://apps.apple.com/il/app/id6767940896", T.ios); more.textContent = T["ios.more"]; }
 else if (/Android/.test(ua)) { go("#get", T.android); more.textContent = T["android.more"]; }
-else if (/Firefox\//.test(ua)) { go("https://addons.mozilla.org/firefox/addon/lemida-lean/", T.firefox); Object.assign($("[data-ext]"), { href: "https://addons.mozilla.org/firefox/addon/lemida-lean/", textContent: T.firefox }); more.textContent = T["firefox.more"]; }
+else if (/Firefox\//.test(ua)) { go("https://addons.mozilla.org/firefox/addon/lemida-lean/", T.firefox); $("#last-cta").prepend($("[data-ff]")); more.textContent = T["firefox.more"]; }
 }
