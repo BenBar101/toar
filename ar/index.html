@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toar: كفى معاناة مع Moodle</title>
 <meta name="description" content="المهام والعلامات والملفات من كل مساقاتك على Moodle، على iPhone وiPad وفي المتصفح. مع أدوات مصغّرة وإشعارات ومزامنة مع التقويم. مجانًا وبدون تسجيل.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nAoYi2wI90GZOu+uxE9rBhsr1YT/L1tPePjkLbZlKv4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://toar-insights.vercel.app">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hLiHhlmfGaWLWOcAt34sCt6va44EpGRSPCS+qha62eY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://toar-insights.vercel.app">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0f6b55">
 <link rel="canonical" href="https://benbar101.github.io/toar/ar/">
@@ -328,13 +328,18 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   const speaks = ["he", "en", "ar", "ru", "es", "fr", "hi", "zh"];
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   if (read("toar-still")) page.classList.add("still");
+  /* sent here from the main address: the site the visitor came from rides in the address (nothing is
+     kept in the browser), is handed to the visit counter and taken out of the address bar at once */
+  const url = new URL(location.href), via = url.searchParams.get("via");
+  if (via !== null) { if (/^[a-z0-9.-]{1,100}$/i.test(via)) window.toarFrom = via; url.searchParams.delete("via"); history.replaceState(history.state, "", url.pathname + url.search + url.hash); }
   if (!main) return;
   const browser = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map(l => l.toLowerCase().split("-")[0].replace("iw", "he"));
   const chosen = read("toar-lang"), want = speaks.includes(chosen) ? chosen : (browser.includes("he") && browser[0] === "en" ? "he" : browser.find(l => speaks.includes(l)) || "en");
   if (want === "he") return;
-  /* the page it goes to cannot see where the visitor came from, so it is told */
-  try { if (document.referrer) sessionStorage.setItem("toar-from", new URL(document.referrer).hostname); } catch {}
-  location.replace(want + "/" + location.search + location.hash);
+  /* the page it goes to cannot see where the visitor came from, so it is told in the address */
+  let from = ""; try { from = document.referrer && new URL(document.referrer).hostname; } catch {}
+  if (from) url.searchParams.set("via", from);
+  location.replace(want + "/" + url.search + location.hash);
 })();</script>
 </head>
 <body>
@@ -603,13 +608,13 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <ul class="stores">
       <li><a href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo"><b>Chrome</b><span>وأيضًا Edge وBrave وأمثالهما</span></a></li>
       <li><a href="https://addons.mozilla.org/firefox/addon/lemida-lean/"><b>Firefox</b><span>وأيضًا Zen</span></a></li>
-      <li><a href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
+      <li><a data-store="safari" href="https://apps.apple.com/il/app/id6767940896"><b>Safari</b></a></li>
       <li><a href="https://apps.apple.com/il/app/id6767940896"><b>iPhone وiPad</b><span>iOS 15 فما فوق</span><small>ويمكن استخدام التطبيق أيضًا كإضافة لـ Safari على الجهاز</small></a></li>
     </ul>
   </div>
   <div class="last">
     <h2>وصلت إلى آخر الصفحة. لماذا لا تجرّبه بنفسك؟</h2>
-    <p class="cta" id="last-cta"><a class="btn" href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">الإضافة إلى Chrome</a><a class="btn" data-ff href="https://addons.mozilla.org/firefox/addon/lemida-lean/">الإضافة إلى Firefox</a><a class="btn" href="https://apps.apple.com/il/app/id6767940896">الإضافة إلى Safari</a><a class="btn" href="https://apps.apple.com/il/app/id6767940896">التنزيل من App Store</a></p>
+    <p class="cta" id="last-cta"><a class="btn" href="https://chromewebstore.google.com/detail/toar/ccadgdncljbnmplpobajbbnkcbiookfo">الإضافة إلى Chrome</a><a class="btn" data-ff href="https://addons.mozilla.org/firefox/addon/lemida-lean/">الإضافة إلى Firefox</a><a class="btn" data-store="safari" href="https://apps.apple.com/il/app/id6767940896">الإضافة إلى Safari</a><a class="btn" href="https://apps.apple.com/il/app/id6767940896">التنزيل من App Store</a></p>
   </div>
 </section>
 </main>

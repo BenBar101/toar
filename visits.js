@@ -15,7 +15,7 @@
   /* the kind of site, never its address; ?from=whatsapp in a link we share says it outright */
   const KINDS = { search: /google\.|bing\.|duckduckgo|yahoo|yandex|ecosia/, whatsapp: /whatsapp|wa\.me/, instagram: /instagram/, facebook: /facebook|fb\./, telegram: /telegram|^t\.me/, reddit: /reddit/, store: /apps\.apple|play\.google|chromewebstore|addons\.mozilla/, github: /github\.com/ };
   let host = "";
-  try { host = sessionStorage.getItem("toar-from") || ""; sessionStorage.removeItem("toar-from"); } catch {}
+  host = window.toarFrom || "";
   try { host ||= document.referrer && new URL(document.referrer).hostname; } catch {}
   const told = new URLSearchParams(location.search).get("from");
   const kind = told in KINDS ? told : !host || host === location.hostname ? "direct" : ["store", ...Object.keys(KINDS)].find(k => KINDS[k].test(host)) || "other";
@@ -57,7 +57,7 @@
     const shop = on.hostname && Object.keys(STORES).find(s => STORES[s] === on.hostname);
     if (shop) {
       toStore = true;
-      add("site_store", { store: shop === "appstore" && on.textContent.trim() === "Safari" ? "safari" : shop, part: from, seconds: seconds() });
+      add("site_store", { store: on.dataset.store || shop, part: from, seconds: seconds() });
       return send();
     }
     const hash = on.hash && on.getAttribute("href").startsWith("#") ? on.hash.slice(1) : "";
