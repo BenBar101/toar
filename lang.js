@@ -1,7 +1,6 @@
-/* Runs before the page is drawn. From the main address each visitor goes to the page in their own
-   language: the one they chose here before, else the first of their browser's languages that Toar
-   speaks, else English. A browser that puts English first but also lists Hebrew gets Hebrew: in Israel that is
-   mostly a Hebrew reader whose device came in English. A link to one language's page always stays there. */
+/* Runs before the page is drawn. The main address is the Hebrew page, for everyone (the user's choice,
+   2026-12-21): the browser's languages are not looked at. Only a visitor who picked another language
+   in the menu before is sent back to that one. A link to one language's page always stays there. */
 (() => {
   const page = document.documentElement, main = @@MAIN@@;
   const speaks = ["he", "en", "ar", "ru", "es", "fr", "hi", "zh"];
@@ -12,9 +11,8 @@
   const url = new URL(location.href), via = url.searchParams.get("via");
   if (via !== null) { if (/^[a-z0-9.-]{1,100}$/i.test(via)) window.toarFrom = via; url.searchParams.delete("via"); history.replaceState(history.state, "", url.pathname + url.search + url.hash); }
   if (!main) return;
-  const browser = (navigator.languages?.length ? navigator.languages : [navigator.language || ""]).map(l => l.toLowerCase().split("-")[0].replace("iw", "he"));
-  const chosen = read("toar-lang"), want = speaks.includes(chosen) ? chosen : (browser.includes("he") && browser[0] === "en" ? "he" : browser.find(l => speaks.includes(l)) || "en");
-  if (want === "he") return;
+  const want = read("toar-lang");
+  if (!speaks.includes(want) || want === "he") return;
   /* the page it goes to cannot see where the visitor came from, so it is told in the address */
   let from = ""; try { from = document.referrer && new URL(document.referrer).hostname; } catch {}
   if (from) url.searchParams.set("via", from);
