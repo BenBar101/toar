@@ -174,6 +174,13 @@ section[id]{scroll-margin-top:0}
 .quiz .share figure{grid-column:2;grid-row:1/4;aspect-ratio:780/1696;border-radius:46px;border-color:#0b1219;container-type:inline-size}
 .quiz .scr i{width:42px;height:42px;margin:-21px 0 0 -21px}
 .quiz .share ol button,.quiz .share ol button::before{color:#fff}.quiz .share ol button{border-color:#ffffff80;min-height:76px}.quiz .share ol button::after{background:#fff;height:6px}
+/* the filter and the synced calendar: the same steps, on the page's own ground */
+.share.filter{margin-top:110px;grid-template-columns:1fr 340px;grid-template-rows:auto auto 1fr;gap:0 110px;align-items:start}
+.share.filter>*{grid-column:1}.f-head h3{font-size:calc(var(--k)*clamp(46px,6vw,80px));line-height:var(--lh1);text-wrap:balance}
+.f-head p{font-size:21px;line-height:1.5;max-width:28em;margin:22px 0 14px}
+.share.filter figure{grid-column:2;grid-row:1/4;aspect-ratio:640/1392;border-radius:42px}
+.share.filter .scr i{width:42px;height:42px;margin:-21px 0 0 -21px}.share.filter ol button{min-height:76px}
+.f-foot{margin:26px 0 0;max-width:34em;line-height:1.5}
 .spark{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
 .quiz-foot{margin:26px 0 0;max-width:36em}.quiz :focus-visible{outline-color:#fff}.chat :focus-visible{outline-color:var(--ink)}
 /* the chat is the student's own AI's; this is a plain drawing of one, sized by the phone's width */
@@ -280,6 +287,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   .habit{padding-block:110px}.shots{gap:24px}
   .share{gap:24px}.share figure{order:-1}.share ol{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.share ol button{font-size:18px;gap:10px}.share li:last-child [aria-pressed=true]{font-size:22px}
   .quiz .share{grid-template-columns:minmax(0,1fr) 300px;gap:0 48px}.quiz .share ol{display:block}.quiz .share ol button{font-size:20px}
+  .share.filter{grid-template-columns:minmax(0,1fr) 280px;gap:0 48px;margin-top:88px}.share.filter ol{display:block}.share.filter ol button{font-size:20px}
   .room{margin-top:88px}
   .map{grid-template-columns:1fr 60px 1fr}.none{grid-column:1/-1;margin:22px 0 0;min-height:0}
 }
@@ -304,6 +312,8 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   .also{padding-block:80px}.also li{font-size:17px;padding:10px 18px}
   .quiz .share{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding-block:80px}.quiz-head{order:-2}.quiz-head p{font-size:19px;margin-bottom:6px}
   .quiz .share figure{width:min(290px,100%);align-self:center;aspect-ratio:780/1696;border-radius:36px;border-width:7px}.quiz .share ol{display:grid;grid-template-columns:1fr}.quiz .share ol button{font-size:18px;min-height:60px}.quiz .quiz-foot{margin-top:0}
+  .share.filter{display:flex;flex-direction:column;align-items:stretch;gap:22px;margin-top:72px}.f-head{order:-2}.f-head p{font-size:19px;margin-bottom:6px}
+  .share.filter figure{width:min(290px,100%);align-self:center;aspect-ratio:640/1392;border-radius:36px}.share.filter ol{display:grid;grid-template-columns:1fr}.share.filter ol button{font-size:18px;min-height:60px}.f-foot{margin-top:0}
   .map{grid-template-columns:1fr}.wire{width:2px;height:40px;margin-inline:auto}
   .wire::before{top:2px;right:-4px;rotate:-45deg}.wire::after{top:auto;bottom:2px;left:-4px;rotate:135deg}
   .privacy .wrap,.schools .wrap,.get .wrap{padding-block:80px}
@@ -424,6 +434,25 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
         <div class="m-grid" id="month"></div>
         <p class="sr" id="said" role="status"></p>
       </div>
+    </div>
+    <div class="share filter" id="filter">
+      <div class="f-head">
+        <h3>Un événement qui revient sans cesse ? Masquez-le une fois</h3>
+        <p>Toar repère un événement qui revient cinq fois ou plus, comme un lien Zoom permanent, et le signale. Ce que vous masquez n'entre pas non plus dans votre calendrier.</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>Toar signale l'événement répété</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>Un geste les masque tous, les prochains aussi</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>Activez la synchronisation en direct</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>Seul l'essentiel reste au calendrier</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="../img/fr/cal1.webp" width="640" height="1392" loading="lazy" alt="L'écran des événements : un cours sur Zoom entouré d'orange, avec Revient 6 fois et un bouton Tout masquer"><i style="--x:41.7%;--y:49.2%"></i></div>
+          <div class="scr"><img decoding="async" src="../img/fr/cal2.webp" width="640" height="1392" loading="lazy" alt="Le même écran ensuite : il ne reste que les devoirs et le quiz, et une ligne de 6 événements masqués"></div>
+          <div class="scr"><img decoding="async" src="../img/fr/cal3.webp" width="640" height="1392" loading="lazy" alt="L'écran du calendrier filtré : synchronisation activée, choix du calendrier, 4 événements dedans et 6 masqués laissés de côté"><i style="--x:83.7%;--y:23.9%"></i></div>
+          <div class="scr"><img decoding="async" src="../img/fr/cal4.webp" width="640" height="1392" loading="lazy" alt="L'app Calendrier de l'iPhone avec les devoirs et le quiz, sans les cours sur Zoom"></div>
+      </figure>
+      <p class="f-foot"><b>Dans Google Agenda ?</b> Choisissez dans l'app un calendrier d'un compte Google ajouté à l'iPhone, et les événements s'affichent aussi sur l'ordinateur. Une date qui change ou un événement masqué est mis à jour après chaque vérification de l'app. Disponible à partir de la version 9.4.160 de l'app.</p>
     </div>
   </div>
 </section>

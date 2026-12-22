@@ -173,6 +173,13 @@ section[id]{scroll-margin-top:0}
 .quiz .share figure{grid-column:2;grid-row:1/4;aspect-ratio:780/1696;border-radius:46px;border-color:#0b1219;container-type:inline-size}
 .quiz .scr i{width:42px;height:42px;margin:-21px 0 0 -21px}
 .quiz .share ol button,.quiz .share ol button::before{color:#fff}.quiz .share ol button{border-color:#ffffff80;min-height:76px}.quiz .share ol button::after{background:#fff;height:6px}
+/* the filter and the synced calendar: the same steps, on the page's own ground */
+.share.filter{margin-top:110px;grid-template-columns:1fr 340px;grid-template-rows:auto auto 1fr;gap:0 110px;align-items:start}
+.share.filter>*{grid-column:1}.f-head h3{font-size:calc(var(--k)*clamp(46px,6vw,80px));line-height:var(--lh1);text-wrap:balance}
+.f-head p{font-size:21px;line-height:1.5;max-width:28em;margin:22px 0 14px}
+.share.filter figure{grid-column:2;grid-row:1/4;aspect-ratio:640/1392;border-radius:42px}
+.share.filter .scr i{width:42px;height:42px;margin:-21px 0 0 -21px}.share.filter ol button{min-height:76px}
+.f-foot{margin:26px 0 0;max-width:34em;line-height:1.5}
 .spark{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
 .quiz-foot{margin:26px 0 0;max-width:36em}.quiz :focus-visible{outline-color:#fff}.chat :focus-visible{outline-color:var(--ink)}
 /* the chat is the student's own AI's; this is a plain drawing of one, sized by the phone's width */
@@ -279,6 +286,7 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   .habit{padding-block:110px}.shots{gap:24px}
   .share{gap:24px}.share figure{order:-1}.share ol{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.share ol button{font-size:18px;gap:10px}.share li:last-child [aria-pressed=true]{font-size:22px}
   .quiz .share{grid-template-columns:minmax(0,1fr) 300px;gap:0 48px}.quiz .share ol{display:block}.quiz .share ol button{font-size:20px}
+  .share.filter{grid-template-columns:minmax(0,1fr) 280px;gap:0 48px;margin-top:88px}.share.filter ol{display:block}.share.filter ol button{font-size:20px}
   .room{margin-top:88px}
   .map{grid-template-columns:1fr 60px 1fr}.none{grid-column:1/-1;margin:22px 0 0;min-height:0}
 }
@@ -303,6 +311,8 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
   .also{padding-block:80px}.also li{font-size:17px;padding:10px 18px}
   .quiz .share{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding-block:80px}.quiz-head{order:-2}.quiz-head p{font-size:19px;margin-bottom:6px}
   .quiz .share figure{width:min(290px,100%);align-self:center;aspect-ratio:780/1696;border-radius:36px;border-width:7px}.quiz .share ol{display:grid;grid-template-columns:1fr}.quiz .share ol button{font-size:18px;min-height:60px}.quiz .quiz-foot{margin-top:0}
+  .share.filter{display:flex;flex-direction:column;align-items:stretch;gap:22px;margin-top:72px}.f-head{order:-2}.f-head p{font-size:19px;margin-bottom:6px}
+  .share.filter figure{width:min(290px,100%);align-self:center;aspect-ratio:640/1392;border-radius:36px}.share.filter ol{display:grid;grid-template-columns:1fr}.share.filter ol button{font-size:18px;min-height:60px}.f-foot{margin-top:0}
   .map{grid-template-columns:1fr}.wire{width:2px;height:40px;margin-inline:auto}
   .wire::before{top:2px;right:-4px;rotate:-45deg}.wire::after{top:auto;bottom:2px;left:-4px;rotate:135deg}
   .privacy .wrap,.schools .wrap,.get .wrap{padding-block:80px}
@@ -423,6 +433,25 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
         <div class="m-grid" id="month"></div>
         <p class="sr" id="said" role="status"></p>
       </div>
+    </div>
+    <div class="share filter" id="filter">
+      <div class="f-head">
+        <h3>बार-बार आने वाला इवेंट? एक बार छिपाइए</h3>
+        <p>Toar पाँच या उससे ज़्यादा बार दोहराए गए इवेंट को पहचानकर उस पर निशान लगाता है, जैसे Zoom का स्थायी लिंक। जो आपने छिपाया, वह आपके कैलेंडर में भी नहीं जाता।</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>Toar दोहराए गए इवेंट पर निशान लगाता है</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>एक टैप में सभी छिप जाते हैं, आगे वाले भी</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>कैलेंडर से लाइव सिंक चालू कीजिए</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>कैलेंडर में सिर्फ़ ज़रूरी बातें</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="../img/hi/cal1.webp" width="640" height="1392" loading="lazy" alt="ऐप की इवेंट स्क्रीन: नारंगी घेरे में Zoom लेक्चर, 6 बार दोहराया गया लिखा हुआ और सभी छिपाएँ बटन"><i style="--x:38.0%;--y:53.9%"></i></div>
+          <div class="scr"><img decoding="async" src="../img/hi/cal2.webp" width="640" height="1392" loading="lazy" alt="टैप के बाद वही स्क्रीन: सिर्फ़ असाइनमेंट और क्विज़ बचे हैं, और नीचे 6 छिपे इवेंट की पंक्ति"></div>
+          <div class="scr"><img decoding="async" src="../img/hi/cal3.webp" width="640" height="1392" loading="lazy" alt="फ़िल्टर किए हुए कैलेंडर की स्क्रीन: लाइव सिंक चालू, कैलेंडर का चुनाव, कैलेंडर में 4 इवेंट और 6 छिपे हुए जो नहीं गए"><i style="--x:83.7%;--y:23.4%"></i></div>
+          <div class="scr"><img decoding="async" src="../img/hi/cal4.webp" width="640" height="1392" loading="lazy" alt="iPhone का कैलेंडर ऐप: असाइनमेंट और क्विज़, Zoom लेक्चर के बिना"></div>
+      </figure>
+      <p class="f-foot"><b>Google Calendar में?</b> ऐप में iPhone पर जुड़े Google खाते का कैलेंडर चुनिए, और इवेंट कंप्यूटर पर भी दिखेंगे। बदली हुई तारीख या छिपाया गया इवेंट ऐप की हर जाँच के बाद अपडेट होता है। ऐप के संस्करण 9.4.160 से उपलब्ध।</p>
     </div>
   </div>
 </section>
