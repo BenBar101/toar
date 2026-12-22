@@ -359,11 +359,11 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <b>Toar</b><span lang="he"></span>
   </a>
   <nav aria-label="На этой странице">
+    <a href="#calendar">Календарь</a>
     <a href="#iphone">iPhone</a>
-    <a href="#coach">Тест</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">Расширение</a>
-    <a href="#calendar">Календарь</a>
+    <a href="#coach">Тест</a>
     <a href="#schools">Вузы</a>
     <a href="#privacy">Приватность</a>
   </nav>
@@ -437,21 +437,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="share filter" id="filter">
       <div class="f-head">
         <h3>Событие повторяется снова и снова? Скройте один раз</h3>
-        <p>Toar замечает событие, которое повторяется пять раз и больше, например постоянную ссылку на Zoom, и отмечает его. Скрытое не попадёт и в ваш календарь.</p>
+        <p>Toar замечает событие, которое повторяется пять раз и больше, например постоянную ссылку на Zoom, и отмечает его.</p>
       </div>
       <ol>
         <li><button type="button" aria-pressed="true"><span>Toar отмечает повторяющееся событие</span></button></li>
         <li><button type="button" aria-pressed="false"><span>Одно нажатие скрывает все, и будущие тоже</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Включите синхронизацию с календарём</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>В календаре только важное</span></button></li>
       </ol>
       <figure>
           <div class="scr on"><img decoding="async" src="../img/ru/cal1.webp" width="640" height="1392" loading="lazy" alt="Экран событий: лекция в Zoom в оранжевой рамке с надписью «Повторяется 6 раз» и кнопкой «Скрыть все»"><i style="--x:40.3%;--y:48.9%"></i></div>
           <div class="scr"><img decoding="async" src="../img/ru/cal2.webp" width="640" height="1392" loading="lazy" alt="Тот же экран после нажатия: остались только задания и тест, под ними строка о 6 скрытых событиях"></div>
-          <div class="scr"><img decoding="async" src="../img/ru/cal3.webp" width="640" height="1392" loading="lazy" alt="Экран «Календарь без лишнего»: синхронизация включена, выбор календаря, 4 события в календаре и 6 скрытых, которые не попали"><i style="--x:83.7%;--y:23.9%"></i></div>
+      </figure>
+    </div>
+    <div class="share filter" id="live">
+      <div class="f-head">
+        <h3>Календарь без лишнего, который обновляется сам</h3>
+        <p>Скрытое в него не попадает, а перенесённый срок обновляется после каждой проверки приложения.</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>Включите синхронизацию с календарём</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>В календаре только важное</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="../img/ru/cal3.webp" width="640" height="1392" loading="lazy" alt="Экран «Календарь без лишнего»: синхронизация включена, выбор календаря, 4 события в календаре и 6 скрытых, которые не попали"><i style="--x:83.7%;--y:23.9%"></i></div>
           <div class="scr"><img decoding="async" src="../img/ru/cal4.webp" width="640" height="1392" loading="lazy" alt="Приложение «Календарь» на iPhone с заданиями и тестом, без лекций в Zoom"></div>
       </figure>
-      <p class="f-foot"><b>В Google Календаре?</b> Выберите в приложении календарь аккаунта Google, добавленного на iPhone, и события появятся и на компьютере. Перенесённый срок или скрытое событие обновляются после каждой проверки приложения. Доступно с версии приложения 9.4.162.</p>
+      <p class="f-foot"><b>В Google Календаре?</b> Выберите в приложении календарь аккаунта Google, добавленного на iPhone, и события появятся и на компьютере. Доступно с версии приложения 9.4.162.</p>
     </div>
   </div>
 </section>
@@ -469,31 +479,6 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <div><figure><img decoding="async" src="../img/ru/course.webp" width="640" height="1392" loading="lazy" alt="Курс в приложении с вкладками материалов, сдач и оценок, открытый на 9-й неделе"></figure><p>Материалы, сдачи и оценки каждого курса</p></div>
       <div><figure><img decoding="async" src="../img/ru/grades.webp" width="640" height="1392" loading="lazy" alt="Экран оценок: последняя оценка крупно, что ждёт проверки и предыдущие оценки"></figure><p>Последняя оценка с отзывом</p></div>
     </div>
-  </div>
-</section>
-
-<section class="quiz" id="coach">
-  <div class="wrap share">
-    <div class="quiz-head">
-      <h2>Материалы курса превращаются в тест</h2>
-      <p>Отметьте лекции и семинары, и ваш ИИ проверит вас по ним: вопрос за вопросом, с разбором и номером страницы.</p>
-    </div>
-    <ol>
-      <li><button type="button" aria-pressed="true"><span>Нажмите <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> рядом с <b>курсом</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>Отметьте <b>материалы</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>Отправьте своему ИИ <b>и проверьте себя.</b></span></button></li>
-    </ol>
-    <figure>
-      <div class="scr on"><img decoding="async" src="../img/ru/quiz1.webp" width="780" height="1696" loading="lazy" alt="Список курсов в приложении с кнопкой теста рядом с каждым курсом"><i style="--x:82.7%;--y:20.4%"></i></div>
-      <div class="scr"><img decoding="async" src="../img/ru/quiz2.webp" width="780" height="1696" loading="lazy" alt="Экран теста: десять вопросов, отмечены два файла 9-й недели"><i style="--x:50%;--y:61.0%"></i></div>
-      <div class="scr chat">
-        <p class="ch-name">Ваш ИИ</p>
-        <p class="ch-files"><span>Лекция 6: Сердце.pdf</span><span>Семинар 6.pdf</span></p>
-        <div class="ch-log" id="quiz" aria-live="polite"></div>
-        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Отправить">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
-      </div>
-    </figure>
-    <p class="quiz-foot">В приложении и в расширении, с Claude, ChatGPT, Gemini или другим вашим ИИ.</p>
   </div>
 </section>
 
@@ -531,6 +516,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>Заходите на сайт курсов как обычно, а задания, курсы и объявления уже ждут на одной странице. Событие, которое повторяется снова и снова, например постоянная ссылка на Zoom, помечается как спам, и один × скрывает все его копии.</p>
     </div>
     <figure class="mshot"><img decoding="async" src="../img/moodle.webp" width="1600" height="648" loading="lazy" alt="Настоящий снимок Moodle Университета Бар-Илан с расширением Toar: сбоку ближайшие задания с датами и файлами, в центре курсы семестра, каждый на карточке со своим ближайшим сроком сдачи"></figure>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>Материалы курса превращаются в тест</h2>
+      <p>Отметьте лекции и семинары, и ваш ИИ проверит вас по ним: вопрос за вопросом, с разбором и номером страницы.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>Нажмите <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> рядом с <b>курсом</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Отметьте <b>материалы</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Отправьте своему ИИ <b>и проверьте себя.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img decoding="async" src="../img/ru/quiz1.webp" width="780" height="1696" loading="lazy" alt="Список курсов в приложении с кнопкой теста рядом с каждым курсом"><i style="--x:82.7%;--y:20.4%"></i></div>
+      <div class="scr"><img decoding="async" src="../img/ru/quiz2.webp" width="780" height="1696" loading="lazy" alt="Экран теста: десять вопросов, отмечены два файла 9-й недели"><i style="--x:50%;--y:61.0%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">Ваш ИИ</p>
+        <p class="ch-files"><span>Лекция 6: Сердце.pdf</span><span>Семинар 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Отправить">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
+      </div>
+    </figure>
+    <p class="quiz-foot">В приложении и в расширении, с Claude, ChatGPT, Gemini или другим вашим ИИ.</p>
   </div>
 </section>
 

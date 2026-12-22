@@ -360,11 +360,11 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <b>Toar</b><span lang="he"></span>
   </a>
   <nav aria-label="On this page">
+    <a href="#calendar">Calendar</a>
     <a href="#iphone">iPhone</a>
-    <a href="#coach">Quiz</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">Extension</a>
-    <a href="#calendar">Calendar</a>
+    <a href="#coach">Quiz</a>
     <a href="#schools">Schools</a>
     <a href="#privacy">Privacy</a>
   </nav>
@@ -438,21 +438,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="share filter" id="filter">
       <div class="f-head">
         <h3>An event that keeps coming back? Hide it once</h3>
-        <p>Toar spots an event that repeats five times or more, like a standing Zoom link, and marks it. What you hide stays out of your calendar too.</p>
+        <p>Toar spots an event that repeats five times or more, like a standing Zoom link, and marks it.</p>
       </div>
       <ol>
         <li><button type="button" aria-pressed="true"><span>Toar marks the repeating event</span></button></li>
         <li><button type="button" aria-pressed="false"><span>One tap hides them all, the next ones too</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Turn on live sync to your calendar</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Only what matters stays in it</span></button></li>
       </ol>
       <figure>
           <div class="scr on"><img decoding="async" src="../img/en/cal1.webp" width="640" height="1392" loading="lazy" alt="The app's events screen: a Zoom lecture outlined in orange, with the words Repeats 6 times and a Hide all button"><i style="--x:36.8%;--y:48.7%"></i></div>
           <div class="scr"><img decoding="async" src="../img/en/cal2.webp" width="640" height="1392" loading="lazy" alt="The same screen after the tap: only the homework and the quiz are left, above a line of 6 hidden events"></div>
-          <div class="scr"><img decoding="async" src="../img/en/cal3.webp" width="640" height="1392" loading="lazy" alt="The filtered calendar screen: live sync is on, the calendar to use, 4 events in it and 6 hidden ones left out"><i style="--x:83.7%;--y:22.7%"></i></div>
+      </figure>
+    </div>
+    <div class="share filter" id="live">
+      <div class="f-head">
+        <h3>A filtered calendar that keeps itself up to date</h3>
+        <p>What you hide stays out of it, and a deadline that moved is updated after every check the app makes.</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>Turn on live sync to your calendar</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>Only what matters stays in it</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="../img/en/cal3.webp" width="640" height="1392" loading="lazy" alt="The filtered calendar screen: live sync is on, the calendar to use, 4 events in it and 6 hidden ones left out"><i style="--x:83.7%;--y:22.7%"></i></div>
           <div class="scr"><img decoding="async" src="../img/en/cal4.webp" width="640" height="1392" loading="lazy" alt="The iPhone's Calendar app with the homework and the quiz, without the Zoom lectures"></div>
       </figure>
-      <p class="f-foot"><b>In Google Calendar?</b> In the app, pick a calendar of a Google account that's on your iPhone, and the events show up on your computer too. A deadline that moved or an event you hid is updated after every check the app makes. Available from version 9.4.162 of the app.</p>
+      <p class="f-foot"><b>In Google Calendar?</b> In the app, pick a calendar of a Google account that's on your iPhone, and the events show up on your computer too. Available from version 9.4.162 of the app.</p>
     </div>
   </div>
 </section>
@@ -470,31 +480,6 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <div><figure><img decoding="async" src="../img/en/course.webp" width="640" height="1392" loading="lazy" alt="A course in the app with tabs for materials, submissions and grades, open on week 9"></figure><p>Materials, submissions and grades for each course</p></div>
       <div><figure><img decoding="async" src="../img/en/grades.webp" width="640" height="1392" loading="lazy" alt="The grades screen: the latest grade in large type, what is waiting to be graded, and earlier grades"></figure><p>Your latest grade, with the feedback</p></div>
     </div>
-  </div>
-</section>
-
-<section class="quiz" id="coach">
-  <div class="wrap share">
-    <div class="quiz-head">
-      <h2>Your course material, turned into a quiz</h2>
-      <p>Tick lectures and tutorials, and your AI quizzes you on them: one question at a time, corrected, with the page it comes from.</p>
-    </div>
-    <ol>
-      <li><button type="button" aria-pressed="true"><span>Tap <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> next to <b>the course</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>Tick <b>the material</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>Send to your AI. <b>Get quizzed.</b></span></button></li>
-    </ol>
-    <figure>
-      <div class="scr on"><img decoding="async" src="../img/en/quiz1.webp" width="780" height="1696" loading="lazy" alt="The course list in the app, with the quiz button next to each course"><i style="--x:82.7%;--y:20.4%"></i></div>
-      <div class="scr"><img decoding="async" src="../img/en/quiz2.webp" width="780" height="1696" loading="lazy" alt="The quiz screen: ten questions, and two files from week 9 ticked"><i style="--x:50%;--y:61.0%"></i></div>
-      <div class="scr chat">
-        <p class="ch-name">Your AI</p>
-        <p class="ch-files"><span>Lecture 6: The heart.pdf</span><span>Tutorial 6.pdf</span></p>
-        <div class="ch-log" id="quiz" aria-live="polite"></div>
-        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Send">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
-      </div>
-    </figure>
-    <p class="quiz-foot">In the app and the extension, with Claude, ChatGPT, Gemini or another AI you have.</p>
   </div>
 </section>
 
@@ -532,6 +517,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>Open your course site as usual, and your assignments, courses and messages are waiting on one page. An event that keeps repeating, like a standing Zoom link, is flagged as spam, and one × hides every copy of it.</p>
     </div>
     <figure class="mshot"><img decoding="async" src="../img/moodle.webp" width="1600" height="648" loading="lazy" alt="A real screenshot of Bar-Ilan University's Moodle with the Toar extension: upcoming assignments with their dates and files on the side, and the semester's courses in the middle, each on a card with its next deadline"></figure>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>Your course material, turned into a quiz</h2>
+      <p>Tick lectures and tutorials, and your AI quizzes you on them: one question at a time, corrected, with the page it comes from.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>Tap <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> next to <b>the course</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Tick <b>the material</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Send to your AI. <b>Get quizzed.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img decoding="async" src="../img/en/quiz1.webp" width="780" height="1696" loading="lazy" alt="The course list in the app, with the quiz button next to each course"><i style="--x:82.7%;--y:20.4%"></i></div>
+      <div class="scr"><img decoding="async" src="../img/en/quiz2.webp" width="780" height="1696" loading="lazy" alt="The quiz screen: ten questions, and two files from week 9 ticked"><i style="--x:50%;--y:61.0%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">Your AI</p>
+        <p class="ch-files"><span>Lecture 6: The heart.pdf</span><span>Tutorial 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Send">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
+      </div>
+    </figure>
+    <p class="quiz-foot">In the app and the extension, with Claude, ChatGPT, Gemini or another AI you have.</p>
   </div>
 </section>
 

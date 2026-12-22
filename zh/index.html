@@ -359,11 +359,11 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <b>Toar</b><span lang="he"></span>
   </a>
   <nav aria-label="本页内容">
+    <a href="#calendar">日历</a>
     <a href="#iphone">iPhone</a>
-    <a href="#coach">测验</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">扩展</a>
-    <a href="#calendar">日历</a>
+    <a href="#coach">测验</a>
     <a href="#schools">院校</a>
     <a href="#privacy">隐私</a>
   </nav>
@@ -437,21 +437,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="share filter" id="filter">
       <div class="f-head">
         <h3>反复出现的事件？隐藏一次就好</h3>
-        <p>Toar 会识别重复五次或以上的事件，比如固定的 Zoom 链接，并标记出来。你隐藏的内容也不会进入日历。</p>
+        <p>Toar 会识别重复五次或以上的事件，比如固定的 Zoom 链接，并标记出来。</p>
       </div>
       <ol>
         <li><button type="button" aria-pressed="true"><span>Toar 标记重复的事件</span></button></li>
         <li><button type="button" aria-pressed="false"><span>点一下全部隐藏，之后的也一样</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>开启日历实时同步</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>日历里只留下重要的</span></button></li>
       </ol>
       <figure>
           <div class="scr on"><img decoding="async" src="../img/zh/cal1.webp" width="640" height="1392" loading="lazy" alt="应用的事件页面：Zoom 课程带橙色边框，写着重复 6 次，并有全部隐藏按钮"><i style="--x:59.7%;--y:46.7%"></i></div>
           <div class="scr"><img decoding="async" src="../img/zh/cal2.webp" width="640" height="1392" loading="lazy" alt="点击后的同一页面：只剩作业和测验，下方一行显示 6 个已隐藏的事件"></div>
-          <div class="scr"><img decoding="async" src="../img/zh/cal3.webp" width="640" height="1392" loading="lazy" alt="筛选后的日历页面：实时同步已开启，可选择日历，日历中有 4 个事件，6 个隐藏的未写入"><i style="--x:83.7%;--y:22.7%"></i></div>
+      </figure>
+    </div>
+    <div class="share filter" id="live">
+      <div class="f-head">
+        <h3>自动更新的筛选日历</h3>
+        <p>你隐藏的内容不会进入日历；截止时间有变动，应用每次检查后都会更新。</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>开启日历实时同步</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>日历里只留下重要的</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="../img/zh/cal3.webp" width="640" height="1392" loading="lazy" alt="筛选后的日历页面：实时同步已开启，可选择日历，日历中有 4 个事件，6 个隐藏的未写入"><i style="--x:83.7%;--y:22.7%"></i></div>
           <div class="scr"><img decoding="async" src="../img/zh/cal4.webp" width="640" height="1392" loading="lazy" alt="iPhone 日历应用，显示作业和测验，没有 Zoom 课程"></div>
       </figure>
-      <p class="f-foot"><b>想用 Google 日历？</b>在应用里选择 iPhone 上已添加的 Google 账号的日历，事件在电脑上也会显示。截止时间变动或你隐藏了事件，应用每次检查后都会更新。应用 9.4.162 版起可用。</p>
+      <p class="f-foot"><b>想用 Google 日历？</b>在应用里选择 iPhone 上已添加的 Google 账号的日历，事件在电脑上也会显示。应用 9.4.162 版起可用。</p>
     </div>
   </div>
 </section>
@@ -469,31 +479,6 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <div><figure><img decoding="async" src="../img/zh/course.webp" width="640" height="1392" loading="lazy" alt="应用中的一门课，有资料、提交和成绩三个标签，打开在第 9 周"></figure><p>每门课的资料、提交和成绩</p></div>
       <div><figure><img decoding="async" src="../img/zh/grades.webp" width="640" height="1392" loading="lazy" alt="成绩页面：最新成绩以大字显示，下面是等待批改的作业和之前的成绩"></figure><p>最新成绩，附带反馈</p></div>
     </div>
-  </div>
-</section>
-
-<section class="quiz" id="coach">
-  <div class="wrap share">
-    <div class="quiz-head">
-      <h2>课程资料变成一场测验</h2>
-      <p>勾选讲义和习题课，你的 AI 就会据此考你：一次一题，给出批改，并指出在哪一页。</p>
-    </div>
-    <ol>
-      <li><button type="button" aria-pressed="true"><span>点<b>课程</b>旁边的 <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>勾选<b>资料</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>发给你的 AI，<b>开始测验。</b></span></button></li>
-    </ol>
-    <figure>
-      <div class="scr on"><img decoding="async" src="../img/zh/quiz1.webp" width="780" height="1696" loading="lazy" alt="应用中的课程列表，每门课旁边都有测验按钮"><i style="--x:82.7%;--y:36.5%"></i></div>
-      <div class="scr"><img decoding="async" src="../img/zh/quiz2.webp" width="780" height="1696" loading="lazy" alt="测验页面：十道题，已勾选第 9 周的两个文件"><i style="--x:50%;--y:61.1%"></i></div>
-      <div class="scr chat">
-        <p class="ch-name">你的 AI</p>
-        <p class="ch-files"><span>第 6 讲：心脏.pdf</span><span>习题课 6.pdf</span></p>
-        <div class="ch-log" id="quiz" aria-live="polite"></div>
-        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="发送">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
-      </div>
-    </figure>
-    <p class="quiz-foot">应用和扩展中都有，支持 Claude、ChatGPT、Gemini 或你的其他 AI。</p>
   </div>
 </section>
 
@@ -531,6 +516,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>像平常一样打开课程网站，作业、课程和公告都在同一个页面上。反复出现的事件（比如固定的 Zoom 链接）会被标记为垃圾事件，点一下 × 就能隐藏它的所有重复项。</p>
     </div>
     <figure class="mshot"><img decoding="async" src="../img/moodle.webp" width="1600" height="648" loading="lazy" alt="装有 Toar 扩展的巴伊兰大学 Moodle 真实截图：侧边是即将到期的作业及其日期和文件，中间是本学期的课程，每门课程一张卡片，显示下一个截止日期"></figure>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>课程资料变成一场测验</h2>
+      <p>勾选讲义和习题课，你的 AI 就会据此考你：一次一题，给出批改，并指出在哪一页。</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>点<b>课程</b>旁边的 <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>勾选<b>资料</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>发给你的 AI，<b>开始测验。</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img decoding="async" src="../img/zh/quiz1.webp" width="780" height="1696" loading="lazy" alt="应用中的课程列表，每门课旁边都有测验按钮"><i style="--x:82.7%;--y:36.5%"></i></div>
+      <div class="scr"><img decoding="async" src="../img/zh/quiz2.webp" width="780" height="1696" loading="lazy" alt="测验页面：十道题，已勾选第 9 周的两个文件"><i style="--x:50%;--y:61.1%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">你的 AI</p>
+        <p class="ch-files"><span>第 6 讲：心脏.pdf</span><span>习题课 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="发送">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
+      </div>
+    </figure>
+    <p class="quiz-foot">应用和扩展中都有，支持 Claude、ChatGPT、Gemini 或你的其他 AI。</p>
   </div>
 </section>
 

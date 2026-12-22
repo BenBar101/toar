@@ -360,11 +360,11 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <b>Toar</b><span lang="he"></span>
   </a>
   <nav aria-label="En esta página">
+    <a href="#calendar">Calendario</a>
     <a href="#iphone">iPhone</a>
-    <a href="#coach">Examen</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">Extensión</a>
-    <a href="#calendar">Calendario</a>
+    <a href="#coach">Examen</a>
     <a href="#schools">Universidades</a>
     <a href="#privacy">Privacidad</a>
   </nav>
@@ -438,21 +438,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="share filter" id="filter">
       <div class="f-head">
         <h3>¿Un evento que se repite sin parar? Ocúltalo una vez</h3>
-        <p>Toar detecta un evento que se repite cinco veces o más, como un enlace fijo de Zoom, y lo marca. Lo que ocultas tampoco entra en tu calendario.</p>
+        <p>Toar detecta un evento que se repite cinco veces o más, como un enlace fijo de Zoom, y lo marca.</p>
       </div>
       <ol>
         <li><button type="button" aria-pressed="true"><span>Toar marca el evento repetido</span></button></li>
         <li><button type="button" aria-pressed="false"><span>Un toque los oculta todos, también los próximos</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>Activa la sincronización en vivo</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>En el calendario queda solo lo importante</span></button></li>
       </ol>
       <figure>
           <div class="scr on"><img decoding="async" src="../img/es/cal1.webp" width="640" height="1392" loading="lazy" alt="Pantalla de eventos de la app: una clase por Zoom con borde naranja, el texto Se repite 6 veces y un botón Ocultar todos"><i style="--x:41.6%;--y:48.6%"></i></div>
           <div class="scr"><img decoding="async" src="../img/es/cal2.webp" width="640" height="1392" loading="lazy" alt="La misma pantalla después del toque: solo quedan las tareas y el cuestionario, y debajo una línea con 6 eventos ocultos"></div>
-          <div class="scr"><img decoding="async" src="../img/es/cal3.webp" width="640" height="1392" loading="lazy" alt="Pantalla del calendario filtrado: la sincronización en vivo activada, el calendario elegido, 4 eventos dentro y 6 ocultos que no entraron"><i style="--x:83.7%;--y:23.9%"></i></div>
+      </figure>
+    </div>
+    <div class="share filter" id="live">
+      <div class="f-head">
+        <h3>Un calendario filtrado que se actualiza solo</h3>
+        <p>Lo que ocultas no entra, y una fecha que cambia se actualiza después de cada comprobación de la app.</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>Activa la sincronización en vivo</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>En el calendario queda solo lo importante</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="../img/es/cal3.webp" width="640" height="1392" loading="lazy" alt="Pantalla del calendario filtrado: la sincronización en vivo activada, el calendario elegido, 4 eventos dentro y 6 ocultos que no entraron"><i style="--x:83.7%;--y:23.9%"></i></div>
           <div class="scr"><img decoding="async" src="../img/es/cal4.webp" width="640" height="1392" loading="lazy" alt="La app Calendario del iPhone con las tareas y el cuestionario, sin las clases por Zoom"></div>
       </figure>
-      <p class="f-foot"><b>¿En Google Calendar?</b> Elige en la app un calendario de una cuenta de Google añadida al iPhone y los eventos aparecen también en el ordenador. Una fecha que cambia o un evento que ocultas se actualizan después de cada comprobación de la app. Disponible desde la versión 9.4.162 de la app.</p>
+      <p class="f-foot"><b>¿En Google Calendar?</b> Elige en la app un calendario de una cuenta de Google añadida al iPhone y los eventos aparecen también en el ordenador. Disponible desde la versión 9.4.162 de la app.</p>
     </div>
   </div>
 </section>
@@ -470,31 +480,6 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <div><figure><img decoding="async" src="../img/es/course.webp" width="640" height="1392" loading="lazy" alt="Un curso en la app con pestañas de materiales, entregas y notas, abierto en la semana 9"></figure><p>Materiales, entregas y notas de cada curso</p></div>
       <div><figure><img decoding="async" src="../img/es/grades.webp" width="640" height="1392" loading="lazy" alt="Pantalla de calificaciones: la última nota en grande, lo que espera corrección y las notas anteriores"></figure><p>Tu última nota, con los comentarios</p></div>
     </div>
-  </div>
-</section>
-
-<section class="quiz" id="coach">
-  <div class="wrap share">
-    <div class="quiz-head">
-      <h2>El material del curso se convierte en un examen</h2>
-      <p>Marca clases y prácticas, y tu IA te pregunta sobre ellas: una pregunta cada vez, corregida y con la página donde aparece.</p>
-    </div>
-    <ol>
-      <li><button type="button" aria-pressed="true"><span>Pulsa <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> junto al <b>curso</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>Marca <b>el material</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>Envíalo a tu IA <b>y ponte a prueba.</b></span></button></li>
-    </ol>
-    <figure>
-      <div class="scr on"><img decoding="async" src="../img/es/quiz1.webp" width="780" height="1696" loading="lazy" alt="La lista de cursos en la app, con el botón del examen junto a cada curso"><i style="--x:82.7%;--y:20.4%"></i></div>
-      <div class="scr"><img decoding="async" src="../img/es/quiz2.webp" width="780" height="1696" loading="lazy" alt="La pantalla del examen: diez preguntas y dos archivos de la semana 9 marcados"><i style="--x:50%;--y:62.8%"></i></div>
-      <div class="scr chat">
-        <p class="ch-name">Tu IA</p>
-        <p class="ch-files"><span>Clase 6: El corazón.pdf</span><span>Práctica 6.pdf</span></p>
-        <div class="ch-log" id="quiz" aria-live="polite"></div>
-        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Enviar">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
-      </div>
-    </figure>
-    <p class="quiz-foot">En la app y en la extensión, con Claude, ChatGPT, Gemini u otra IA que tengas.</p>
   </div>
 </section>
 
@@ -532,6 +517,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>Entra en la web de tus cursos como siempre: tareas, cursos y avisos te esperan en una sola página. Un evento que se repite una y otra vez, como un enlace fijo de Zoom, se marca como spam, y una sola × oculta todas sus copias.</p>
     </div>
     <figure class="mshot"><img decoding="async" src="../img/moodle.webp" width="1600" height="648" loading="lazy" alt="Una captura real del Moodle de la Universidad Bar-Ilan con la extensión Toar: al lado, las próximas tareas con su fecha y archivo, y en el centro los cursos del semestre, cada uno en una tarjeta con su próxima entrega"></figure>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>El material del curso se convierte en un examen</h2>
+      <p>Marca clases y prácticas, y tu IA te pregunta sobre ellas: una pregunta cada vez, corregida y con la página donde aparece.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>Pulsa <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> junto al <b>curso</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Marca <b>el material</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>Envíalo a tu IA <b>y ponte a prueba.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img decoding="async" src="../img/es/quiz1.webp" width="780" height="1696" loading="lazy" alt="La lista de cursos en la app, con el botón del examen junto a cada curso"><i style="--x:82.7%;--y:20.4%"></i></div>
+      <div class="scr"><img decoding="async" src="../img/es/quiz2.webp" width="780" height="1696" loading="lazy" alt="La pantalla del examen: diez preguntas y dos archivos de la semana 9 marcados"><i style="--x:50%;--y:62.8%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">Tu IA</p>
+        <p class="ch-files"><span>Clase 6: El corazón.pdf</span><span>Práctica 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="Enviar">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
+      </div>
+    </figure>
+    <p class="quiz-foot">En la app y en la extensión, con Claude, ChatGPT, Gemini u otra IA que tengas.</p>
   </div>
 </section>
 

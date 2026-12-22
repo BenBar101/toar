@@ -359,11 +359,11 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <b>Toar</b><span lang="he"></span>
   </a>
   <nav aria-label="इस पेज पर">
+    <a href="#calendar">कैलेंडर</a>
     <a href="#iphone">iPhone</a>
-    <a href="#coach">क्विज़</a>
     <a href="#ipad">iPad</a>
     <a href="#extension">एक्सटेंशन</a>
-    <a href="#calendar">कैलेंडर</a>
+    <a href="#coach">क्विज़</a>
     <a href="#schools">संस्थान</a>
     <a href="#privacy">प्राइवेसी</a>
   </nav>
@@ -437,21 +437,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="share filter" id="filter">
       <div class="f-head">
         <h3>बार-बार आने वाला इवेंट? एक बार छिपाइए</h3>
-        <p>Toar पाँच या उससे ज़्यादा बार दोहराए गए इवेंट को पहचानकर उस पर निशान लगाता है, जैसे Zoom का स्थायी लिंक। जो आपने छिपाया, वह आपके कैलेंडर में भी नहीं जाता।</p>
+        <p>Toar पाँच या उससे ज़्यादा बार दोहराए गए इवेंट को पहचानकर उस पर निशान लगाता है, जैसे Zoom का स्थायी लिंक।</p>
       </div>
       <ol>
         <li><button type="button" aria-pressed="true"><span>Toar दोहराए गए इवेंट पर निशान लगाता है</span></button></li>
         <li><button type="button" aria-pressed="false"><span>एक टैप में सभी छिप जाते हैं, आगे वाले भी</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>कैलेंडर से लाइव सिंक चालू कीजिए</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>कैलेंडर में सिर्फ़ ज़रूरी बातें</span></button></li>
       </ol>
       <figure>
           <div class="scr on"><img decoding="async" src="../img/hi/cal1.webp" width="640" height="1392" loading="lazy" alt="ऐप की इवेंट स्क्रीन: नारंगी घेरे में Zoom लेक्चर, 6 बार दोहराया गया लिखा हुआ और सभी छिपाएँ बटन"><i style="--x:38.0%;--y:53.9%"></i></div>
           <div class="scr"><img decoding="async" src="../img/hi/cal2.webp" width="640" height="1392" loading="lazy" alt="टैप के बाद वही स्क्रीन: सिर्फ़ असाइनमेंट और क्विज़ बचे हैं, और नीचे 6 छिपे इवेंट की पंक्ति"></div>
-          <div class="scr"><img decoding="async" src="../img/hi/cal3.webp" width="640" height="1392" loading="lazy" alt="फ़िल्टर किए हुए कैलेंडर की स्क्रीन: लाइव सिंक चालू, कैलेंडर का चुनाव, कैलेंडर में 4 इवेंट और 6 छिपे हुए जो नहीं गए"><i style="--x:83.7%;--y:23.4%"></i></div>
+      </figure>
+    </div>
+    <div class="share filter" id="live">
+      <div class="f-head">
+        <h3>फ़िल्टर किया हुआ कैलेंडर, जो खुद अपडेट होता है</h3>
+        <p>जो आपने छिपाया, वह कैलेंडर में नहीं जाता, और बदली हुई तारीख ऐप की हर जाँच के बाद अपडेट होती है।</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>कैलेंडर से लाइव सिंक चालू कीजिए</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>कैलेंडर में सिर्फ़ ज़रूरी बातें</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="../img/hi/cal3.webp" width="640" height="1392" loading="lazy" alt="फ़िल्टर किए हुए कैलेंडर की स्क्रीन: लाइव सिंक चालू, कैलेंडर का चुनाव, कैलेंडर में 4 इवेंट और 6 छिपे हुए जो नहीं गए"><i style="--x:83.7%;--y:23.4%"></i></div>
           <div class="scr"><img decoding="async" src="../img/hi/cal4.webp" width="640" height="1392" loading="lazy" alt="iPhone का कैलेंडर ऐप: असाइनमेंट और क्विज़, Zoom लेक्चर के बिना"></div>
       </figure>
-      <p class="f-foot"><b>Google Calendar में?</b> ऐप में iPhone पर जुड़े Google खाते का कैलेंडर चुनिए, और इवेंट कंप्यूटर पर भी दिखेंगे। बदली हुई तारीख या छिपाया गया इवेंट ऐप की हर जाँच के बाद अपडेट होता है। ऐप के संस्करण 9.4.162 से उपलब्ध।</p>
+      <p class="f-foot"><b>Google Calendar में?</b> ऐप में iPhone पर जुड़े Google खाते का कैलेंडर चुनिए, और इवेंट कंप्यूटर पर भी दिखेंगे। ऐप के संस्करण 9.4.162 से उपलब्ध।</p>
     </div>
   </div>
 </section>
@@ -469,31 +479,6 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <div><figure><img decoding="async" src="../img/hi/course.webp" width="640" height="1392" loading="lazy" alt="ऐप में एक कोर्स, सामग्री, सबमिशन और ग्रेड के टैब के साथ, सप्ताह 9 पर खुला"></figure><p>हर कोर्स की सामग्री, सबमिशन और ग्रेड</p></div>
       <div><figure><img decoding="async" src="../img/hi/grades.webp" width="640" height="1392" loading="lazy" alt="ग्रेड स्क्रीन: सबसे नया ग्रेड बड़े अक्षरों में, जाँच के इंतज़ार वाले काम और पिछले ग्रेड"></figure><p>सबसे नया ग्रेड, टिप्पणी के साथ</p></div>
     </div>
-  </div>
-</section>
-
-<section class="quiz" id="coach">
-  <div class="wrap share">
-    <div class="quiz-head">
-      <h2>कोर्स की सामग्री से बनी क्विज़</h2>
-      <p>लेक्चर और ट्यूटोरियल चुनिए, और आपका AI उन्हीं पर सवाल पूछता है: एक-एक करके, सही जवाब और पेज नंबर के साथ।</p>
-    </div>
-    <ol>
-      <li><button type="button" aria-pressed="true"><span><b>कोर्स</b> के पास <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> दबाइए</span></button></li>
-      <li><button type="button" aria-pressed="false"><span><b>सामग्री</b> चुनिए</span></button></li>
-      <li><button type="button" aria-pressed="false"><span>अपने AI को भेजिए <b>और क्विज़ दीजिए।</b></span></button></li>
-    </ol>
-    <figure>
-      <div class="scr on"><img decoding="async" src="../img/hi/quiz1.webp" width="780" height="1696" loading="lazy" alt="ऐप में कोर्स की सूची, हर कोर्स के पास क्विज़ का बटन"><i style="--x:82.7%;--y:21.7%"></i></div>
-      <div class="scr"><img decoding="async" src="../img/hi/quiz2.webp" width="780" height="1696" loading="lazy" alt="क्विज़ स्क्रीन: दस सवाल, और सप्ताह 9 की दो फ़ाइलें चुनी हुई"><i style="--x:50%;--y:63.7%"></i></div>
-      <div class="scr chat">
-        <p class="ch-name">आपका AI</p>
-        <p class="ch-files"><span>लेक्चर 6: हृदय.pdf</span><span>ट्यूटोरियल 6.pdf</span></p>
-        <div class="ch-log" id="quiz" aria-live="polite"></div>
-        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="भेजें">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
-      </div>
-    </figure>
-    <p class="quiz-foot">ऐप और एक्सटेंशन में, Claude, ChatGPT, Gemini या आपके किसी और AI के साथ।</p>
   </div>
 </section>
 
@@ -531,6 +516,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>कोर्स साइट हमेशा की तरह खोलिए, और असाइनमेंट, कोर्स और घोषणाएँ एक ही पेज पर मिलेंगी। बार-बार दोहराया जाने वाला इवेंट, जैसे Zoom का स्थायी लिंक, स्पैम के रूप में चिह्नित होता है, और एक × उसकी सभी प्रतियाँ छिपा देता है।</p>
     </div>
     <figure class="mshot"><img decoding="async" src="../img/moodle.webp" width="1600" height="648" loading="lazy" alt="Toar एक्सटेंशन के साथ बार-इलान यूनिवर्सिटी के Moodle का असली स्क्रीनशॉट: किनारे पर आने वाले असाइनमेंट उनकी तारीख और फ़ाइल के साथ, और बीच में सेमेस्टर के कोर्स, हर एक कार्ड पर अपनी अगली समय सीमा के साथ"></figure>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>कोर्स की सामग्री से बनी क्विज़</h2>
+      <p>लेक्चर और ट्यूटोरियल चुनिए, और आपका AI उन्हीं पर सवाल पूछता है: एक-एक करके, सही जवाब और पेज नंबर के साथ।</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span><b>कोर्स</b> के पास <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> दबाइए</span></button></li>
+      <li><button type="button" aria-pressed="false"><span><b>सामग्री</b> चुनिए</span></button></li>
+      <li><button type="button" aria-pressed="false"><span>अपने AI को भेजिए <b>और क्विज़ दीजिए।</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img decoding="async" src="../img/hi/quiz1.webp" width="780" height="1696" loading="lazy" alt="ऐप में कोर्स की सूची, हर कोर्स के पास क्विज़ का बटन"><i style="--x:82.7%;--y:21.7%"></i></div>
+      <div class="scr"><img decoding="async" src="../img/hi/quiz2.webp" width="780" height="1696" loading="lazy" alt="क्विज़ स्क्रीन: दस सवाल, और सप्ताह 9 की दो फ़ाइलें चुनी हुई"><i style="--x:50%;--y:63.7%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">आपका AI</p>
+        <p class="ch-files"><span>लेक्चर 6: हृदय.pdf</span><span>ट्यूटोरियल 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="भेजें">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
+      </div>
+    </figure>
+    <p class="quiz-foot">ऐप और एक्सटेंशन में, Claude, ChatGPT, Gemini या आपके किसी और AI के साथ।</p>
   </div>
 </section>
 

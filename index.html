@@ -360,11 +360,11 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <b>Toar</b><span lang="he">תואר</span>
   </a>
   <nav aria-label="בדף הזה">
+    <a href="#calendar">יומן</a>
     <a href="#iphone">אייפון</a>
-    <a href="#coach">בוחן</a>
     <a href="#ipad">אייפד</a>
     <a href="#extension">תוסף</a>
-    <a href="#calendar">יומן</a>
+    <a href="#coach">בוחן</a>
     <a href="#schools">מוסדות</a>
     <a href="#privacy">פרטיות</a>
   </nav>
@@ -438,21 +438,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
     <div class="share filter" id="filter">
       <div class="f-head">
         <h3>אירוע שחוזר שוב ושוב? מסתירים פעם אחת</h3>
-        <p>Toar מזהה אירוע שחוזר חמש פעמים או יותר, כמו קישור קבוע לזום, ומסמן אותו. מה שהסתרתם לא נכנס גם ליומן.</p>
+        <p>Toar מזהה אירוע שחוזר חמש פעמים או יותר, כמו קישור קבוע לזום, ומסמן אותו.</p>
       </div>
       <ol>
         <li><button type="button" aria-pressed="true"><span>Toar מסמן את האירוע שחוזר</span></button></li>
         <li><button type="button" aria-pressed="false"><span>לחיצה אחת מסתירה את כולם, גם את הבאים</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>מפעילים סנכרון חי ליומן</span></button></li>
-        <li><button type="button" aria-pressed="false"><span>ביומן נשאר רק מה שחשוב</span></button></li>
       </ol>
       <figure>
           <div class="scr on"><img decoding="async" src="img/cal1.webp" width="640" height="1392" loading="lazy" alt="מסך האירועים באפליקציה: הרצאה בזום מסומנת בכתום עם הכיתוב חוזר 6 פעמים וכפתור הסתרת כולם"><i style="--x:59.8%;--y:49.4%"></i></div>
           <div class="scr"><img decoding="async" src="img/cal2.webp" width="640" height="1392" loading="lazy" alt="אותו מסך אחרי הלחיצה: נשארו רק המטלות והבוחן, ומתחתיהם שורה של 6 אירועים מוסתרים"></div>
-          <div class="scr"><img decoding="async" src="img/cal3.webp" width="640" height="1392" loading="lazy" alt="מסך היומן המסונן: סנכרון חי ליומן מופעל, בחירת היומן, 4 אירועים ביומן ו-6 מוסתרים שלא נכנסו"><i style="--x:16.8%;--y:22.7%"></i></div>
+      </figure>
+    </div>
+    <div class="share filter" id="live">
+      <div class="f-head">
+        <h3>יומן מסונן שמתעדכן לבד</h3>
+        <p>מה שהסתרתם לא נכנס ליומן, ומועד שזז מתעדכן אחרי כל בדיקה של האפליקציה.</p>
+      </div>
+      <ol>
+        <li><button type="button" aria-pressed="true"><span>מפעילים סנכרון חי ליומן</span></button></li>
+        <li><button type="button" aria-pressed="false"><span>ביומן נשאר רק מה שחשוב</span></button></li>
+      </ol>
+      <figure>
+          <div class="scr on"><img decoding="async" src="img/cal3.webp" width="640" height="1392" loading="lazy" alt="מסך היומן המסונן: סנכרון חי ליומן מופעל, בחירת היומן, 4 אירועים ביומן ו-6 מוסתרים שלא נכנסו"><i style="--x:16.8%;--y:22.7%"></i></div>
           <div class="scr"><img decoding="async" src="img/cal4.webp" width="640" height="1392" loading="lazy" alt="אפליקציית היומן של האייפון עם המטלות והבוחן, בלי ההרצאות בזום"></div>
       </figure>
-      <p class="f-foot"><b>ב-Google Calendar?</b> בוחרים באפליקציה יומן של חשבון Google שמחובר לאייפון, והאירועים מופיעים גם במחשב. מועד שזז או אירוע שהסתרתם מתעדכנים אחרי כל בדיקה של האפליקציה. זמין מגרסה 9.4.162 של האפליקציה.</p>
+      <p class="f-foot"><b>ב-Google Calendar?</b> בוחרים באפליקציה יומן של חשבון Google שמחובר לאייפון, והאירועים מופיעים גם במחשב. זמין מגרסה 9.4.162 של האפליקציה.</p>
     </div>
   </div>
 </section>
@@ -470,31 +480,6 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <div><figure><img decoding="async" src="img/course.webp" width="640" height="1392" loading="lazy" alt="קורס באפליקציה עם הלשוניות חומרים, הגשות וציונים, פתוח על שבוע 9"></figure><p>חומרים, הגשות וציונים של כל קורס</p></div>
       <div><figure><img decoding="async" src="img/grades.webp" width="640" height="1392" loading="lazy" alt="מסך הציונים: הציון האחרון בגדול, מה ממתין לבדיקה והציונים הקודמים"></figure><p>הציון האחרון, עם המשוב</p></div>
     </div>
-  </div>
-</section>
-
-<section class="quiz" id="coach">
-  <div class="wrap share">
-    <div class="quiz-head">
-      <h2>חומר הקורס הופך לבוחן</h2>
-      <p>מסמנים הרצאות ותרגולים, וה-AI שלכם בוחן אתכם עליהם: שאלה אחר שאלה, עם תיקון והעמוד שבו זה כתוב.</p>
-    </div>
-    <ol>
-      <li><button type="button" aria-pressed="true"><span>לוחצים על <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> ליד <b>הקורס</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>מסמנים את <b>החומר</b></span></button></li>
-      <li><button type="button" aria-pressed="false"><span>שולחים ל-AI <b>ונבחנים.</b></span></button></li>
-    </ol>
-    <figure>
-      <div class="scr on"><img decoding="async" src="img/quiz1.webp" width="780" height="1696" loading="lazy" alt="רשימת הקורסים באפליקציה, עם כפתור הבוחן ליד כל קורס"><i style="--x:17.3%;--y:20.4%"></i></div>
-      <div class="scr"><img decoding="async" src="img/quiz2.webp" width="780" height="1696" loading="lazy" alt="מסך הבוחן: עשר שאלות, ושני קבצים משבוע 9 מסומנים"><i style="--x:91%;--y:61%"></i></div>
-      <div class="scr chat">
-        <p class="ch-name">ה-AI שלכם</p>
-        <p class="ch-files"><span>הרצאה 6: הלב.pdf</span><span>תרגול 6.pdf</span></p>
-        <div class="ch-log" id="quiz" aria-live="polite"></div>
-        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="שליחה">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
-      </div>
-    </figure>
-    <p class="quiz-foot">באפליקציה ובתוסף, עם Claude, ChatGPT, Gemini או AI אחר שיש לכם.</p>
   </div>
 </section>
 
@@ -532,6 +517,31 @@ footer details{flex:1 0 100%;margin-top:12px}footer summary{cursor:pointer;min-h
       <p>נכנסים לאתר הקורסים כרגיל, והמטלות, הקורסים וההודעות מחכים בדף אחד. אירוע שחוזר שוב ושוב, כמו קישור קבוע לזום, מסומן כספאם, ו-× אחד מסתיר את כל המופעים שלו.</p>
     </div>
     <figure class="mshot"><img decoding="async" src="img/moodle.webp" width="1600" height="648" loading="lazy" alt="צילום אמיתי של Moodle באוניברסיטת בר-אילן עם התוסף של Toar: בצד המטלות הקרובות עם התאריך והקובץ של כל אחת, ובמרכז הקורסים של הסמסטר, כל אחד בכרטיס עם ההגשה הקרובה שלו"></figure>
+  </div>
+</section>
+
+<section class="quiz" id="coach">
+  <div class="wrap share">
+    <div class="quiz-head">
+      <h2>חומר הקורס הופך לבוחן</h2>
+      <p>מסמנים הרצאות ותרגולים, וה-AI שלכם בוחן אתכם עליהם: שאלה אחר שאלה, עם תיקון והעמוד שבו זה כתוב.</p>
+    </div>
+    <ol>
+      <li><button type="button" aria-pressed="true"><span>לוחצים על <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 14l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg> ליד <b>הקורס</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>מסמנים את <b>החומר</b></span></button></li>
+      <li><button type="button" aria-pressed="false"><span>שולחים ל-AI <b>ונבחנים.</b></span></button></li>
+    </ol>
+    <figure>
+      <div class="scr on"><img decoding="async" src="img/quiz1.webp" width="780" height="1696" loading="lazy" alt="רשימת הקורסים באפליקציה, עם כפתור הבוחן ליד כל קורס"><i style="--x:17.3%;--y:20.4%"></i></div>
+      <div class="scr"><img decoding="async" src="img/quiz2.webp" width="780" height="1696" loading="lazy" alt="מסך הבוחן: עשר שאלות, ושני קבצים משבוע 9 מסומנים"><i style="--x:91%;--y:61%"></i></div>
+      <div class="scr chat">
+        <p class="ch-name">ה-AI שלכם</p>
+        <p class="ch-files"><span>הרצאה 6: הלב.pdf</span><span>תרגול 6.pdf</span></p>
+        <div class="ch-log" id="quiz" aria-live="polite"></div>
+        <div class="ch-box"><p id="draft"></p><button type="button" id="send" aria-label="שליחה">↑</button><i class="ch-tap" aria-hidden="true"></i></div>
+      </div>
+    </figure>
+    <p class="quiz-foot">באפליקציה ובתוסף, עם Claude, ChatGPT, Gemini או AI אחר שיש לכם.</p>
   </div>
 </section>
 
